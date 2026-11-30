@@ -138,14 +138,7 @@
       overflow: hidden;
       cursor: pointer;
       box-shadow: 0 14px 30px rgba(168, 85, 247, 0.16);
-      background:
-        linear-gradient(
-          #5bcefa 0 20%,
-          #f5a9b8 20% 40%,
-          #ffffff 40% 60%,
-          #f5a9b8 60% 80%,
-          #5bcefa 80% 100%
-        );
+      background: #fff;
       transition: transform 180ms ease, box-shadow 180ms ease;
     }
 
@@ -1094,7 +1087,7 @@ h1{font-size:clamp(72px,15vw,168px)}
     <section class="hero">
       <div class="intro">
         <div class="topline">
-          <button type="button" class="flag" id="flag-btn" aria-label="Trans flag - click to learn what it means" aria-haspopup="dialog"></button>
+          <button type="button" class="flag" id="flag-btn" aria-label="Flag of Iran" aria-haspopup="dialog"><svg viewBox="0 0 48 30" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:block"><rect width="48" height="10" fill="#239f40"/><rect y="10" width="48" height="10" fill="#fff"/><rect y="20" width="48" height="10" fill="#da0000"/><g stroke="#e8a900" stroke-width="1.1" stroke-linecap="round"><line x1="30.40" y1="15.00" x2="33.20" y2="15.00"/><line x1="29.54" y1="18.20" x2="31.97" y2="19.60"/><line x1="27.20" y1="20.54" x2="28.60" y2="22.97"/><line x1="24.00" y1="21.40" x2="24.00" y2="24.20"/><line x1="20.80" y1="20.54" x2="19.40" y2="22.97"/><line x1="18.46" y1="18.20" x2="16.03" y2="19.60"/><line x1="17.60" y1="15.00" x2="14.80" y2="15.00"/><line x1="18.46" y1="11.80" x2="16.03" y2="10.40"/><line x1="20.80" y1="9.46" x2="19.40" y2="7.03"/><line x1="24.00" y1="8.60" x2="24.00" y2="5.80"/><line x1="27.20" y1="9.46" x2="28.60" y2="7.03"/><line x1="29.54" y1="11.80" x2="31.97" y2="10.40"/></g><circle cx="24" cy="15" r="5.6" fill="#f2c230"/><g fill="#a86f00"><path d="M16 17.5C16 14.8 19 13.6 22.5 13.8L30 13.8C32 13.8 33 15.2 33 17L33 20.2L31.4 20.2L31 18.2L28.4 18.2L28 20.2L26.4 20.2L26 18.2L22 18.2L21.6 20.2L20 20.2L19.6 18.2L17.6 18.2L17.2 20.2L15.6 20.2Z"/><circle cx="15" cy="13.2" r="3.1"/></g><path d="M33 15.2C36.2 14.4 36.4 11.4 34.4 10.2" fill="none" stroke="#a86f00" stroke-width="1" stroke-linecap="round"/><path d="M29.5 13.6L29.5 9.4M28.2 10.4L30.8 10.4" fill="none" stroke="#7a5000" stroke-width=".9" stroke-linecap="round"/></svg></button>
           <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language"><span class="lt-pill"></span><span class="lt-o" data-l="en">EN</span><span class="lt-o" data-l="fa">فا</span></button>
         </div>
         <h1><span class="gradient-text">vjvc</span></h1>
@@ -1230,12 +1223,8 @@ h1{font-size:clamp(72px,15vw,168px)}
 
   <div class="modal-overlay" id="flag-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-box">
-      <h2 id="modal-title">What does trans mean?</h2>
-      <div id="modal-body">
-        <p>Being transgender is about gender identity - your own internal sense of being a man, a woman, both, neither, or something else. A trans person's gender identity doesn't match the sex they were assigned at birth, so they may transition (socially, medically, or both) to live as their actual gender.</p>
-        <p>Being gay is about sexual orientation - who you're romantically or sexually attracted to. It has nothing to do with gender identity.</p>
-        <p>These are two separate parts of a person: identity (who you are) vs. orientation (who you're attracted to). A trans person can be straight, gay, bisexual, or any other orientation, just like anyone else. Being trans doesn't say anything about who someone is attracted to, and being gay doesn't say anything about someone's gender identity.</p>
-      </div>
+      <h2 id="modal-title">Iran</h2>
+      <div id="modal-body"></div>
       <button type="button" class="modal-close" id="modal-close">Got it</button>
     </div>
   </div>
@@ -1370,13 +1359,9 @@ h1{font-size:clamp(72px,15vw,168px)}
         toolsGo: 'Open tools',
         toolsList: ['Price charts', 'Password generator', 'Unit converter', 'Image compressor', 'Format converter', 'JSON & Base64', 'QR code'],
         arcadeGames: ['Ironline', 'Snake', 'Memory', 'Sequence', 'Number Span', 'N-Back', '2048', 'Reaction'],
-        flagLabel: 'Trans flag - click to learn what it means',
-        modalTitle: 'What does trans mean?',
-        modalBody: [
-          "Being transgender is about gender identity - your own internal sense of being a man, a woman, both, neither, or something else. A trans person's gender identity doesn't match the sex they were assigned at birth, so they may transition (socially, medically, or both) to live as their actual gender.",
-          "Being gay is about sexual orientation - who you're romantically or sexually attracted to. It has nothing to do with gender identity.",
-          "These are two separate parts of a person: identity (who you are) vs. orientation (who you're attracted to). A trans person can be straight, gay, bisexual, or any other orientation, just like anyone else. Being trans doesn't say anything about who someone is attracted to, and being gay doesn't say anything about someone's gender identity."
-        ],
+        flagLabel: 'Flag of Iran',
+        modalTitle: 'Iran',
+        modalBody: [],
         modalClose: 'Got it'
       },
       fa: {
@@ -1407,13 +1392,9 @@ h1{font-size:clamp(72px,15vw,168px)}
         toolsGo: 'باز کردن ابزارها',
         toolsList: ['نمودار قیمت', 'رمز عبور ساز', 'مبدل واحد', 'فشرده‌ساز تصویر', 'مبدل فرمت', 'JSON و Base64', 'کد QR'],
         arcadeGames: ['آیرونلاین', 'مار', 'حافظه', 'دنباله', 'حافظه‌ی عددی', 'ان‌بک', '۲۰۴۸', 'واکنش'],
-        flagLabel: 'پرچم ترنس - برای فهمیدن معنیش کلیک کن',
-        modalTitle: 'ترنس یعنی چی؟',
-        modalBody: [
-          "ترنس‌بودن به «هویت جنسیتی» مربوط میشه - یعنی حس درونی خود فرد نسبت به مرد‌بودن، زن‌بودن، هر دو، هیچ‌کدوم، یا چیز دیگه‌ای. هویت جنسیتی یک فرد ترنس با جنسیتی که هنگام تولد بهش نسبت داده شده یکی نیست، برای همین ممکنه فرآیند گذار (اجتماعی، پزشکی، یا هر دو) رو طی کنه تا مطابق جنسیت واقعی خودش زندگی کنه.",
-          "همجنس‌گرا (گی) بودن به «گرایش جنسی» مربوط میشه - یعنی از نظر عاطفی یا جنسی به چه کسی جذب می‌شید. این موضوع هیچ ربطی به هویت جنسیتی نداره.",
-          "این‌ها دو بخش جدا از یک آدم هستن: هویت (کی هستید) در برابر گرایش (به کی جذب می‌شید). یک فرد ترنس می‌تونه دگرجنس‌گرا، همجنس‌گرا، دوجنس‌گرا، یا هر گرایش دیگه‌ای داشته باشه، دقیقاً مثل هر کس دیگه‌ای. ترنس‌بودن چیزی درباره‌ی جذب‌شدنِ فرد نمی‌گه، و همجنس‌گرا بودن هم چیزی درباره‌ی هویت جنسیتی فرد نمی‌گه."
-        ],
+        flagLabel: 'پرچم ایران',
+        modalTitle: 'ایران',
+        modalBody: [],
         modalClose: 'متوجه شدم'
       }
     };
