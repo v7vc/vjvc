@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1A14">
+  <title>404 - vjvc</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding-bottom: 12vh;
+      background: #0B1A14;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      animation: page-fade-in 0.4s ease-out;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+    }
+
+    @keyframes page-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body {
+        animation: none;
+      }
+    }
+
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(72px, 20vw, 200px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: linear-gradient(90deg, #E63946, #FFD98E, #2FBF71);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .home-link {
+      color: #B9D3C2;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,244,230, 0.24);
+      padding-bottom: 2px;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .home-link:hover {
+      color: #FFF8F0;
+      border-color: rgba(255,217,142, 0.5);
+    }
+  </style>
+
+  <style id="xmas-theme">
+    :root{--bg:#0B1A14;--bg2:#0F2219;--surf:#10261C;--surf2:#163326;--text:#FFF8F0;--ink:#FFF8F0;--dk:#0B1A14;
+      --muted:#B9D3C2;--line:rgba(255,244,230,.16);--line2:rgba(255,244,230,.24);--edge:rgba(255,244,230,.26);--edge-soft:rgba(255,244,230,.13);
+      --pink:#E63946;--pink-soft:#FFD98E;--blue:#2FBF71;--rose:#5EDC9A;--surface:rgba(255,248,240,.07)}
+    html{scrollbar-color:#8A2A33 #0B1A14}
+    html[lang] body,body{background:
+      radial-gradient(70% 45% at 12% -5%,rgba(230,57,70,.22),transparent 70%),
+      radial-gradient(50% 35% at 100% 10%,rgba(255,217,142,.09),transparent 70%),
+      radial-gradient(50% 40% at 50% 100%,rgba(47,191,113,.14),transparent 70%),#0B1A14}
+    .dock a[aria-current="page"]{background:#E63946;color:#fff}
+    .arcade-tile-icon{color:#fff;background:linear-gradient(135deg,#E63946,#2FBF71)}
+    ::selection{background:#E63946;color:#fff}
+
+    /* fixed string of lights along the top */
+    .xmas-lights{position:fixed;left:0;right:0;top:6px;height:26px;display:flex;justify-content:space-around;pointer-events:none;z-index:58}
+    .xmas-lights i{position:relative;top:0;width:7px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+      background:var(--c);box-shadow:0 0 7px 2px var(--c);animation:xm-blink 2.4s ease-in-out infinite;animation-delay:var(--d);will-change:opacity}
+    .xmas-lights i:nth-child(even){top:5px}
+    .xmas-lights i::before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:4px;background:#2b2b2b;border-radius:1px}
+    @keyframes xm-blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+    /* santa hat: separate element, so the title's own text styling is untouched */
+    .xmas-wrap{display:inline-block;position:relative}
+    .xmas-hat{position:absolute;left:-.12em;top:-.46em;width:.64em;height:.54em;transform:rotate(-14deg);pointer-events:none;z-index:2;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Cpath d='M6 36C8 14 24 4 42 8c-8 4-10 12-8 28z' fill='%23e63946'/%3E%3Cpath d='M42 8c6 2 9 8 7 15' fill='none' stroke='%23e63946' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='27' r='6' fill='%23fff'/%3E%3Crect x='2' y='33' width='42' height='11' rx='5.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain}
+    html[dir="rtl"] .xmas-hat{left:auto;right:-.12em;transform:scaleX(-1) rotate(-14deg)}
+
+    .xmas-greet{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin-top:12px;padding:6px 14px;border:1px solid rgba(255,244,230,.18);border-radius:999px;
+      background:linear-gradient(90deg,rgba(230,57,70,.25),rgba(47,191,113,.25));color:#FFF8F0;font:700 13px/1.3 system-ui,sans-serif}
+    .xmas-greet.center{margin-inline:auto}
+    #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;transform:translateZ(0)}
+    @media (prefers-reduced-motion:reduce){.xmas-lights i{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>404</h1>
+    <a class="home-link" href="https://vjvc.vercel.app/">back to home</a>
+  </div>
+<script>
+(function(){
+  function boot(){
+    var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content='#0B1A14';
+    if(document.title.indexOf('🎄')<0)document.title='🎄 '+document.title;
+
+    var w=document.createElement('div');w.className='xmas-lights';w.setAttribute('aria-hidden','true');
+    var cols=['#E63946','#FFD166','#2FBF71','#4CC9F0','#FF8FAB'],n=Math.max(10,Math.min(26,Math.round(innerWidth/42)));
+    for(var i=0;i<n;i++){var b=document.createElement('i');
+      b.style.setProperty('--c',cols[i%cols.length]);b.style.setProperty('--d',(i*0.37%2.4).toFixed(2)+'s');w.appendChild(b);}
+    document.body.appendChild(w);
+
+    var h1=document.querySelector('h1');
+    if(h1&&!h1.querySelector('.xmas-hat')){
+      var hat=document.createElement('span');hat.className='xmas-hat';hat.setAttribute('aria-hidden','true');
+      var t=h1.querySelector('.gradient-text');
+      if(t){var wrap=document.createElement('span');wrap.className='xmas-wrap';t.parentNode.insertBefore(wrap,t);wrap.appendChild(hat);wrap.appendChild(t);}
+      else{h1.classList.add('xmas-wrap');h1.insertBefore(hat,h1.firstChild);}
+
+      var g=document.createElement('div');g.className='xmas-greet';
+      var cs=getComputedStyle(h1),pa=h1.parentElement?getComputedStyle(h1.parentElement):null;
+      if(cs.textAlign==='center'||(pa&&pa.alignItems==='center'))g.classList.add('center');
+      var setG=function(){g.textContent=document.documentElement.lang==='fa'?'🎄 کریسمس مبارک و سال نو میلادی مبارک':'🎄 Merry Christmas & Happy New Year';};
+      setG();h1.after(g);
+      new MutationObserver(setG).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    }
+
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');c.id='xmas-snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+    var x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),fl=[];
+    function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+    size();addEventListener('resize',size);
+    var N=W<700?22:40;
+    for(var i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.8,s:Math.random()*.7+.4,p:Math.random()*6.28,d:Math.random()*.5+.2});
+    var tt=0,run=true,last=0;
+    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(loop);});
+    function loop(ts){
+      if(!run)return;requestAnimationFrame(loop);
+      if(ts-last<33)return;last=ts;
+      tt+=.02;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';x.beginPath();
+      for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*2;f.x+=Math.sin(tt+f.p)*f.d*2;
+        if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+        x.moveTo(f.x+f.r,f.y);x.arc(f.x,f.y,f.r,0,6.283);}
+      x.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+</body>
+</html>
