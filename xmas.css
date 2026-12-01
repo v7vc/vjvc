@@ -1,0 +1,43 @@
+/* Christmas theme — remove the <link> and <script> tags to switch it off */
+:root{
+  --bg:#0B1A14;--bg2:#0F2219;--surf:#10261C;--surf2:#163326;--text:#FFF8F0;--ink:#FFF8F0;--dk:#0B1A14;
+  --muted:#B9D3C2;--line:rgba(255,244,230,.16);--line2:rgba(255,244,230,.24);--edge:rgba(255,244,230,.26);--edge-soft:rgba(255,244,230,.13);
+  --pink:#E63946;--pink-soft:#FFD98E;--blue:#2FBF71;--rose:#FF8FA3;--surface:rgba(255,248,240,.07);
+}
+html[lang] body,body{background:
+  radial-gradient(70% 45% at 12% -5%,rgba(230,57,70,.22),transparent 70%),
+  radial-gradient(50% 35% at 100% 10%,rgba(255,217,142,.10),transparent 70%),
+  radial-gradient(50% 40% at 50% 100%,rgba(47,191,113,.15),transparent 70%),var(--bg)}
+.gradient-text{background-image:linear-gradient(90deg,#E63946,#FFD98E,#2FBF71,#FFD98E,#E63946)}
+.hero{box-shadow:0 28px 90px rgba(0,0,0,.4),0 0 60px rgba(230,57,70,.10)}
+.arcade-card{background:linear-gradient(160deg,rgba(230,57,70,.14),rgba(47,191,113,.09))}
+.arcade-tile-icon{color:#fff;background:linear-gradient(135deg,#E63946,#2FBF71)}
+
+/* 404 page */
+body>.wrap>h1{background:linear-gradient(90deg,#E63946,#FFD98E,#2FBF71);-webkit-background-clip:text;background-clip:text;color:transparent}
+body>.wrap>.home-link{color:#B9D3C2}
+
+/* string lights */
+.xmas-host{position:relative}
+.xmas-lights{position:absolute;left:22px;right:22px;top:0;height:34px;display:flex;justify-content:space-between;pointer-events:none;z-index:3}
+.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:-6px;height:14px;border-bottom:2px solid #2c5a43;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.9}
+.xmas-lights i{position:relative;top:4px;width:9px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:xm-blink 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.xmas-lights i:nth-child(odd){top:9px}
+.xmas-lights i::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#2b2b2b;border-radius:1px}
+@keyframes xm-blink{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+
+/* santa hat (sized from the title's font size) */
+.xmas-hat{display:inline-block;position:relative}
+.xmas-hat::before{content:"";position:absolute;left:-.28em;top:-.5em;width:.72em;height:.6em;transform:rotate(-14deg);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Cpath d='M6 36C8 14 24 4 42 8c-8 4-10 12-8 28z' fill='%23e63946'/%3E%3Cpath d='M42 8c6 2 9 8 7 15' fill='none' stroke='%23e63946' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='27' r='6' fill='%23fff'/%3E%3Crect x='2' y='33' width='42' height='11' rx='5.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+html[dir="rtl"] .xmas-hat::before{left:auto;right:-.28em;transform:scaleX(-1) rotate(-14deg)}
+
+/* greeting pill */
+.xmas-greet{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin-top:10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+  background:linear-gradient(90deg,rgba(230,57,70,.22),rgba(47,191,113,.22));color:#FFF8F0;font:700 13px/1.3 system-ui,sans-serif;-webkit-text-fill-color:#FFF8F0}
+.xmas-greet.center{margin-inline:auto}
+
+#xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){.xmas-lights i{animation:none}}
