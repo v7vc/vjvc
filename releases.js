@@ -1,6 +1,7 @@
 (function () {
   var TTL = 30 * 60 * 1000;
-  var RANK = ['.exe', '.msi', '.zip', '.rar', '.7z'];
+  var RANK = ['.apk', '.exe', '.msi', '.zip', '.rar', '.7z'];
+  var PREFER = ['arm64-v8a.apk', 'windows-64.zip', 'windows-x64.zip'];
 
   function page(repo) {
     return 'https://github.com/' + repo + '/releases/latest';
@@ -11,6 +12,14 @@
   }
 
   function pick(assets) {
+    var list = Array.isArray(assets) ? assets : [];
+    for (var p = 0; p < PREFER.length; p++) {
+      for (var i = 0; i < list.length; i++) {
+        var a = list[i];
+        if (a && a.browser_download_url && (!a.state || a.state === 'uploaded') &&
+            String(a.name || '').toLowerCase().indexOf(PREFER[p]) !== -1) return a;
+      }
+    }
     var best = null, bestRank = RANK.length;
     (Array.isArray(assets) ? assets : []).forEach(function (a) {
       if (!a || !a.browser_download_url || (a.state && a.state !== 'uploaded')) return;
