@@ -951,7 +951,7 @@
 :root{--bg:#1A0F08;--bg2:#241408;--surf:#2B1A0C;--surf2:#3A2210;--text:#FFF6EC;--ink:#FFF6EC;--dk:#1A0F08;--muted:#E8C9A8;--line:rgba(255,237,213,.11);--line2:rgba(255,237,213,.22);--edge:rgba(255,237,213,.24);--edge-soft:rgba(255,237,213,.12);--sh:transparent;--pink:#F97316;--pink-soft:#FED7AA;--blue:#F59E0B;--rose:#FB923C;--peach:#FFD0A6;--sun:#FFD166;--mint:#7BE0B0;--surface:#2B1A0C;--radius:16px;color-scheme:dark}
 html{scrollbar-color:#EA580C var(--bg);scroll-behavior:smooth}
 html[lang] body,body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--text);animation:none;padding-bottom:100px;background:radial-gradient(70% 45% at 12% -5%,rgba(249,115,22,.2),transparent 70%),radial-gradient(50% 35% at 100% 10%,rgba(245,158,11,.08),transparent 70%),var(--bg)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:5px;z-index:60;pointer-events:none;background:linear-gradient(#5CC8F5 0 20%,#F5A9B8 20% 40%,#fff 40% 60%,#F5A9B8 60% 80%,#5CC8F5 80%)}
+body::before{display:none}
 body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 ::selection{background:var(--pink);color:#fff}
 .page{padding-top:36px}
@@ -1109,6 +1109,10 @@ body{background:
 .menu-item{width:100%;box-sizing:border-box}
 @media(max-width:960px){.menu-list{overflow-y:visible}.menu-item{flex:none;border-radius:16px !important;padding:9px 10px !important}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.social:hover,.app-card:hover,.arcade-tile:hover,.menu-item:hover,.dock a:hover{transform:none}}
+.vjvc-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.5;animation:orb-float 14s ease-in-out infinite alternate}
+@keyframes orb-float{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-50px) scale(1.15)}}
+.vjvc-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#FB923C;box-shadow:0 0 10px 2px rgba(249,115,22,.8)}
+@media(prefers-reduced-motion:reduce){.vjvc-orb{animation:none}}
 </style>
 </head>
 <body>

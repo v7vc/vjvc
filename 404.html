@@ -127,6 +127,10 @@ body{background:
 .menu-item{width:100%;box-sizing:border-box}
 @media(max-width:960px){.menu-list{overflow-y:visible}.menu-item{flex:none;border-radius:16px !important;padding:9px 10px !important}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.social:hover,.app-card:hover,.arcade-tile:hover,.menu-item:hover,.dock a:hover{transform:none}}
+.vjvc-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.5;animation:orb-float 14s ease-in-out infinite alternate}
+@keyframes orb-float{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-50px) scale(1.15)}}
+.vjvc-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#FB923C;box-shadow:0 0 10px 2px rgba(249,115,22,.8)}
+@media(prefers-reduced-motion:reduce){.vjvc-orb{animation:none}}
 </style>
 </head>
 <body>
@@ -140,6 +144,23 @@ body{background:
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
   els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%4,3)*60)+'ms';io.observe(el);});
+})();
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  [['12%','8%','220px','#F97316'],['82%','65%','260px','#EA580C'],['60%','12%','150px','#F59E0B']].forEach(function(o,i){
+    var d=document.createElement('div');d.className='vjvc-orb';d.setAttribute('aria-hidden','true');
+    d.style.cssText='left:'+o[0]+';top:'+o[1]+';width:'+o[2]+';height:'+o[2]+';background:'+o[3]+';animation-delay:'+(i*2.5)+'s';
+    document.body.appendChild(d);
+  });
+  addEventListener('pointerdown',function(e){
+    for(var i=0;i<10;i++){var s=document.createElement('span');s.className='vjvc-spark';
+      s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+      var a=Math.random()*6.283,d=34+Math.random()*46;
+      s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-18)+'px) scale(0)',opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);
+    }
+  },{passive:true});
 })();
 </script>
 </body>
