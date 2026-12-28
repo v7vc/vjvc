@@ -1006,7 +1006,7 @@ h2{letter-spacing:-.01em}
 .status-dot{background:var(--mint);box-shadow:0 0 0 4px rgba(123,224,176,.18)}
 .flag{border:1px solid var(--line2);border-radius:10px;box-shadow:none}
 .flag:hover{border-color:var(--pink-soft);box-shadow:none}
-.modal-overlay{background:rgba(3,10,7,.72);backdrop-filter:none}
+.modal-overlay{background:rgba(13,6,24,.72);backdrop-filter:none}
 .modal-box{background:var(--surf);color:var(--text);border:1px solid var(--line2);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .new-badge{background:var(--sun);color:var(--dk);border:0;border-radius:999px;box-shadow:none;letter-spacing:0;transform:none;font-weight:800}
 .best-line{color:var(--pink-soft)}
@@ -1031,7 +1031,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.faq-q:focus-
 h1{font-size:clamp(48px,9vw,96px)}
 
 .dock{position:fixed;inset-inline:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:55;display:flex;justify-content:center;pointer-events:none}
-.dock nav{pointer-events:auto;display:flex;gap:2px;padding:5px;background:rgba(16,38,28,.94);border:1px solid var(--line2);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.dock nav{pointer-events:auto;display:flex;gap:2px;padding:5px;background:rgba(29,16,51,.92);border:1px solid var(--line2);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
 .dock a{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;transition:background .12s,color .12s}
 .dock a:hover{background:rgba(255,255,255,.08);color:var(--text)}
 .dock a[aria-current="page"]{background:var(--text);color:var(--dk)}
@@ -1066,6 +1066,50 @@ h1{font-size:clamp(48px,9vw,96px)}
     ::selection{background:#A855F7;color:#fff}
     :focus-visible{outline:2px solid #C084FC;outline-offset:3px}
   </style>
+<style id="vjvc-ui">
+/* vjvc purple UI refresh: layout fixes + motion */
+:root{--violet:#A855F7;--violet-2:#7C3AED;--violet-soft:#E9D5FF}
+body{background:
+ radial-gradient(60% 40% at 8% -5%,rgba(168,85,247,.28),transparent 70%),
+ radial-gradient(45% 32% at 100% 8%,rgba(217,70,239,.12),transparent 70%),
+ radial-gradient(55% 40% at 50% 110%,rgba(124,58,237,.18),transparent 70%),#140B24 !important}
+.dock nav{background:rgba(29,16,51,.92) !important;border-color:rgba(192,132,252,.35) !important;backdrop-filter:blur(14px);box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(168,85,247,.12),0 8px 28px rgba(124,58,237,.35) !important}
+.dock a{transition:background .2s,color .2s,transform .2s}
+.dock a:hover{transform:translateY(-1px)}
+.dock a[aria-current="page"]{background:linear-gradient(135deg,#A855F7,#7C3AED) !important;color:#fff !important;box-shadow:0 6px 18px rgba(168,85,247,.45)}
+#lang-toggle,.lang-toggle{display:inline-flex !important}
+.hero,.freelance-panel,.arcade-panel,.menu,.stage{box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05) !important}
+.social,.app-card,.arcade-tile,.menu-item,.card{transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,background .22s,box-shadow .22s !important}
+.social:hover,.app-card:hover,.arcade-tile:hover,.menu-item:hover{transform:translateY(-3px);border-color:rgba(192,132,252,.55) !important;box-shadow:0 14px 34px rgba(124,58,237,.28)}
+.freelance-go,.arcade-go{background:linear-gradient(135deg,#A855F7,#7C3AED) !important;color:#fff !important;box-shadow:0 10px 26px rgba(168,85,247,.4)}
+.freelance-go:hover,.arcade-go:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.gradient-text{background:linear-gradient(100deg,#F5D0FE,#C084FC 45%,#8B5CF6) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}
+/* homepage panels: stack instead of squeezing/overlapping */
+@media(max-width:900px){
+ .freelance-panel,.arcade-panel{grid-template-columns:minmax(0,1fr) !important;gap:18px;padding:22px}
+ .freelance-card,.arcade-card{max-width:none !important;margin-inline-start:0 !important;width:100%}
+ .freelance-cta,.arcade-cta{max-width:none}
+ .freelance-go,.arcade-go{align-self:flex-start}
+}
+@media(max-width:560px){
+ .freelance-panel,.arcade-panel{padding:18px;border-radius:24px}
+ .arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .freelance-top h2,.arcade-top h2{font-size:23px}
+ .topline{flex-wrap:wrap;gap:10px}
+}
+/* tools menu: search icon clear of text, groups on their own rows */
+.search{position:relative !important;display:block !important;padding:0 !important}
+.search svg{position:absolute !important;top:50%;inset-inline-start:13px;transform:translateY(-50%);width:16px;height:16px;pointer-events:none;color:var(--muted)}
+.search input{width:100%;box-sizing:border-box;padding:12px 44px !important;padding-inline-start:40px !important}
+.search kbd{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%)}
+.menu-list{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;overflow-x:hidden !important}
+.menu-group{display:block !important;width:100%;margin:14px 8px 2px}
+.menu-item{width:100%;box-sizing:border-box}
+@media(max-width:960px){.menu-list{overflow-y:visible}.menu-item{flex:none;border-radius:16px !important;padding:9px 10px !important}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.social:hover,.app-card:hover,.arcade-tile:hover,.menu-item:hover,.dock a:hover{transform:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1753,6 +1797,14 @@ h1{font-size:clamp(48px,9vw,96px)}
   var last=window.scrollY;
   addEventListener('scroll',function(){var y=window.scrollY;if(y>last+6&&y>200)box.classList.add('away');else if(y<last-6)box.classList.remove('away');last=y;},{passive:true});
   draw();
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('section,.menu,.stage,.app-card,.social');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%4,3)*60)+'ms';io.observe(el);});
 })();
 </script>
 </body>
