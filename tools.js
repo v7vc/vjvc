@@ -53,6 +53,23 @@ const S = {
   n_units: ['Unit converter', 'مبدل واحد'],
   d_units: ['Length, weight, temperature, area, volume, speed, time, data and more.', 'طول، وزن، دما، مساحت، حجم، سرعت، زمان، داده و بیشتر.'],
   k_units: ['unit converter length weight mass temperature area volume speed time data energy pressure مبدل واحد طول وزن دما', ''],
+  n_date: ['Date converter', 'مبدل تاریخ'],
+  d_date: ['Convert between Jalali (Shamsi) and Gregorian dates, with weekday and day of year.', 'بین تاریخ شمسی و میلادی تبدیل کن، همراه با روز هفته و روز سال.'],
+  k_date: ['date converter jalali shamsi persian gregorian calendar nowruz تاریخ شمسی میلادی تبدیل تقویم نوروز جلالی', ''],
+  dtJalali: ['Jalali (Shamsi)', 'شمسی (جلالی)'],
+  dtGreg: ['Gregorian', 'میلادی'],
+  dtYear: ['Year', 'سال'],
+  dtMonth: ['Month', 'ماه'],
+  dtDay: ['Day', 'روز'],
+  dtToday: ['Today', 'امروز'],
+  dtWeekday: ['Weekday', 'روز هفته'],
+  dtDayOfYear: ['Day of year', 'روز سال'],
+  dtLeft: ['Days left in year', 'روز مانده تا پایان سال'],
+  dtLeap: ['Leap year', 'سال کبیسه'],
+  dtYes: ['Yes', 'بله'],
+  dtNo: ['No', 'نه'],
+  dtInvalid: ['That date does not exist. Check the day and month.', 'این تاریخ وجود نداره. روز و ماه رو چک کن.'],
+  dtRange: ['Jalali years 1200–1500 are supported.', 'سال‌های شمسی ۱۲۰۰ تا ۱۵۰۰ پشتیبانی میشن.'],
   copy: ['Copy', 'کپی'],
   copied: ['Copied', 'کپی شد'],
   copyFail: ['Could not copy', 'کپی نشد'],
@@ -297,7 +314,8 @@ const ICON = {
   shadow: '<rect x="4" y="4" width="12" height="12" rx="3"/><path d="M19 8v9a2 2 0 0 1-2 2H8"/>',
   retro: '<rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 20h8M12 17v3"/><path d="m7 9 2.500 2L7 13M12 13h4"/>',
   password: '<rect x="4.500" y="10.500" width="15" height="10" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/><circle cx="12" cy="15.500" r="1.200" fill="currentColor"/>',
-  units: '<path d="M4 17 17 4l3 3L7 20z"/><path d="m8 13 2 2M11 10l2 2M14 7l2 2"/>'
+  units: '<path d="M4 17 17 4l3 3L7 20z"/><path d="m8 13 2 2M11 10l2 2M14 7l2 2"/>',
+  date: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/>'
 };
 const svgOf = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[id] + '</svg>';
 
@@ -308,7 +326,8 @@ const TOOLS = [
   { id: 'qr', g: 'dev' },
   { id: 'prices', g: 'daily' },
   { id: 'password', g: 'daily' },
-  { id: 'units', g: 'daily' }
+  { id: 'units', g: 'daily' },
+  { id: 'date', g: 'daily' }
 ];
 const GROUPS = ['daily', 'img', 'dev'];
 
@@ -1886,5 +1905,173 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !$
 hooks.enter.push(id => { if (id === 'prices') { lastLoad = Date.now(); if (!series.length) load(); else { paintHead(); draw(); refresh(); } } });
 hooks.lang.push(() => { paintHead(); draw(); });
 window.addEventListener('resize', () => { if (!$('v-prices').hidden) draw(); });
+})();
+(function () {
+'use strict';
+const { t, $, esc, copyText, hooks, getLang } = window.TT;
+
+/* Jalali arithmetic (jalaali-js algorithm, implemented inline) */
+const BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+const div = (a, b) => Math.trunc(a / b);
+const mod = (a, b) => a - Math.trunc(a / b) * b;
+function jalCal(jy) {
+  const bl = BREAKS.length, gy = jy + 621;
+  let leapJ = -14, jp = BREAKS[0], jump = 0;
+  for (let i = 1; i < bl; i++) {
+    const jm = BREAKS[i]; jump = jm - jp;
+    if (jy < jm) break;
+    leapJ += div(jump, 33) * 8 + div(mod(jump, 33), 4);
+    jp = jm;
+  }
+  let n = jy - jp;
+  leapJ += div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+  if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+  const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+  const march = 20 + leapJ - leapG;
+  if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+  let leap = mod(mod(n + 1, 33) - 1, 4);
+  if (leap === -1) leap = 4;
+  return { leap, gy, march };
+}
+function g2d(gy, gm, gd) {
+  let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4) + div(153 * mod(gm + 9, 12) + 2, 5) + gd - 34840408;
+  d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+  return d;
+}
+function d2g(jdn) {
+  let j = 4 * jdn + 139361631;
+  j += div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+  const i = div(mod(j, 1461), 4) * 5 + 308;
+  const gd = div(mod(i, 153), 5) + 1;
+  const gm = mod(div(i, 153), 12) + 1;
+  const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+  return { gy, gm, gd };
+}
+function j2d(jy, jm, jd) {
+  const r = jalCal(jy);
+  return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+}
+function d2j(jdn) {
+  const gy = d2g(jdn).gy;
+  let jy = gy - 621;
+  const r = jalCal(jy);
+  const jdn1f = g2d(gy, 3, r.march);
+  let k = jdn - jdn1f;
+  if (k >= 0) {
+    if (k <= 185) return { jy, jm: 1 + div(k, 31), jd: mod(k, 31) + 1 };
+    k -= 186;
+  } else {
+    jy -= 1; k += 179;
+    if (r.leap === 1) k += 1;
+  }
+  return { jy, jm: 7 + div(k, 30), jd: mod(k, 30) + 1 };
+}
+const toJalali = (gy, gm, gd) => d2j(g2d(gy, gm, gd));
+const toGregorian = (jy, jm, jd) => d2g(j2d(jy, jm, jd));
+const isLeapJ = jy => jalCal(jy).leap === 0;
+const isLeapG = gy => (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0;
+const jMonthLen = (jy, jm) => jm <= 6 ? 31 : jm <= 11 ? 30 : (isLeapJ(jy) ? 30 : 29);
+const GMLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const gMonthLen = (gy, gm) => gm === 2 && isLeapG(gy) ? 29 : GMLEN[gm - 1];
+
+const JM = [['Farvardin', 'فروردین'], ['Ordibehesht', 'اردیبهشت'], ['Khordad', 'خرداد'], ['Tir', 'تیر'], ['Mordad', 'مرداد'], ['Shahrivar', 'شهریور'], ['Mehr', 'مهر'], ['Aban', 'آبان'], ['Azar', 'آذر'], ['Dey', 'دی'], ['Bahman', 'بهمن'], ['Esfand', 'اسفند']];
+const GM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const GMFA = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
+const WD = [['Sunday', 'یکشنبه'], ['Monday', 'دوشنبه'], ['Tuesday', 'سه‌شنبه'], ['Wednesday', 'چهارشنبه'], ['Thursday', 'پنجشنبه'], ['Friday', 'جمعه'], ['Saturday', 'شنبه']];
+
+const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+const parseNum = v => {
+  const s = String(v).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+  return /^\d+$/.test(s) ? parseInt(s, 10) : NaN;
+};
+
+let cur = null; /* {jy,jm,jd,gy,gm,gd} */
+
+function fillMonths() {
+  const li = getLang() === 'fa' ? 1 : 0;
+  const jm = $('dt-jm'), gm = $('dt-gm');
+  const jv = jm.value || '1', gv = gm.value || '1';
+  jm.innerHTML = JM.map((m, i) => '<option value="' + (i + 1) + '">' + esc(m[li]) + '</option>').join('');
+  gm.innerHTML = GM.map((m, i) => '<option value="' + (i + 1) + '">' + esc(getLang() === 'fa' ? GMFA[i] : m) + '</option>').join('');
+  jm.value = jv; gm.value = gv;
+}
+
+function paint() {
+  if (!cur) return;
+  const li = getLang() === 'fa' ? 1 : 0;
+  $('dt-jy').value = faNum(cur.jy); $('dt-jm').value = cur.jm; $('dt-jd').value = faNum(cur.jd);
+  $('dt-gy').value = faNum(cur.gy); $('dt-gm').value = cur.gm; $('dt-gd').value = faNum(cur.gd);
+  const wd = new Date(Date.UTC(cur.gy, cur.gm - 1, cur.gd)).getUTCDay();
+  const jFull = faNum(cur.jd) + ' ' + JM[cur.jm - 1][li] + ' ' + faNum(cur.jy);
+  const gFull = getLang() === 'fa'
+    ? faNum(cur.gd) + ' ' + GMFA[cur.gm - 1] + ' ' + faNum(cur.gy)
+    : GM[cur.gm - 1] + ' ' + cur.gd + ', ' + cur.gy;
+  $('dt-jfull').textContent = WD[wd][li] + '، ' + jFull;
+  if (getLang() === 'en') $('dt-jfull').textContent = WD[wd][0] + ', ' + JM[cur.jm - 1][0] + ' ' + cur.jd + ', ' + cur.jy;
+  $('dt-gfull').textContent = gFull;
+  const jDoy = j2d(cur.jy, cur.jm, cur.jd) - j2d(cur.jy, 1, 1) + 1;
+  const jYearLen = isLeapJ(cur.jy) ? 366 : 365;
+  const gDoy = g2d(cur.gy, cur.gm, cur.gd) - g2d(cur.gy, 1, 1) + 1;
+  const gYearLen = isLeapG(cur.gy) ? 366 : 365;
+  const stat = (label, val) => '<div class="dt-stat"><small>' + esc(label) + '</small><b>' + esc(val) + '</b></div>';
+  $('dt-stats').innerHTML =
+    stat(t('dtWeekday'), WD[wd][li]) +
+    stat(t('dtDayOfYear') + ' (' + t('dtJalali') + ')', faNum(jDoy)) +
+    stat(t('dtLeft') + ' (' + t('dtJalali') + ')', faNum(jYearLen - jDoy)) +
+    stat(t('dtLeap') + ' (' + t('dtJalali') + ')', t(isLeapJ(cur.jy) ? 'dtYes' : 'dtNo')) +
+    stat(t('dtDayOfYear') + ' (' + t('dtGreg') + ')', faNum(gDoy)) +
+    stat(t('dtLeft') + ' (' + t('dtGreg') + ')', faNum(gYearLen - gDoy)) +
+    stat(t('dtLeap') + ' (' + t('dtGreg') + ')', t(isLeapG(cur.gy) ? 'dtYes' : 'dtNo'));
+  $('dt-stat').hidden = true;
+}
+
+function setFromGreg(gy, gm, gd) {
+  const j = toJalali(gy, gm, gd);
+  cur = { jy: j.jy, jm: j.jm, jd: j.jd, gy, gm, gd };
+  paint();
+}
+function setFromJalali(jy, jm, jd) {
+  const g = toGregorian(jy, jm, jd);
+  cur = { jy, jm, jd, gy: g.gy, gm: g.gm, gd: g.gd };
+  paint();
+}
+function showErr(key) {
+  const el = $('dt-stat');
+  el.hidden = false;
+  el.className = 'status no t';
+  el.textContent = t(key);
+}
+function fromJalaliInputs() {
+  const jy = parseNum($('dt-jy').value), jm = parseInt($('dt-jm').value, 10), jd = parseNum($('dt-jd').value);
+  if (!jy || !jd) return;
+  if (jy < 1200 || jy > 1500) return showErr('dtRange');
+  if (jd < 1 || jd > jMonthLen(jy, jm)) return showErr('dtInvalid');
+  setFromJalali(jy, jm, jd);
+}
+function fromGregInputs() {
+  const gy = parseNum($('dt-gy').value), gm = parseInt($('dt-gm').value, 10), gd = parseNum($('dt-gd').value);
+  if (!gy || !gd) return;
+  if (gy < 1821 || gy > 2121) return showErr('dtRange');
+  if (gd < 1 || gd > gMonthLen(gy, gm)) return showErr('dtInvalid');
+  setFromGreg(gy, gm, gd);
+}
+function today() {
+  const n = new Date();
+  setFromGreg(n.getFullYear(), n.getMonth() + 1, n.getDate());
+}
+
+['dt-jy', 'dt-jd'].forEach(id => $(id).addEventListener('input', fromJalaliInputs));
+$('dt-jm').addEventListener('change', fromJalaliInputs);
+['dt-gy', 'dt-gd'].forEach(id => $(id).addEventListener('input', fromGregInputs));
+$('dt-gm').addEventListener('change', fromGregInputs);
+$('dt-today').addEventListener('click', today);
+$('dt-copy').addEventListener('click', () => {
+  if (!cur) return;
+  copyText($('dt-jfull').textContent + ' = ' + $('dt-gfull').textContent);
+});
+hooks.lang.push(() => { fillMonths(); paint(); });
+hooks.enter.push(id => { if (id === 'date' && !cur) today(); });
+fillMonths();
+today();
 })();
 window.TT.init();

@@ -507,6 +507,34 @@ body{background:
             <div class="field"><span class="lbl" data-i="allUnits"></span><div class="table" id="u-table"></div></div>
           </div>
         </div>
+        <div class="view" id="v-date" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="date"></span><div><h2 data-i="n_date"></h2><p data-i="d_date"></p></div></div>
+          <div class="split even">
+            <div class="panel">
+              <span class="lbl" data-i="dtJalali"></span>
+              <div class="dt-row">
+                <div class="field"><label for="dt-jy" data-i="dtYear"></label><input class="inp mono" id="dt-jy" inputmode="numeric" autocomplete="off"></div>
+                <div class="field"><label for="dt-jm" data-i="dtMonth"></label><select class="inp" id="dt-jm"></select></div>
+                <div class="field"><label for="dt-jd" data-i="dtDay"></label><input class="inp mono" id="dt-jd" inputmode="numeric" autocomplete="off"></div>
+              </div>
+              <p class="dt-full" id="dt-jfull"></p>
+            </div>
+            <div class="panel">
+              <span class="lbl" data-i="dtGreg"></span>
+              <div class="dt-row">
+                <div class="field"><label for="dt-gy" data-i="dtYear"></label><input class="inp mono" id="dt-gy" inputmode="numeric" autocomplete="off"></div>
+                <div class="field"><label for="dt-gm" data-i="dtMonth"></label><select class="inp" id="dt-gm"></select></div>
+                <div class="field"><label for="dt-gd" data-i="dtDay"></label><input class="inp mono" id="dt-gd" inputmode="numeric" autocomplete="off"></div>
+              </div>
+              <p class="dt-full" id="dt-gfull"></p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="dt-stats" id="dt-stats"></div>
+            <div class="status idle t" id="dt-stat" hidden></div>
+            <div class="row"><button type="button" class="btn primary" id="dt-today" data-i="dtToday"></button><button type="button" class="btn" id="dt-copy" data-i="copy"></button></div>
+          </div>
+        </div>
       </section>
     </div>
     <p class="copyright" dir="ltr">© 2026 vjvc</p>
