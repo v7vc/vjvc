@@ -2,22 +2,22 @@
 <html lang="en" dir="ltr">
 <head>
   <meta name="color-scheme" content="dark">
-  <script>try{localStorage.setItem("lang","en")}catch(e){}</script>
+  <script>try{var l=localStorage.getItem("lang");if(l==="fa"){document.documentElement.lang="fa";document.documentElement.dir="rtl"}}catch(e){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B1A14">
+  <meta name="theme-color" content="#140B24">
   <title>vjvc</title>
   <meta name="description" content="vjvc&#039;s corner of the internet - links, an OC, and whatever else.">
-  <link rel="canonical" href="https://v7vc.github.io/site">
+  <link rel="canonical" href="https://vjvc.vercel.app/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="vjvc">
   <meta property="og:description" content="vjvc&#039;s corner of the internet - links, an OC, and whatever else.">
-  <meta property="og:url" content="https://v7vc.github.io/site">
-  <meta property="og:image" content="https://v7vc.github.io/site/og.jpg">
+  <meta property="og:url" content="https://vjvc.vercel.app/">
+  <meta property="og:image" content="https://vjvc.vercel.app/oc.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="vjvc">
   <meta name="twitter:description" content="vjvc&#039;s corner of the internet - links, an OC, and whatever else.">
-  <meta name="twitter:image" content="https://v7vc.github.io/site/og.jpg">
+  <meta name="twitter:image" content="https://vjvc.vercel.app/oc.png">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,14 +25,14 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0B1A14;
-      --text: #FFF8F0;
-      --muted: #B9D3C2;
-      --line: rgba(255,244,230, 0.16);
-      --pink: #E63946;
-      --pink-soft: #FFD98E;
-      --blue: #2FBF71;
-      --surface: rgba(255,248,240, 0.07);
+      --bg: #140B24;
+      --text: #F7F2FF;
+      --muted: #CDBCE8;
+      --line: rgba(237,233,255, 0.16);
+      --pink: #A855F7;
+      --pink-soft: #E9D5FF;
+      --blue: #8B5CF6;
+      --surface: rgba(247,242,255, 0.07);
       --radius: 28px;
     }
 
@@ -46,14 +46,11 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 16% 12%, rgba(230,57,70, 0.15), transparent 30%),
-        radial-gradient(circle at 88% 16%, rgba(255,217,142, 0.08), transparent 28%),
-        radial-gradient(circle at 50% 92%, rgba(47,191,113, 0.08), transparent 34%),
+        radial-gradient(circle at 16% 12%, rgba(168,85,247, 0.15), transparent 30%),
+        radial-gradient(circle at 88% 16%, rgba(233,213,255, 0.08), transparent 28%),
+        radial-gradient(circle at 50% 92%, rgba(139,92,246, 0.08), transparent 34%),
         var(--bg);
       animation: page-fade-in 0.4s ease-out;
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
     }
 
     @keyframes page-fade-in {
@@ -108,7 +105,7 @@
       overflow: visible;
       border: 1px solid var(--line);
       border-radius: calc(var(--radius) + 10px);
-      background: linear-gradient(145deg, rgba(255,248,240, 0.105), rgba(255,248,240, 0.045));
+      background: linear-gradient(145deg, rgba(247,242,255, 0.105), rgba(247,242,255, 0.045));
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.36);
       backdrop-filter: blur(22px);
     }
@@ -137,14 +134,14 @@
       border-radius: 10px;
       overflow: hidden;
       cursor: pointer;
-      box-shadow: 0 14px 30px rgba(230,57,70, 0.16);
+      box-shadow: 0 14px 30px rgba(168,85,247, 0.16);
       background: #fff;
       transition: transform 180ms ease, box-shadow 180ms ease;
     }
 
     .flag:hover {
       transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 18px 36px rgba(230,57,70, 0.26);
+      box-shadow: 0 18px 36px rgba(168,85,247, 0.26);
     }
 
     .flag:focus-visible {
@@ -160,7 +157,7 @@
       padding: 7px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255,248,240, 0.06);
+      background: rgba(247,242,255, 0.06);
       color: var(--text);
       font-family: inherit;
       font-size: 13px;
@@ -170,8 +167,8 @@
     }
 
     .lang-toggle:hover {
-      background: rgba(255,248,240, 0.12);
-      border-color: rgba(255,217,142, 0.4);
+      background: rgba(247,242,255, 0.12);
+      border-color: rgba(233,213,255, 0.4);
     }
 
     .modal-overlay {
@@ -231,7 +228,7 @@
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--pink), var(--pink-soft));
-      color: #0B1A14;
+      color: #140B24;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
@@ -286,7 +283,7 @@
       padding: 7px 14px 7px 10px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255,248,240, 0.06);
+      background: rgba(247,242,255, 0.06);
       color: var(--muted);
       font-size: 13px;
     }
@@ -297,7 +294,7 @@
       flex: 0 0 auto;
       border-radius: 50%;
       background: var(--pink);
-      box-shadow: 0 0 0 3px rgba(230,57,70, 0.18);
+      box-shadow: 0 0 0 3px rgba(168,85,247, 0.18);
     }
 
     .socials {
@@ -315,7 +312,7 @@
       padding: 15px;
       border: 1px solid var(--line);
       border-radius: 23px;
-      background: rgba(255,248,240, 0.06);
+      background: rgba(247,242,255, 0.06);
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
     }
 
@@ -325,8 +322,8 @@
 
     .social:hover {
       transform: translateY(-2px);
-      border-color: rgba(255,217,142, 0.4);
-      background: rgba(255,248,240, 0.1);
+      border-color: rgba(233,213,255, 0.4);
+      background: rgba(247,242,255, 0.1);
     }
 
     .social-icon {
@@ -335,15 +332,15 @@
       display: grid;
       place-items: center;
       border-radius: 18px;
-      color: #0B1A14;
+      color: #140B24;
       background: linear-gradient(135deg, var(--pink), var(--pink-soft));
-      box-shadow: 0 16px 34px rgba(230,57,70, 0.18);
+      box-shadow: 0 16px 34px rgba(168,85,247, 0.18);
     }
 
     .social-icon svg {
       width: 26px;
       height: 26px;
-      color: #0B1A14;
+      color: #140B24;
     }
 
     .social strong {
@@ -371,8 +368,8 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background:
-        radial-gradient(circle at 24% 16%, rgba(255,217,142, 0.16), transparent 34%),
-        rgba(255,248,240, 0.055);
+        radial-gradient(circle at 24% 16%, rgba(233,213,255, 0.16), transparent 34%),
+        rgba(247,242,255, 0.055);
     }
 
     .oc-image {
@@ -398,9 +395,9 @@
       aspect-ratio: 1 / 1.18;
       display: grid;
       place-items: center;
-      border: 1.5px dashed rgba(255,217,142, 0.42);
+      border: 1.5px dashed rgba(233,213,255, 0.42);
       border-radius: 30px;
-      background: rgba(255,248,240, 0.055);
+      background: rgba(247,242,255, 0.055);
     }
 
     .oc-placeholder p {
@@ -438,7 +435,7 @@
       padding: 28px;
       border: 1px solid var(--line);
       border-radius: calc(var(--radius) + 10px);
-      background: linear-gradient(145deg, rgba(255,248,240, 0.105), rgba(255,248,240, 0.045));
+      background: linear-gradient(145deg, rgba(247,242,255, 0.105), rgba(247,242,255, 0.045));
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.36);
       backdrop-filter: blur(22px);
     }
@@ -464,9 +461,9 @@
       display: grid;
       place-items: center;
       border-radius: 15px;
-      color: #0B1A14;
+      color: #140B24;
       background: linear-gradient(135deg, var(--pink), var(--blue));
-      box-shadow: 0 14px 30px rgba(230,57,70, 0.24);
+      box-shadow: 0 14px 30px rgba(168,85,247, 0.24);
     }
 
     .freelance-icon svg {
@@ -501,7 +498,7 @@
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--pink), var(--pink-soft));
-      color: #0B1A14;
+      color: #140B24;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
@@ -533,7 +530,7 @@
       padding: 18px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: linear-gradient(160deg, rgba(230,57,70, 0.12), rgba(47,191,113, 0.07));
+      background: linear-gradient(160deg, rgba(168,85,247, 0.12), rgba(139,92,246, 0.07));
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     }
 
@@ -573,7 +570,7 @@
       padding: 6px 12px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255,248,240, 0.06);
+      background: rgba(247,242,255, 0.06);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 600;
@@ -582,7 +579,7 @@
     .freelance-chip.main {
       border-color: transparent;
       background: linear-gradient(135deg, var(--pink), var(--pink-soft));
-      color: #0B1A14; background-origin: border-box;}
+      color: #140B24; background-origin: border-box;}
 
     .freelance-meta {
       display: flex;
@@ -616,7 +613,7 @@
       padding: 28px;
       border: 1px solid var(--line);
       border-radius: calc(var(--radius) + 10px);
-      background: linear-gradient(145deg, rgba(255,248,240, 0.105), rgba(255,248,240, 0.045));
+      background: linear-gradient(145deg, rgba(247,242,255, 0.105), rgba(247,242,255, 0.045));
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.36);
       backdrop-filter: blur(22px);
     }
@@ -642,9 +639,9 @@
       display: grid;
       place-items: center;
       border-radius: 15px;
-      color: #0B1A14;
+      color: #140B24;
       background: linear-gradient(135deg, var(--blue), var(--pink));
-      box-shadow: 0 14px 30px rgba(47,191,113, 0.2);
+      box-shadow: 0 14px 30px rgba(139,92,246, 0.2);
     }
 
     .arcade-icon svg {
@@ -678,7 +675,7 @@
       padding: 12px 24px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--pink), var(--pink-soft));
-      color: #0B1A14;
+      color: #140B24;
       font-size: 14px;
       font-weight: 700;
       transition: filter 180ms ease, transform 180ms ease;
@@ -709,7 +706,7 @@
       padding: 18px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: linear-gradient(160deg, rgba(230,57,70, 0.12), rgba(47,191,113, 0.07));
+      background: linear-gradient(160deg, rgba(168,85,247, 0.12), rgba(139,92,246, 0.07));
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     }
 
@@ -750,14 +747,14 @@
       padding: 12px;
       border: 1px solid var(--line);
       border-radius: 18px;
-      background: rgba(255,248,240, 0.06);
+      background: rgba(247,242,255, 0.06);
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
     }
 
     .arcade-tile:hover {
       transform: translateY(-2px);
-      border-color: rgba(255,217,142, 0.4);
-      background: rgba(255,248,240, 0.1);
+      border-color: rgba(233,213,255, 0.4);
+      background: rgba(247,242,255, 0.1);
     }
 
     .arcade-tile-icon {
@@ -767,7 +764,7 @@
       display: grid;
       place-items: center;
       border-radius: 12px;
-      color: #0B1A14;
+      color: #140B24;
       background: linear-gradient(135deg, var(--pink), var(--blue));
     }
 
@@ -830,7 +827,7 @@
       padding: 20px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(255,248,240, 0.09), rgba(255,248,240, 0.04));
+      background: linear-gradient(145deg, rgba(247,242,255, 0.09), rgba(247,242,255, 0.04));
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
       backdrop-filter: blur(18px);
       transition: transform 180ms ease, border-color 180ms ease;
@@ -838,7 +835,7 @@
 
     .app-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(255,217,142, 0.4);
+      border-color: rgba(233,213,255, 0.4);
     }
 
     .app-top {
@@ -857,9 +854,9 @@
       font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #0B1A14;
+      color: #140B24;
       background: linear-gradient(135deg, var(--blue), var(--pink-soft));
-      box-shadow: 0 14px 30px rgba(47,191,113, 0.16);
+      box-shadow: 0 14px 30px rgba(139,92,246, 0.16);
     }
 
     .app-name {
@@ -912,7 +909,7 @@
       padding: 10px 8px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: rgba(255,248,240, 0.06);
+      background: rgba(247,242,255, 0.06);
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
@@ -920,14 +917,14 @@
     }
 
     .app-link:hover {
-      background: rgba(255,248,240, 0.12);
-      border-color: rgba(255,217,142, 0.4);
+      background: rgba(247,242,255, 0.12);
+      border-color: rgba(233,213,255, 0.4);
     }
 
     .app-link.primary {
       flex-wrap: wrap;
       row-gap: 0;
-      color: #0B1A14;
+      color: #140B24;
       border-color: transparent;
       background: linear-gradient(135deg, var(--pink), var(--pink-soft)); background-origin: border-box;}
 
@@ -975,9 +972,9 @@
     }
   
 /* ===== vjvc v4: editorial night ===== */
-:root{--bg:#0B1A14;--bg2:#0F2219;--surf:#10261C;--surf2:#163326;--text:#FFF8F0;--ink:#FFF8F0;--dk:#0B1A14;--muted:#B9D3C2;--line:rgba(255,244,230,.11);--line2:rgba(255,244,230,.22);--edge:rgba(255,244,230,.24);--edge-soft:rgba(255,244,230,.12);--sh:transparent;--pink:#E63946;--pink-soft:#FFD98E;--blue:#2FBF71;--rose:#5EDC9A;--peach:#FFD0A6;--sun:#FFD166;--mint:#7BE0B0;--surface:#10261C;--radius:16px;color-scheme:dark}
-html{scrollbar-color:#8A2A33 var(--bg);scroll-behavior:smooth}
-html[lang] body,body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--text);animation:none;padding-bottom:100px;background:radial-gradient(70% 45% at 12% -5%,rgba(230,57,70,.2),transparent 70%),radial-gradient(50% 35% at 100% 10%,rgba(47,191,113,.08),transparent 70%),var(--bg)}
+:root{--bg:#140B24;--bg2:#1D1033;--surf:#21123D;--surf2:#2C1850;--text:#F7F2FF;--ink:#F7F2FF;--dk:#140B24;--muted:#CDBCE8;--line:rgba(237,233,255,.11);--line2:rgba(237,233,255,.22);--edge:rgba(237,233,255,.24);--edge-soft:rgba(237,233,255,.12);--sh:transparent;--pink:#A855F7;--pink-soft:#E9D5FF;--blue:#8B5CF6;--rose:#C084FC;--peach:#FFD0A6;--sun:#FFD166;--mint:#7BE0B0;--surface:#21123D;--radius:16px;color-scheme:dark}
+html{scrollbar-color:#7C3AED var(--bg);scroll-behavior:smooth}
+html[lang] body,body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--text);animation:none;padding-bottom:100px;background:radial-gradient(70% 45% at 12% -5%,rgba(168,85,247,.2),transparent 70%),radial-gradient(50% 35% at 100% 10%,rgba(139,92,246,.08),transparent 70%),var(--bg)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:5px;z-index:60;pointer-events:none;background:linear-gradient(#5CC8F5 0 20%,#F5A9B8 20% 40%,#fff 40% 60%,#F5A9B8 60% 80%,#5CC8F5 80%)}
 body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 ::selection{background:var(--pink);color:#fff}
@@ -1020,7 +1017,7 @@ h2{letter-spacing:-.01em}
 .freelance-chip.main{background:var(--pink);color:#fff;border-color:transparent}
 
 /* icons */
-.icon,.app-icon,.arcade-icon{background:rgba(230,57,70,.16);color:var(--pink-soft);border:1px solid rgba(230,57,70,.38);border-radius:12px;box-shadow:none}
+.icon,.app-icon,.arcade-icon{background:rgba(168,85,247,.16);color:var(--pink-soft);border:1px solid rgba(168,85,247,.38);border-radius:12px;box-shadow:none}
 .icon.pink,.freelance-icon,.social-icon{background:var(--pink);color:#fff;border:0;border-radius:12px;box-shadow:none}
 .freelance-icon svg,.social-icon svg{color:#fff}
 .arcade-tile-icon{background:rgba(255,208,166,.14);color:var(--peach);border:1px solid rgba(255,208,166,.35);border-radius:10px;box-shadow:none}
@@ -1041,13 +1038,13 @@ h2{letter-spacing:-.01em}
 /* forms */
 .field label,.field .lbl{color:var(--text);font-weight:600}
 .field input,.field select,.field textarea,.preview,.dd-btn{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;color:var(--text);color-scheme:dark}
-.field input::placeholder,.field textarea::placeholder{color:rgba(255,244,230,.34)}
-.field input:focus,.field select:focus,.field textarea:focus,.preview:focus,.dd-btn:focus-visible,.dd.open .dd-btn{outline:none;background:rgba(255,255,255,.06);border-color:var(--pink-soft);box-shadow:0 0 0 3px rgba(230,57,70,.35)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(237,233,255,.34)}
+.field input:focus,.field select:focus,.field textarea:focus,.preview:focus,.dd-btn:focus-visible,.dd.open .dd-btn{outline:none;background:rgba(255,255,255,.06);border-color:var(--pink-soft);box-shadow:0 0 0 3px rgba(168,85,247,.35)}
 .dd-btn:hover{background:rgba(255,255,255,.06);border-color:var(--line2)}
 .dd-btn svg{color:var(--text)}
 .field select option{background:var(--surf);color:var(--text)}
 .dd-menu{background:#1B1438;border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.dd-opt.active{background:rgba(230,57,70,.25);color:var(--text)}
+.dd-opt.active{background:rgba(168,85,247,.25);color:var(--text)}
 .dd-opt svg{color:var(--pink-soft)}
 .copied{color:var(--mint);font-weight:700}
 .faq-item{background:transparent;border:1px solid var(--line);border-radius:16px}
@@ -1081,38 +1078,19 @@ h1{font-size:clamp(72px,15vw,168px)}
   <script src="langfx.js" defer></script>
   <script src="music.js"></script>
 
-  <style id="xmas-theme">
-    :root{--bg:#0B1A14;--bg2:#0F2219;--surf:#10261C;--surf2:#163326;--text:#FFF8F0;--ink:#FFF8F0;--dk:#0B1A14;
-      --muted:#B9D3C2;--line:rgba(255,244,230,.16);--line2:rgba(255,244,230,.24);--edge:rgba(255,244,230,.26);--edge-soft:rgba(255,244,230,.13);
-      --pink:#E63946;--pink-soft:#FFD98E;--blue:#2FBF71;--rose:#5EDC9A;--surface:rgba(255,248,240,.07)}
-    html{scrollbar-color:#8A2A33 #0B1A14}
+  <style id="purple-theme">
+    :root{--bg:#140B24;--bg2:#1D1033;--surf:#21123D;--surf2:#2C1850;--text:#F7F2FF;--ink:#F7F2FF;--dk:#140B24;
+      --muted:#CDBCE8;--line:rgba(237,233,255,.16);--line2:rgba(237,233,255,.24);--edge:rgba(237,233,255,.26);--edge-soft:rgba(237,233,255,.13);
+      --pink:#A855F7;--pink-soft:#E9D5FF;--blue:#8B5CF6;--rose:#C084FC;--surface:rgba(247,242,255,.07)}
+    html{scrollbar-color:#7C3AED #140B24}
     html[lang] body,body{background:
-      radial-gradient(70% 45% at 12% -5%,rgba(230,57,70,.22),transparent 70%),
-      radial-gradient(50% 35% at 100% 10%,rgba(255,217,142,.09),transparent 70%),
-      radial-gradient(50% 40% at 50% 100%,rgba(47,191,113,.14),transparent 70%),#0B1A14}
-    .dock a[aria-current="page"]{background:#E63946;color:#fff}
-    .arcade-tile-icon{color:#fff;background:linear-gradient(135deg,#E63946,#2FBF71)}
-    ::selection{background:#E63946;color:#fff}
-
-    /* fixed string of lights along the top */
-    .xmas-lights{position:fixed;left:0;right:0;top:6px;height:26px;display:flex;justify-content:space-around;pointer-events:none;z-index:58}
-    .xmas-lights i{position:relative;top:0;width:7px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
-      background:var(--c);box-shadow:0 0 7px 2px var(--c);animation:xm-blink 2.4s ease-in-out infinite;animation-delay:var(--d);will-change:opacity}
-    .xmas-lights i:nth-child(even){top:5px}
-    .xmas-lights i::before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:4px;background:#2b2b2b;border-radius:1px}
-    @keyframes xm-blink{0%,100%{opacity:1}50%{opacity:.4}}
-
-    /* santa hat: separate element, so the title's own text styling is untouched */
-    .xmas-wrap{display:inline-block;position:relative}
-    .xmas-hat{position:absolute;left:-.12em;top:-.46em;width:.64em;height:.54em;transform:rotate(-14deg);pointer-events:none;z-index:2;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Cpath d='M6 36C8 14 24 4 42 8c-8 4-10 12-8 28z' fill='%23e63946'/%3E%3Cpath d='M42 8c6 2 9 8 7 15' fill='none' stroke='%23e63946' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='27' r='6' fill='%23fff'/%3E%3Crect x='2' y='33' width='42' height='11' rx='5.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain}
-    html[dir="rtl"] .xmas-hat{left:auto;right:-.12em;transform:scaleX(-1) rotate(-14deg)}
-
-    .xmas-greet{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin-top:12px;padding:6px 14px;border:1px solid rgba(255,244,230,.18);border-radius:999px;
-      background:linear-gradient(90deg,rgba(230,57,70,.25),rgba(47,191,113,.25));color:#FFF8F0;font:700 13px/1.3 system-ui,sans-serif}
-    .xmas-greet.center{margin-inline:auto}
-    #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;transform:translateZ(0)}
-    @media (prefers-reduced-motion:reduce){.xmas-lights i{animation:none}}
+      radial-gradient(70% 45% at 12% -5%,rgba(168,85,247,.24),transparent 70%),
+      radial-gradient(50% 35% at 100% 10%,rgba(217,70,239,.10),transparent 70%),
+      radial-gradient(50% 40% at 50% 100%,rgba(124,58,237,.16),transparent 70%),#140B24}
+    .dock a[aria-current="page"]{background:#A855F7;color:#fff}
+    .arcade-tile-icon{color:#fff;background:linear-gradient(135deg,#A855F7,#7C3AED)}
+    ::selection{background:#A855F7;color:#fff}
+    :focus-visible{outline:2px solid #C084FC;outline-offset:3px}
   </style>
 </head>
 <body>
@@ -1161,15 +1139,15 @@ h1{font-size:clamp(72px,15vw,168px)}
     
         </nav>
       </div>
-      <aside class="oc-panel" aria-label="OC placeholder">
-        <img class="oc-image" src="oc.png" alt="OC image">
+      <aside class="oc-panel" aria-label="Original character artwork">
+        <img class="oc-image" src="oc.png" alt="vjvc original character" loading="lazy" decoding="async">
       </aside>
     </section>
 
     <section class="apps-section">
       <div class="apps-head">
-        <h2 id="apps-title">Apps</h2>
-        <span id="apps-subtitle">built by me, for me, shared anyway</span>
+        <h2 id="apps-title">Projects</h2>
+        <span id="apps-subtitle">things I build</span>
       </div>
       <div class="apps-grid" id="apps-grid"></div>
     </section>
@@ -1185,7 +1163,7 @@ h1{font-size:clamp(72px,15vw,168px)}
             <span id="freelance-subtitle">code for hire</span>
           </div>
         </div>
-        <p class="freelance-cta" id="freelance-cta-text">Need a website, bot or tool? I take on coding projects.</p>
+        <p class="freelance-cta" id="freelance-cta-text">Need a website, bot or tool? I take on coding projects, quotes on Telegram or Discord, paid in USDT.</p>
         <a class="freelance-go" href="freelance.html">
           <span id="freelance-go-label">Work with me</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>
@@ -1212,7 +1190,7 @@ h1{font-size:clamp(72px,15vw,168px)}
             <span id="arcade-subtitle">tiny games</span>
           </div>
         </div>
-        <p class="arcade-cta" id="arcade-cta-text"></p>
+        <p class="arcade-cta" id="arcade-cta-text">A CRT mining tycoon, Snake, 2048, a reaction test and memory games. No installs, no accounts.</p>
         <a class="arcade-go" href="arcade.html">
           <span id="arcade-go-label">Play now</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>
@@ -1221,7 +1199,7 @@ h1{font-size:clamp(72px,15vw,168px)}
       <div class="arcade-card">
         <div class="arcade-status">
           <span class="arcade-dot"></span>
-          <span id="arcade-status-text"></span>
+          <span id="arcade-status-text">8 games · free to play</span>
         </div>
         <div class="arcade-grid" id="arcade-grid"></div>
       </div>
@@ -1235,19 +1213,19 @@ h1{font-size:clamp(72px,15vw,168px)}
           </div>
           <div>
             <h2 id="tools-title">vjvc's Tools</h2>
-            <span id="tools-subtitle"></span>
+            <span id="tools-subtitle">browser tools</span>
           </div>
         </div>
-        <p class="arcade-cta" id="tools-cta-text"></p>
+        <p class="arcade-cta" id="tools-cta-text">Image compressor, format converter, QR codes, JSON and Base64, live price charts, passwords and a unit converter. They run in your browser, so your files never leave your device.</p>
         <a class="arcade-go" href="tools.html">
-          <span id="tools-go-label"></span>
+          <span id="tools-go-label">Open tools</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>
         </a>
       </div>
       <div class="arcade-card">
         <div class="arcade-status">
           <span class="arcade-dot"></span>
-          <span id="tools-status-text"></span>
+          <span id="tools-status-text">7 tools · nothing is uploaded</span>
         </div>
         <div class="arcade-grid" id="tools-grid"></div>
       </div>
@@ -1360,7 +1338,7 @@ h1{font-size:clamp(72px,15vw,168px)}
 
     const VIBES = {
       en: ["chaotic good, low sleep", "grinding a new server plugin", "reverse-engineering something I shouldn't", "cat is supervising", "cockatiel is screaming about something", "bird is doing parkour on my monitor", "cat knocked something off the desk again", "taming a very dramatic bird", "pets are conspiring against my sleep schedule", "definitely should be asleep", "deep in a crackme", "100% caffeine by volume", "vibe coding until it breaks"],
-      fa: ["آشوبم ولی خوبم، خواب که به کل رفته", "دارم یه پلاگین جدید واسه سرور می‌زنم", "دارم یه چیزی رو ریورس می‌کنم که نباید", "گربه نشسته داره نظارتم می‌کنه", "کاکاتیلم داره سر یه چیزی جیغ می‌زنه", "پرنده داره رو مانیتورم پارکور می‌زنه", "گربه باز یه چیزیو از رو میز انداخت پایین", "دارم یه پرنده خیلی دراماتیک رو اهلی می‌کنم", "حیوونام دارن علیه خوابم نقشه می‌کشن", "قطعاً الان باید خواب باشم", "غرق یه کرک‌می‌ام", "١٠٠٪ کافئینم دیگه", "دارم وایب‌کد می‌زنم تا بترکه"]
+      fa: ["آشوبم ولی خوبم، خواب که به کل رفته", "دارم یه پلاگین جدید واسه سرور می‌زنم", "دارم یه چیزی رو ریورس می‌کنم که نباید", "گربه نشسته داره نظارتم می‌کنه", "کاکاتیلم داره سر یه چیزی جیغ می‌زنه", "پرنده داره رو مانیتورم پارکور می‌زنه", "گربه باز یه چیزیو از رو میز انداخت پایین", "دارم یه پرنده خیلی دراماتیک رو اهلی می‌کنم", "حیوونام دارن علیه خوابم نقشه می‌کشن", "قطعاً الان باید خواب باشم", "غرق یه کرک‌می‌ام", "۱۰۰٪ کافئینم دیگه", "دارم وایب‌کد می‌زنم تا بترکه"]
     };
     const vibeIndex = Math.floor(Math.random() * VIBES.en.length);
 
@@ -1395,7 +1373,7 @@ h1{font-size:clamp(72px,15vw,168px)}
         arcadeGames: ['Ironline', 'Snake', 'Memory', 'Sequence', 'Number Span', 'N-Back', '2048', 'Reaction'],
         flagLabel: 'Flag of Iran',
         modalTitle: 'Iran',
-        modalBody: [],
+        modalBody: ['Green, white and red — with the national emblem in the centre.'],
         modalClose: 'Got it'
       },
       fa: {
@@ -1404,8 +1382,8 @@ h1{font-size:clamp(72px,15vw,168px)}
         vibeLoading: 'در حال گرفتن وایب…',
         navLabel: 'لینک‌ها',
         music: 'موزیک',
-        appsTitle: 'اپلیکیشن‌ها',
-        appsSubtitle: 'زدم واسه خودم، ولی گفتم بدمشون به همه',
+        appsTitle: 'پروژه‌ها',
+        appsSubtitle: 'چیزایی که می‌سازم',
         freelanceTitle: 'فریلنس',
         freelanceSubtitle: 'کدنویسی سفارشی',
         freelanceCta: 'وب‌سایت، بات یا ابزار لازم داری؟ پروژه‌ی کدنویسی می‌گیرم؛ قیمت‌گذاری تو تلگرام یا دیسکورد، پرداخت با USDT.',
@@ -1421,14 +1399,14 @@ h1{font-size:clamp(72px,15vw,168px)}
         arcadeGo: 'بازی کن',
         toolsTitle: 'ابزارهای vjvc',
         toolsSubtitle: 'ابزارهای مرورگری',
-        toolsStatus: '۷ ابزار · هیچی آپلود نمیشه',
-        toolsCta: 'فشرده‌ساز تصویر، مبدل فرمت، کد QR، JSON و Base64، نمودار قیمت دلار و طلا، رمز عبور ساز و مبدل واحد. همه توی مرورگر خودت اجرا میشن و فایل‌هات از دستگاهت بیرون نمیره.',
+        toolsStatus: '۷ ابزار · چیزی آپلود نمی‌شه',
+        toolsCta: 'فشرده‌ساز تصویر، مبدل فرمت، کد QR، JSON و Base64، نمودار زنده‌ی قیمت، رمزساز و مبدل واحد. همه توی مرورگر خودت اجرا می‌شن و فایل‌هات از دستگاهت بیرون نمی‌ره.',
         toolsGo: 'باز کردن ابزارها',
-        toolsList: ['نمودار قیمت', 'رمز عبور ساز', 'مبدل واحد', 'فشرده‌ساز تصویر', 'مبدل فرمت', 'JSON و Base64', 'کد QR'],
+        toolsList: ['نمودار قیمت', 'رمزساز', 'مبدل واحد', 'فشرده‌ساز تصویر', 'مبدل فرمت', 'JSON و Base64', 'کد QR'],
         arcadeGames: ['آیرونلاین', 'مار', 'حافظه', 'دنباله', 'حافظه‌ی عددی', 'ان‌بک', '۲۰۴۸', 'واکنش'],
         flagLabel: 'پرچم ایران',
         modalTitle: 'ایران',
-        modalBody: [],
+        modalBody: ['سبز، سفید و قرمز — با نشان ملی در مرکز پرچم.'],
         modalClose: 'متوجه شدم'
       }
     };
@@ -1441,6 +1419,7 @@ h1{font-size:clamp(72px,15vw,168px)}
     const modalClose = document.getElementById('modal-close');
 
     let currentLang = 'en';
+    try { if (localStorage.getItem('lang') === 'fa') currentLang = 'fa'; } catch (e) {}
 
     function renderFreelance(t) {
       const busy = !!(window.FREELANCE && window.FREELANCE.status === 'busy');
@@ -1576,7 +1555,7 @@ h1{font-size:clamp(72px,15vw,168px)}
   var nav=document.createElement('nav');nav.setAttribute('aria-label','Site');box.appendChild(nav);
   document.body.appendChild(box);
   function draw(){
-    var t=L.en;
+    var t=L[document.documentElement.lang==='fa'?'fa':'en']||L.en;
     nav.innerHTML=I.map(function(i){
       return '<a href="'+i[1]+'"'+(i[0]===cur?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[2]+'</svg><span>'+t[i[0]]+'</span></a>';
     }).join('');
@@ -1584,6 +1563,7 @@ h1{font-size:clamp(72px,15vw,168px)}
   var last=window.scrollY;
   addEventListener('scroll',function(){var y=window.scrollY;if(y>last+6&&y>200)box.classList.add('away');else if(y<last-6)box.classList.remove('away');last=y;},{passive:true});
   draw();
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 <script>
@@ -1592,56 +1572,6 @@ s.setAttribute('role','button');s.tabIndex=0;
 function go(){var a=VIBES[document.documentElement.lang==='en'?'en':'fa'];document.getElementById('vibe-text').textContent=a[Math.floor(Math.random()*a.length)];}
 s.addEventListener('click',go);
 s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});})();
-</script>
-<script>
-(function(){
-  function boot(){
-    var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content='#0B1A14';
-    if(document.title.indexOf('🎄')<0)document.title='🎄 '+document.title;
-
-    var w=document.createElement('div');w.className='xmas-lights';w.setAttribute('aria-hidden','true');
-    var cols=['#E63946','#FFD166','#2FBF71','#4CC9F0','#FF8FAB'],n=Math.max(10,Math.min(26,Math.round(innerWidth/42)));
-    for(var i=0;i<n;i++){var b=document.createElement('i');
-      b.style.setProperty('--c',cols[i%cols.length]);b.style.setProperty('--d',(i*0.37%2.4).toFixed(2)+'s');w.appendChild(b);}
-    document.body.appendChild(w);
-
-    var h1=document.querySelector('h1');
-    if(h1&&!h1.querySelector('.xmas-hat')){
-      var hat=document.createElement('span');hat.className='xmas-hat';hat.setAttribute('aria-hidden','true');
-      var t=h1.querySelector('.gradient-text');
-      if(t){var wrap=document.createElement('span');wrap.className='xmas-wrap';t.parentNode.insertBefore(wrap,t);wrap.appendChild(hat);wrap.appendChild(t);}
-      else{h1.classList.add('xmas-wrap');h1.insertBefore(hat,h1.firstChild);}
-
-      var g=document.createElement('div');g.className='xmas-greet';
-      var cs=getComputedStyle(h1),pa=h1.parentElement?getComputedStyle(h1.parentElement):null;
-      if(cs.textAlign==='center'||(pa&&pa.alignItems==='center'))g.classList.add('center');
-      var setG=function(){g.textContent=document.documentElement.lang==='fa'?'🎄 کریسمس مبارک و سال نو میلادی مبارک':'🎄 Merry Christmas & Happy New Year';};
-      setG();h1.after(g);
-      new MutationObserver(setG).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-    }
-
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var c=document.createElement('canvas');c.id='xmas-snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
-    var x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),fl=[];
-    function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
-    size();addEventListener('resize',size);
-    var N=W<700?22:40;
-    for(var i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.8,s:Math.random()*.7+.4,p:Math.random()*6.28,d:Math.random()*.5+.2});
-    var tt=0,run=true,last=0;
-    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(loop);});
-    function loop(ts){
-      if(!run)return;requestAnimationFrame(loop);
-      if(ts-last<33)return;last=ts;
-      tt+=.02;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';x.beginPath();
-      for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*2;f.x+=Math.sin(tt+f.p)*f.d*2;
-        if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
-        x.moveTo(f.x+f.r,f.y);x.arc(f.x,f.y,f.r,0,6.283);}
-      x.fill();
-    }
-    requestAnimationFrame(loop);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
-})();
 </script>
 </body>
 </html>
