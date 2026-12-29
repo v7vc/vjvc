@@ -3,7 +3,7 @@
 
 const S = {
   back: ['Back', 'بازگشت'],
-  title: ["cuhme's Tools", 'ابزارهای آلوی'],
+  title: ["cuhme's Tools", 'ابزارهای cuhme'],
   sub: ['Small tools that run entirely in your browser. No uploads, no accounts, no ads.', 'ابزارهای کوچیکی که کامل توی مرورگر خودت اجرا میشن. بدون آپلود، بدون اکانت، بدون تبلیغ.'],
   search: ['Search tools…', 'جستجوی ابزار…'],
   private: ['Everything runs on your device. Your files and text are never sent anywhere.', 'همه‌چیز روی دستگاه خودت اجرا میشه. فایل‌ها و متن‌هات هیچ‌جا فرستاده نمیشن.'],
@@ -1266,7 +1266,7 @@ function pick(str) { return str[rnd(str.length)]; }
 
 function meter(el, bits) {
   const lvl = bits < 28 ? 0 : bits < 45 ? 1 : bits < 64 ? 2 : bits < 90 ? 3 : 4;
-  const col = ['#ff7a8a', '#ffa86b', '#ffd36b', '#9be08a', '#5bcefa'][lvl];
+  const col = ['#e85a68', '#e8a34c', '#e8b95a', '#a8ba8a', '#8a9a68'][lvl];
   el.style.width = (12 + lvl * 22) + '%';
   el.style.background = col;
   return lvl;
@@ -1831,7 +1831,7 @@ function visible() {
 
 function colors() {
   const cs = getComputedStyle(document.documentElement);
-  return { pink: cs.getPropertyValue('--pink').trim() || '#a855f7', blue: cs.getPropertyValue('--blue').trim() || '#5bcefa', muted: cs.getPropertyValue('--muted').trim() || '#c4b5d9' };
+  return { pink: cs.getPropertyValue('--pink').trim() || '#c1272d', blue: cs.getPropertyValue('--blue').trim() || '#8a9a68', muted: cs.getPropertyValue('--muted').trim() || '#d8b4ac' };
 }
 
 let geo = null;
@@ -1886,8 +1886,8 @@ function draw() {
   c.rect(0, 0, x0 + (x1 - x0) * reveal + 2, H);
   c.clip();
   const g = c.createLinearGradient(0, y0, 0, y1);
-  g.addColorStop(0, 'rgba(168, 85, 247,0.34)');
-  g.addColorStop(1, 'rgba(91,206,250,0)');
+  g.addColorStop(0, 'rgba(193,39,45,0.34)');
+  g.addColorStop(1, 'rgba(138,154,104,0)');
   c.beginPath();
   pts.forEach((p, i) => { const x = tx(i), y = ty(p.v * k); i ? c.lineTo(x, y) : c.moveTo(x, y); });
   c.lineTo(tx(pts.length - 1), y1); c.lineTo(tx(0), y1); c.closePath();

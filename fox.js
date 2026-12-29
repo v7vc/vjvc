@@ -86,7 +86,7 @@
     '#cuhme-fox{position:fixed;left:0;top:0;width:' + SIZE + 'px;height:' + SIZE + 'px;z-index:60;pointer-events:none;will-change:transform}',
     '#cuhme-fox .fox-hit{position:absolute;inset:0;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
     '#cuhme-fox .fox-inner{position:absolute;inset:0;transform-origin:50% 92%;transition:transform .35s ease}',
-    '#cuhme-fox svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 10px rgba(249,115,22,.35))}',
+    '#cuhme-fox svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 10px rgba(217,43,58,.35))}',
     '#cuhme-fox .fox-tail{transform-origin:82% 78%}',
     '#cuhme-fox .fox-ear-l{transform-origin:26% 24%}',
     '#cuhme-fox .fox-ear-r{transform-origin:74% 24%}',
@@ -103,12 +103,12 @@
     '@keyframes cuhme-fox-wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}',
     '@keyframes cuhme-fox-twitch{0%,92%,100%{transform:rotate(0)}94%{transform:rotate(-13deg)}96%{transform:rotate(7deg)}98%{transform:rotate(0)}}',
     '@keyframes cuhme-fox-jump{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-26px) scale(.94,1.08)}65%{transform:translateY(0) scale(1.1,.86)}100%{transform:translateY(0) scale(1,1)}}',
-    '#cuhme-fox-bubble{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);max-width:190px;width:max-content;padding:8px 12px;border-radius:14px;background:rgba(43,26,12,.88);border:1px solid rgba(249,115,22,.55);color:#fff6ec;font-size:13px;line-height:1.55;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}',
+    '#cuhme-fox-bubble{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);max-width:190px;width:max-content;padding:8px 12px;border-radius:14px;background:rgba(46,21,28,.88);border:1px solid rgba(217,43,58,.55);color:#f7e8e0;font-size:13px;line-height:1.55;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}',
     '#cuhme-fox-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}',
     '#cuhme-fox-bubble.below{bottom:auto;top:calc(100% + 8px)}',
     '#cuhme-fox-bubble[dir="rtl"]{font-family:inherit}',
     '.cuhme-fox-heart{position:fixed;z-index:61;pointer-events:none;font-size:15px;will-change:transform,opacity}',
-    '#cuhme-fox-paw{position:fixed;left:14px;bottom:14px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid rgba(249,115,22,.55);background:rgba(43,26,12,.85);color:#fb923c;font-size:18px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}',
+    '#cuhme-fox-paw{position:fixed;left:14px;bottom:14px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid rgba(217,43,58,.55);background:rgba(46,21,28,.85);color:#f06a74;font-size:18px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}',
     '#cuhme-fox-paw.show{display:flex}',
     '@media (prefers-reduced-motion: reduce){#cuhme-fox .fox-inner,#cuhme-fox .fox-tail,#cuhme-fox .fox-ear-l{animation:none!important;transition:none}}'
   ].join('\n');
@@ -118,21 +118,21 @@
   var foxSvg =
     '<svg viewBox="0 0 64 64" aria-hidden="true">' +
       '<g class="fox-tail">' +
-        '<path d="M46 44 C58 42 62 32 58 22 C64 34 60 50 48 54 Z" fill="#ea580c"/>' +
-        '<path d="M58 22 C60 27 60 32 58 37 C56 32 56 27 58 22 Z" fill="#fff6ec"/>' +
+        '<path d="M46 44 C58 42 62 32 58 22 C64 34 60 50 48 54 Z" fill="#a11c28"/>' +
+        '<path d="M58 22 C60 27 60 32 58 37 C56 32 56 27 58 22 Z" fill="#f7e8e0"/>' +
       '</g>' +
-      '<g class="fox-ear-l"><path d="M10 6 L25 19 L13 30 Z" fill="#ea580c"/><path d="M13.5 12 L21 19.5 L15.5 25.5 Z" fill="#431407"/></g>' +
-      '<g class="fox-ear-r"><path d="M54 6 L39 19 L51 30 Z" fill="#ea580c"/><path d="M50.5 12 L43 19.5 L48.5 25.5 Z" fill="#431407"/></g>' +
-      '<path d="M32 57 C17 49 11 38 12.5 26 C14 15 22 11 32 11 C42 11 50 15 51.5 26 C53 38 47 49 32 57 Z" fill="#f97316"/>' +
-      '<path d="M32 57 C23.5 51 18.5 44.5 17.5 36 C23.5 40.5 27.5 41.5 32 41.5 C36.5 41.5 40.5 40.5 46.5 36 C45.5 44.5 40.5 51 32 57 Z" fill="#fff6ec"/>' +
-      '<circle class="fox-eye" cx="22.5" cy="29.5" r="3.1" fill="#134e4a"/>' +
-      '<circle class="fox-eye" cx="41.5" cy="29.5" r="3.1" fill="#134e4a"/>' +
+      '<g class="fox-ear-l"><path d="M10 6 L25 19 L13 30 Z" fill="#a11c28"/><path d="M13.5 12 L21 19.5 L15.5 25.5 Z" fill="#2a0a0e"/></g>' +
+      '<g class="fox-ear-r"><path d="M54 6 L39 19 L51 30 Z" fill="#a11c28"/><path d="M50.5 12 L43 19.5 L48.5 25.5 Z" fill="#2a0a0e"/></g>' +
+      '<path d="M32 57 C17 49 11 38 12.5 26 C14 15 22 11 32 11 C42 11 50 15 51.5 26 C53 38 47 49 32 57 Z" fill="#d92b3a"/>' +
+      '<path d="M32 57 C23.5 51 18.5 44.5 17.5 36 C23.5 40.5 27.5 41.5 32 41.5 C36.5 41.5 40.5 40.5 46.5 36 C45.5 44.5 40.5 51 32 57 Z" fill="#f7e8e0"/>' +
+      '<circle class="fox-eye" cx="22.5" cy="29.5" r="3.1" fill="#7a0f18"/>' +
+      '<circle class="fox-eye" cx="41.5" cy="29.5" r="3.1" fill="#7a0f18"/>' +
       '<circle cx="23.6" cy="28.4" r="1" fill="#fff"/>' +
       '<circle cx="42.6" cy="28.4" r="1" fill="#fff"/>' +
-      '<ellipse cx="17" cy="37" rx="3.4" ry="2.2" fill="#fb923c" opacity=".65"/>' +
-      '<ellipse cx="47" cy="37" rx="3.4" ry="2.2" fill="#fb923c" opacity=".65"/>' +
-      '<path d="M27.8 44.5 Q32 41.3 36.2 44.5 Q34.2 49.5 32 49.5 Q29.8 49.5 27.8 44.5 Z" fill="#1c0a00"/>' +
-      '<path d="M32 49.5 Q32 52.5 28.8 52.8 M32 49.5 Q32 52.5 35.2 52.8" stroke="#1c0a00" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="17" cy="37" rx="3.4" ry="2.2" fill="#f06a74" opacity=".65"/>' +
+      '<ellipse cx="47" cy="37" rx="3.4" ry="2.2" fill="#f06a74" opacity=".65"/>' +
+      '<path d="M27.8 44.5 Q32 41.3 36.2 44.5 Q34.2 49.5 32 49.5 Q29.8 49.5 27.8 44.5 Z" fill="#120406"/>' +
+      '<path d="M32 49.5 Q32 52.5 28.8 52.8 M32 49.5 Q32 52.5 35.2 52.8" stroke="#120406" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
     '</svg>';
 
   var root = document.createElement('div');

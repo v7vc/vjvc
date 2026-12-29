@@ -4,17 +4,17 @@
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(250, 245, 255, 0.06);
+  background: rgba(247,232,224, 0.06);
   transition: background 180ms ease, border-color 180ms ease;
 }
 
 .mu-pill:hover {
-  background: rgba(250, 245, 255, 0.12);
-  border-color: rgba(233, 213, 255, 0.4);
+  background: rgba(247,232,224, 0.12);
+  border-color: rgba(238, 201, 189, 0.4);
 }
 
 .mu-pill.on {
-  border-color: rgba(233, 213, 255, 0.5);
+  border-color: rgba(238, 201, 189, 0.5);
 }
 
 .mu-btn {
@@ -164,7 +164,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--text);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.35), 0 2px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 3px rgba(193,39,45, 0.35), 0 2px 6px rgba(0, 0, 0, 0.4);
   transition: transform 160ms ease;
 }
 
@@ -174,7 +174,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--text);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.35), 0 2px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 3px rgba(193,39,45, 0.35), 0 2px 6px rgba(0, 0, 0, 0.4);
   transition: transform 160ms ease;
 }
 
