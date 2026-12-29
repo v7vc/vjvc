@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1A0F08">
-  <title>404 - vjvc</title>
+  <title>404 - cuhme</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,8 +84,8 @@
     ::selection{background:#F97316;color:#fff}
     :focus-visible{outline:2px solid #FB923C;outline-offset:3px}
   </style>
-<style id="vjvc-ui">
-/* vjvc orange UI refresh: layout fixes + motion */
+<style id="cuhme-ui">
+/* cuhme orange UI refresh: layout fixes + motion */
 :root{--violet:#F97316;--violet-2:#EA580C;--violet-soft:#FED7AA}
 body{background:
  radial-gradient(60% 40% at 8% -5%,rgba(249,115,22,.28),transparent 70%),
@@ -127,16 +127,16 @@ body{background:
 .menu-item{width:100%;box-sizing:border-box}
 @media(max-width:960px){.menu-list{overflow-y:visible}.menu-item{flex:none;border-radius:16px !important;padding:9px 10px !important}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.social:hover,.app-card:hover,.arcade-tile:hover,.menu-item:hover,.dock a:hover{transform:none}}
-.vjvc-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.5;animation:orb-float 14s ease-in-out infinite alternate}
+.cuhme-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.5;animation:orb-float 14s ease-in-out infinite alternate}
 @keyframes orb-float{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-50px) scale(1.15)}}
-.vjvc-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#FB923C;box-shadow:0 0 10px 2px rgba(249,115,22,.8)}
-@media(prefers-reduced-motion:reduce){.vjvc-orb{animation:none}}
+.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#FB923C;box-shadow:0 0 10px 2px rgba(249,115,22,.8)}
+@media(prefers-reduced-motion:reduce){.cuhme-orb{animation:none}}
 </style>
 </head>
 <body>
   <div class="wrap">
     <h1>404</h1>
-    <a class="home-link" href="https://vjvc.vercel.app/">back to home</a>
+    <a class="home-link" href="https://cuhm.fun/">back to home</a>
   </div>
 <script>
 (function(){
@@ -150,12 +150,12 @@ body{background:
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   [['12%','8%','220px','#F97316'],['82%','65%','260px','#EA580C'],['60%','12%','150px','#F59E0B']].forEach(function(o,i){
-    var d=document.createElement('div');d.className='vjvc-orb';d.setAttribute('aria-hidden','true');
+    var d=document.createElement('div');d.className='cuhme-orb';d.setAttribute('aria-hidden','true');
     d.style.cssText='left:'+o[0]+';top:'+o[1]+';width:'+o[2]+';height:'+o[2]+';background:'+o[3]+';animation-delay:'+(i*2.5)+'s';
     document.body.appendChild(d);
   });
   addEventListener('pointerdown',function(e){
-    for(var i=0;i<10;i++){var s=document.createElement('span');s.className='vjvc-spark';
+    for(var i=0;i<10;i++){var s=document.createElement('span');s.className='cuhme-spark';
       s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
       var a=Math.random()*6.283,d=34+Math.random()*46;
       s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-18)+'px) scale(0)',opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);

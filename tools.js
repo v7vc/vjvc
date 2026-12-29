@@ -3,7 +3,7 @@
 
 const S = {
   back: ['Back', 'بازگشت'],
-  title: ["vjvc's Tools", 'ابزارهای آلوی'],
+  title: ["cuhme's Tools", 'ابزارهای آلوی'],
   sub: ['Small tools that run entirely in your browser. No uploads, no accounts, no ads.', 'ابزارهای کوچیکی که کامل توی مرورگر خودت اجرا میشن. بدون آپلود، بدون اکانت، بدون تبلیغ.'],
   search: ['Search tools…', 'جستجوی ابزار…'],
   private: ['Everything runs on your device. Your files and text are never sent anywhere.', 'همه‌چیز روی دستگاه خودت اجرا میشه. فایل‌ها و متن‌هات هیچ‌جا فرستاده نمیشن.'],
@@ -1032,7 +1032,7 @@ const { t, $, qa, esc, copyText, saveBlob, fmtBytes, bindSeg, bindRange, bindTab
 const jroot = $('v-json');
 bindTabs(jroot);
 
-const SAMPLE = '{"name":"vjvc","tools":["compress","json","qr"],"private":true,"stats":{"count":10,"ratio":0.75},"note":null}';
+const SAMPLE = '{"name":"cuhme","tools":["compress","json","qr"],"private":true,"stats":{"count":10,"ratio":0.75},"note":null}';
 let jOutText = '';
 
 function sortDeep(v) {
@@ -2118,12 +2118,12 @@ function todayKey() {
 }
 function roundsToday() {
   try {
-    const raw = JSON.parse(localStorage.getItem('vjvc-focus-rounds') || '{}');
+    const raw = JSON.parse(localStorage.getItem('cuhme-focus-rounds') || '{}');
     return raw.day === todayKey() ? (raw.n | 0) : 0;
   } catch (e) { return 0; }
 }
 function bumpRounds() {
-  try { localStorage.setItem('vjvc-focus-rounds', JSON.stringify({ day: todayKey(), n: roundsToday() + 1 })); } catch (e) {}
+  try { localStorage.setItem('cuhme-focus-rounds', JSON.stringify({ day: todayKey(), n: roundsToday() + 1 })); } catch (e) {}
 }
 
 function fmt(ms) {
