@@ -86,6 +86,51 @@ const S = {
   fcFocusDone: ['Focus round done. Time for a break.', 'دور تمرکز تموم شد. وقت استراحته.'],
   fcBreakDone: ['Break over. Back to focus.', 'استراحت تموم شد. برگردیم به تمرکز.'],
   fcNote: ['The timer keeps accurate time even if you switch tabs. Allow notifications to get pinged when a phase ends.', 'تایمر حتی اگه تب رو عوض کنی دقیق میمونه. برای اینکه آخر هر مرحله خبرت کنه، اجازه‌ی اعلان بده.'],
+  n_words: ['Word counter', 'شمارش کلمه'],
+  d_words: ['Count words, characters, sentences and reading time in Persian or English text.', 'تعداد کلمه، کاراکتر، جمله و زمان خوندن متن فارسی یا انگلیسی رو بشمار.'],
+  k_words: ['word counter character count sentences reading time text شمارش کلمه کاراکتر جمله متن خواندن', ''],
+  wcPh: ['Type or paste your text here…', 'متنت رو اینجا بنویس یا بچسبون…'],
+  wcWords: ['Words', 'کلمه'],
+  wcChars: ['Characters', 'کاراکتر'],
+  wcCharsNo: ['Without spaces', 'بدون فاصله'],
+  wcSent: ['Sentences', 'جمله'],
+  wcPara: ['Paragraphs', 'پاراگراف'],
+  wcLines: ['Lines', 'خط'],
+  wcRead: ['Reading time', 'زمان خواندن'],
+  wcSpeak: ['Speaking time', 'زمان گفتن'],
+  wcTop: ['Most frequent words', 'پرکاربردترین کلمه‌ها'],
+  wcNone: ['Write something to see the counts.', 'چیزی بنویس تا شمارش رو ببینی.'],
+  wcCopyStats: ['Copy stats', 'کپی آمار'],
+  wcMin: ['min', 'دقیقه'],
+  wcSec: ['sec', 'ثانیه'],
+  n_chatlink: ['WhatsApp & Telegram links', 'لینک واتساپ و تلگرام'],
+  d_chatlink: ['Make a click-to-chat link for WhatsApp or Telegram from a phone number or username.', 'از شماره تلفن یا یوزرنیم، لینک چت مستقیم واتساپ یا تلگرام بساز.'],
+  k_chatlink: ['whatsapp telegram link wa.me t.me chat phone number واتساپ تلگرام لینک چت شماره تلفن', ''],
+  clPhone: ['Phone number or @username', 'شماره تلفن یا یوزرنیم@'],
+  clPhonePh: ['0912 345 6789 or @username', '۰۹۱۲ ۳۴۵ ۶۷۸۹ یا یوزرنیم@'],
+  clCountry: ['Country code', 'کد کشور'],
+  clMsg: ['Prefilled message (optional)', 'پیام آماده (اختیاری)'],
+  clMsgPh: ['Hi! I saw your site…', 'سلام! سایتت رو دیدم…'],
+  clWa: ['WhatsApp link', 'لینک واتساپ'],
+  clTg: ['Telegram link', 'لینک تلگرام'],
+  clOpen: ['Open', 'باز کردن'],
+  clBad: ['That number looks too short or too long. Check it and try again.', 'این شماره خیلی کوتاه یا بلنده. چکش کن و دوباره امتحان کن.'],
+  clEmpty: ['Enter a phone number to make the links.', 'یه شماره تلفن وارد کن تا لینک‌ها ساخته بشن.'],
+  clUserNote: ['Username links only work on Telegram.', 'لینک یوزرنیم فقط توی تلگرام کار می‌کنه.'],
+  n_color: ['Color & palette', 'رنگ و پالت'],
+  d_color: ['Pick a color, convert it to HEX, RGB, HSL and HSV, and get shades and matching colors.', 'یه رنگ انتخاب کن، به HEX و RGB و HSL و HSV تبدیلش کن و سایه‌ها و رنگ‌های هماهنگش رو بگیر.'],
+  k_color: ['color picker palette hex rgb hsl hsv converter shades رنگ پالت مبدل سایه انتخابگر', ''],
+  coPick: ['Pick a color', 'رنگ رو انتخاب کن'],
+  coShades: ['Shades & tints', 'سایه‌ها و روشن‌ها'],
+  coMatch: ['Matching colors', 'رنگ‌های هماهنگ'],
+  coComp: ['Complementary', 'مکمل'],
+  coAnalog: ['Analogous', 'مجاور'],
+  coContrast: ['Contrast', 'کنتراست'],
+  coOnWhite: ['on white', 'روی سفید'],
+  coOnBlack: ['on black', 'روی مشکی'],
+  coPass: ['AA pass', 'قبول AA'],
+  coFail: ['AA fail', 'رد AA'],
+  coHint: ['Click any swatch to copy its HEX code.', 'روی هر رنگ کلیک کن تا کد HEX کپی بشه.'],
   copy: ['Copy', 'کپی'],
   copied: ['Copied', 'کپی شد'],
   copyFail: ['Could not copy', 'کپی نشد'],
@@ -332,7 +377,9 @@ const ICON = {
   password: '<rect x="4.500" y="10.500" width="15" height="10" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/><circle cx="12" cy="15.500" r="1.200" fill="currentColor"/>',
   units: '<path d="M4 17 17 4l3 3L7 20z"/><path d="m8 13 2 2M11 10l2 2M14 7l2 2"/>',
   date: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/>',
-  focus: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 2.5h5M12 2.5v3"/>'
+  focus: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 2.5h5M12 2.5v3"/>',
+  words: '<path d="M5 4h11l3 3v13H5z"/><path d="M16 4v3h3"/><path d="M8.5 12h7M8.5 15.5h5"/>',
+  chatlink: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m8.5 10.5 2 2 4-4"/>'
 };
 const svgOf = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[id] + '</svg>';
 
@@ -345,7 +392,10 @@ const TOOLS = [
   { id: 'password', g: 'daily' },
   { id: 'units', g: 'daily' },
   { id: 'date', g: 'daily' },
-  { id: 'focus', g: 'daily' }
+  { id: 'focus', g: 'daily' },
+  { id: 'words', g: 'daily' },
+  { id: 'chatlink', g: 'daily' },
+  { id: 'color', g: 'img' }
 ];
 const GROUPS = ['daily', 'img', 'dev'];
 
@@ -2255,4 +2305,186 @@ hooks.lang.push(paint);
 hooks.enter.push(id => { if (id === 'focus') { if (!running) baseTitle = document.title; paint(); } });
 paint();
 })();
+
+/* word counter */
+(function () {
+'use strict';
+const { t, $, hooks, copyText, getLang, esc } = window.TT;
+const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+let stats = null;
+function fmtTime(words, wpm) {
+  const sec = Math.round(words / wpm * 60);
+  if (sec < 60) return faNum(sec) + ' ' + t('wcSec');
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return faNum(m) + ' ' + t('wcMin') + (s ? ' ' + faNum(s) + ' ' + t('wcSec') : '');
+}
+function analyze() {
+  const text = $('wc-text').value;
+  const words = text.trim() ? text.trim().split(/\s+/).filter(Boolean) : [];
+  const sents = text.split(/[.!?؟…]+/).filter(s => s.trim()).length;
+  const paras = text.trim() ? text.split(/\n\s*\n/).filter(s => s.trim()).length : 0;
+  const lines = text ? text.split('\n').length : 0;
+  stats = [
+    ['wcWords', faNum(words.length)],
+    ['wcChars', faNum([...text].length)],
+    ['wcCharsNo', faNum([...text.replace(/\s/g, '')].length)],
+    ['wcSent', faNum(sents)],
+    ['wcPara', faNum(paras)],
+    ['wcLines', faNum(lines)],
+    ['wcRead', fmtTime(words.length, 200)],
+    ['wcSpeak', fmtTime(words.length, 130)]
+  ];
+  $('wc-stats').innerHTML = stats.map(s => '<div class="dt-stat"><small>' + esc(t(s[0])) + '</small><b>' + esc(s[1]) + '</b></div>').join('');
+  const freq = {};
+  words.forEach(w => {
+    const k = w.toLowerCase().replace(/[^\p{L}\p{N}\u200c]/gu, '');
+    if ([...k].length > 2) freq[k] = (freq[k] || 0) + 1;
+  });
+  const top = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  $('wc-top').innerHTML = top.length
+    ? top.map(e => '<span class="wc-chip">' + esc(e[0]) + ' <b>' + faNum(e[1]) + '</b></span>').join('')
+    : '<span class="hint">' + esc(t('wcNone')) + '</span>';
+}
+$('wc-text').addEventListener('input', analyze);
+$('wc-clear').addEventListener('click', () => { $('wc-text').value = ''; analyze(); $('wc-text').focus(); });
+$('wc-copy').addEventListener('click', () => {
+  if (stats) copyText(stats.map(s => t(s[0]) + ': ' + s[1]).join('\n'));
+});
+hooks.lang.push(analyze);
+analyze();
+})();
+
+/* whatsapp & telegram link generator */
+(function () {
+'use strict';
+const { t, $, hooks, copyText } = window.TT;
+const normDigits = s => s.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function setOut(wa, tg) {
+  $('cl-wa').value = wa || ''; $('cl-tg').value = tg || '';
+  [['cl-wa-open', wa], ['cl-tg-open', tg]].forEach(([id, url]) => {
+    const a = $(id);
+    if (url) { a.href = url; a.removeAttribute('aria-disabled'); a.style.opacity = ''; a.style.pointerEvents = ''; }
+    else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.style.opacity = '.45'; a.style.pointerEvents = 'none'; }
+  });
+  $('cl-wa-copy').disabled = !wa; $('cl-tg-copy').disabled = !tg;
+}
+function build() {
+  const raw = normDigits($('cl-phone').value).trim();
+  const msg = $('cl-msg').value.trim();
+  const stat = $('cl-stat');
+  if (!raw) { setOut('', ''); stat.textContent = t('clEmpty'); return; }
+  if (raw.startsWith('@')) {
+    const user = raw.slice(1).replace(/[^A-Za-z0-9_]/g, '');
+    if (user.length < 5) { setOut('', ''); stat.textContent = t('clBad'); return; }
+    setOut('', 'https://t.me/' + user);
+    stat.textContent = t('clUserNote');
+    return;
+  }
+  let digits = raw.replace(/[^\d]/g, '');
+  const cc = $('cl-cc').value;
+  if (raw.startsWith('+')) { /* already international */ }
+  else if (digits.startsWith('00')) digits = digits.slice(2);
+  else if (digits.startsWith('0')) digits = cc + digits.slice(1);
+  else if (!digits.startsWith(cc)) digits = cc + digits;
+  if (digits.length < 8 || digits.length > 15) { setOut('', ''); stat.textContent = t('clBad'); return; }
+  const wa = 'https://wa.me/' + digits + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  const tg = 'https://t.me/+' + digits;
+  setOut(wa, tg);
+  stat.textContent = '+' + digits;
+}
+['cl-phone', 'cl-msg'].forEach(id => $(id).addEventListener('input', build));
+$('cl-cc').addEventListener('change', build);
+$('cl-wa-copy').addEventListener('click', () => { if ($('cl-wa').value) copyText($('cl-wa').value); });
+$('cl-tg-copy').addEventListener('click', () => { if ($('cl-tg').value) copyText($('cl-tg').value); });
+hooks.lang.push(build);
+build();
+})();
+
+/* color converter & palette */
+(function () {
+'use strict';
+const { t, $, hooks, copyText, esc } = window.TT;
+let rgb = { r: 249, g: 115, b: 22 };
+const hex2 = n => n.toString(16).padStart(2, '0');
+const toHex = c => '#' + hex2(c.r) + hex2(c.g) + hex2(c.b);
+function parseHex(s) {
+  s = s.trim().replace(/^#/, '');
+  if (/^[0-9a-f]{3}$/i.test(s)) s = s.split('').map(c => c + c).join('');
+  if (!/^[0-9a-f]{6}$/i.test(s)) return null;
+  return { r: parseInt(s.slice(0, 2), 16), g: parseInt(s.slice(2, 4), 16), b: parseInt(s.slice(4, 6), 16) };
+}
+function hslOf(c) {
+  const r = c.r / 255, g = c.g / 255, b = c.b / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d) {
+    if (max === r) h = ((g - b) / d) % 6;
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60; if (h < 0) h += 360;
+  }
+  const l = (max + min) / 2;
+  const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+  const v = max, sv = max ? d / max : 0;
+  return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100), sv: Math.round(sv * 100), v: Math.round(v * 100) };
+}
+function fromHsl(h, s, l) {
+  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+  return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) };
+}
+function luminance(c) {
+  const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+}
+function contrast(a, b) {
+  const la = luminance(a), lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+function swatch(c, label) {
+  const hex = toHex(c);
+  return '<button type="button" class="co-swatch" data-hex="' + hex + '" style="background:' + hex + '" title="' + hex + '"><span>' + esc(label || hex) + '</span></button>';
+}
+function paint() {
+  const hex = toHex(rgb), hsl = hslOf(rgb);
+  $('co-pick').value = hex;
+  if (document.activeElement !== $('co-hex')) $('co-hex').value = hex;
+  $('co-preview').style.background = hex;
+  const formats = [
+    ['HEX', hex.toUpperCase()],
+    ['RGB', 'rgb(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ')'],
+    ['HSL', 'hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)'],
+    ['HSV', 'hsv(' + hsl.h + ', ' + hsl.sv + '%, ' + hsl.v + '%)']
+  ];
+  $('co-formats').innerHTML = formats.map(f =>
+    '<button type="button" class="dt-stat co-fmt" data-copy="' + esc(f[1]) + '"><small>' + f[0] + '</small><b dir="ltr">' + esc(f[1]) + '</b></button>').join('');
+  let shades = '';
+  [12, 24, 36, 48, 60, 72, 84].forEach(l => { shades += swatch(fromHsl(hsl.h, hsl.s, l)); });
+  $('co-shades').innerHTML = shades;
+  $('co-match').innerHTML =
+    swatch(fromHsl(hsl.h + 180, hsl.s, hsl.l), t('coComp')) +
+    swatch(fromHsl(hsl.h - 30, hsl.s, hsl.l), t('coAnalog')) +
+    swatch(fromHsl(hsl.h + 30, hsl.s, hsl.l), t('coAnalog')) +
+    swatch(fromHsl(hsl.h + 120, hsl.s, hsl.l)) +
+    swatch(fromHsl(hsl.h + 240, hsl.s, hsl.l));
+  const cw = contrast(rgb, { r: 255, g: 255, b: 255 }), cb = contrast(rgb, { r: 0, g: 0, b: 0 });
+  const card = (label, ratio) => '<div class="dt-stat"><small>' + esc(label) + '</small><b dir="ltr">' + ratio.toFixed(2) + ':1</b> ' +
+    '<span class="co-badge ' + (ratio >= 4.5 ? 'ok' : 'no') + '">' + esc(t(ratio >= 4.5 ? 'coPass' : 'coFail')) + '</span></div>';
+  $('co-contrast').innerHTML = card(t('coContrast') + ' ' + t('coOnWhite'), cw) + card(t('coContrast') + ' ' + t('coOnBlack'), cb);
+  document.querySelectorAll('#v-color [data-hex]').forEach(el =>
+    el.addEventListener('click', () => copyText(el.dataset.hex)));
+  document.querySelectorAll('#v-color [data-copy]').forEach(el =>
+    el.addEventListener('click', () => copyText(el.dataset.copy)));
+}
+$('co-pick').addEventListener('input', e => { const c = parseHex(e.target.value); if (c) { rgb = c; paint(); } });
+$('co-hex').addEventListener('input', e => { const c = parseHex(e.target.value); if (c) { rgb = c; paint(); } });
+$('co-hex').addEventListener('blur', paint);
+hooks.lang.push(paint);
+paint();
+})();
+
 window.TT.init();

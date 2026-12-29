@@ -560,6 +560,46 @@ body{background:
             <p class="hint" data-i="fcNote"></p>
           </div>
         </div>
+
+        <div class="view" id="v-words" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="words"></span><div><h2 data-i="n_words"></h2><p data-i="d_words"></p></div></div>
+          <div class="panel">
+            <div class="field"><textarea class="inp" id="wc-text" rows="8" data-ph="wcPh"></textarea></div>
+            <div class="dt-stats" id="wc-stats"></div>
+            <div class="field"><span class="lbl" data-i="wcTop"></span><div class="wc-top" id="wc-top"></div></div>
+            <div class="row"><button type="button" class="btn" id="wc-clear" data-i="clear"></button><button type="button" class="btn primary" id="wc-copy" data-i="wcCopyStats"></button></div>
+          </div>
+        </div>
+        <div class="view" id="v-chatlink" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="chatlink"></span><div><h2 data-i="n_chatlink"></h2><p data-i="d_chatlink"></p></div></div>
+          <div class="panel">
+            <div class="cl-row">
+              <div class="field"><label for="cl-cc" data-i="clCountry"></label><select class="inp" id="cl-cc">
+                <option value="98" selected>+98 🇮🇷</option><option value="1">+1 🇺🇸</option><option value="44">+44 🇬🇧</option><option value="49">+49 🇩🇪</option><option value="971">+971 🇦🇪</option><option value="90">+90 🇹🇷</option>
+              </select></div>
+              <div class="field"><label for="cl-phone" data-i="clPhone"></label><input class="inp mono" id="cl-phone" inputmode="tel" autocomplete="off" data-ph="clPhonePh"></div>
+            </div>
+            <div class="field"><label for="cl-msg" data-i="clMsg"></label><input class="inp" id="cl-msg" autocomplete="off" data-ph="clMsgPh"></div>
+            <div class="status idle t" id="cl-stat"></div>
+            <div class="field"><label for="cl-wa" data-i="clWa"></label><div class="cl-out"><input class="inp mono" id="cl-wa" readonly dir="ltr"><button type="button" class="btn" id="cl-wa-copy" data-i="copy"></button><a class="btn primary" id="cl-wa-open" target="_blank" rel="noopener" data-i="clOpen"></a></div></div>
+            <div class="field"><label for="cl-tg" data-i="clTg"></label><div class="cl-out"><input class="inp mono" id="cl-tg" readonly dir="ltr"><button type="button" class="btn" id="cl-tg-copy" data-i="copy"></button><a class="btn primary" id="cl-tg-open" target="_blank" rel="noopener" data-i="clOpen"></a></div></div>
+          </div>
+        </div>
+        <div class="view" id="v-color" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="color"></span><div><h2 data-i="n_color"></h2><p data-i="d_color"></p></div></div>
+          <div class="panel">
+            <div class="cl-row">
+              <div class="field"><label for="co-pick" data-i="coPick"></label><input type="color" class="co-pick" id="co-pick" value="#f97316"></div>
+              <div class="field"><label for="co-hex">HEX</label><input class="inp mono" id="co-hex" dir="ltr" value="#f97316" autocomplete="off" spellcheck="false"></div>
+            </div>
+            <div class="co-preview" id="co-preview"></div>
+            <div class="dt-stats" id="co-formats"></div>
+            <div class="field"><span class="lbl" data-i="coShades"></span><div class="co-swatches" id="co-shades"></div></div>
+            <div class="field"><span class="lbl" data-i="coMatch"></span><div class="co-swatches" id="co-match"></div></div>
+            <div class="field"><span class="lbl" data-i="coContrast"></span><div class="dt-stats" id="co-contrast"></div></div>
+            <p class="hint" data-i="coHint"></p>
+          </div>
+        </div>
       </section>
     </div>
     <p class="copyright" dir="ltr">© 2026 cuhme</p>
