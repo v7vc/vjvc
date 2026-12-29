@@ -1198,6 +1198,30 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 .home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
 .dock a{padding:9px 11px}@media(max-width:760px){.dock a{padding:10px 9px}.dock a:not([aria-current="page"]) span{display:none}}
 </style>
+
+<style id="expand-ui">
+.x-sec{margin:26px 0}
+.x-head{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.x-head h2{font-size:24px}
+.x-head .x-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,0,0,.6),transparent)}
+.x-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.x-stat{border:1px solid rgba(255,0,0,.3);background:rgba(0,0,0,.5);border-radius:18px;padding:18px;text-align:center}
+.x-stat b{display:block;font-size:30px;color:#ff3b30}
+.x-stat span{color:var(--muted,#d8b4ac);font-size:13px}
+.x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.x-card{display:block;border:1px solid rgba(255,0,0,.25);background:rgba(0,0,0,.45);border-radius:18px;padding:18px;transition:.18s}
+.x-card:hover{border-color:rgba(255,0,0,.65);background:rgba(122,20,20,.25);box-shadow:0 12px 30px rgba(255,0,0,.18);transform:translateY(-2px)}
+.x-card b{display:block;margin-bottom:6px}
+.x-card span{color:var(--muted,#d8b4ac);font-size:13.5px;line-height:1.6}
+.x-feed{display:grid;gap:10px}
+.x-up{display:flex;gap:14px;align-items:baseline;border:1px solid rgba(255,0,0,.22);background:rgba(0,0,0,.45);border-radius:14px;padding:13px 16px}
+.x-up time{color:#ff3b30;font-size:12.5px;font-weight:700;white-space:nowrap}
+.x-up span{color:var(--muted,#d8b4ac);font-size:14px}
+.x-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.x-reveal.in{opacity:1;transform:none}
+@media(max-width:640px){.x-stats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.x-reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1353,6 +1377,48 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
         </div>
       </div>
     </section>
+
+    <section class="x-sec x-reveal" id="x-stats-sec">
+      <div class="x-stats">
+        <div class="x-stat"><b>5</b><span data-x="st1">pinned projects</span></div>
+        <div class="x-stat"><b>12</b><span data-x="st2">browser tools</span></div>
+        <div class="x-stat"><b>9</b><span data-x="st3">services running</span></div>
+        <div class="x-stat"><b>8</b><span data-x="st4">site sections</span></div>
+      </div>
+    </section>
+    <section class="x-sec x-reveal">
+      <div class="x-head"><svg viewBox="0 0 16 16" width="14" height="14" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="12" y="0" width="2" height="1"/><rect x="1" y="1" width="5" height="1"/><rect x="10" y="1" width="5" height="1"/><rect x="0" y="2" width="7" height="2"/><rect x="9" y="2" width="7" height="2"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg><h2 data-x="upT">Latest updates</h2><span class="x-line"></span></div>
+      <div class="x-feed">
+        <div class="x-up"><time>2026-12-30</time><span data-x="u1">Wiki, Soul card maker, Guestbook and Timeline sections added.</span></div>
+        <div class="x-up"><time>2026-12-30</time><span data-x="u2">New black &amp; red Soul theme with pixel hearts everywhere.</span></div>
+        <div class="x-up"><time>2026-12-29</time><span data-x="u3">Word counter, chat-link maker and color palette tools added.</span></div>
+        <div class="x-up"><time>2026-12-29</time><span data-x="u4">Focus timer joined Tools; site moved to cuhm.fun and rebranded to cuhme.</span></div>
+        <div class="x-up"><time>2026-12-28</time><span data-x="u5">v2block v2.4.9 for Android and v8.0.6 for Windows &amp; Linux released.</span></div>
+      </div>
+    </section>
+    <section class="x-sec x-reveal">
+      <div class="x-head"><svg viewBox="0 0 16 16" width="14" height="14" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="12" y="0" width="2" height="1"/><rect x="1" y="1" width="5" height="1"/><rect x="10" y="1" width="5" height="1"/><rect x="0" y="2" width="7" height="2"/><rect x="9" y="2" width="7" height="2"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg><h2 data-x="svcT">Services</h2><span class="x-line"></span></div>
+      <div class="x-grid">
+        <a class="x-card" href="https://upload.cuhm.fun" target="_blank" rel="noopener"><b>File Uploader</b><span>upload.cuhm.fun</span></a>
+        <a class="x-card" href="https://meet.cuhm.fun" target="_blank" rel="noopener"><b>Jitsi Meet</b><span>meet.cuhm.fun</span></a>
+        <a class="x-card" href="https://matrix.cuhm.fun" target="_blank" rel="noopener"><b>Matrix</b><span>matrix.cuhm.fun</span></a>
+        <a class="x-card" href="https://tools.cuhm.fun" target="_blank" rel="noopener"><b>IT Tools</b><span>tools.cuhm.fun</span></a>
+        <a class="x-card" href="https://portainer.cuhm.fun" target="_blank" rel="noopener"><b>Portainer</b><span>portainer.cuhm.fun</span></a>
+        <a class="x-card" href="https://chess.cuhm.fun" target="_blank" rel="noopener"><b>Chess</b><span>chess.cuhm.fun</span></a>
+        <a class="x-card" href="https://snake.cuhm.fun" target="_blank" rel="noopener"><b>Snake</b><span>snake.cuhm.fun</span></a>
+        <a class="x-card" href="https://draw.cuhm.fun" target="_blank" rel="noopener"><b>Draw</b><span>draw.cuhm.fun</span></a>
+        <a class="x-card" href="https://search.cuhm.fun" target="_blank" rel="noopener"><b>Search</b><span>search.cuhm.fun</span></a>
+      </div>
+    </section>
+    <section class="x-sec x-reveal">
+      <a class="x-card" href="wiki.html"><b data-x="wkT">cuhme Wiki</b><span data-x="wkD">Everything about the site, projects, tools and services — searchable, in English and Persian.</span></a>
+    </section>
+    <footer class="x-sec" style="text-align:center;color:var(--muted,#d8b4ac);font-size:13px">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="12" y="0" width="2" height="1"/><rect x="1" y="1" width="5" height="1"/><rect x="10" y="1" width="5" height="1"/><rect x="0" y="2" width="7" height="2"/><rect x="9" y="2" width="7" height="2"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg>
+      <div style="margin-top:10px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="tools.html">Tools</a><a href="arcade.html">Arcade</a><a href="soul.html">Soul</a><a href="guestbook.html">Guestbook</a><a href="timeline.html">Timeline</a><a href="wiki.html">Wiki</a><a href="freelance.html">Freelance</a>
+      </div>
+    </footer>
     <p class="copyright" dir="ltr">© 2026 cuhme</p>
   </main>
 
@@ -1675,16 +1741,17 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
   </script>
 <script>
 (function(){
-  var L={en:{home:'Home',arcade:'Arcade',tools:'Tools',freelance:'Freelance',soul:'Soul',guestbook:'Guestbook',timeline:'Timeline'},fa:{home:'خانه',arcade:'بازی‌ها',tools:'ابزارها',freelance:'فریلنس',soul:'روح',guestbook:'مهمان‌نامه',timeline:'تایم‌لاین'}};
+  var L={en:{home:'Home',arcade:'Arcade',tools:'Tools',freelance:'Freelance',soul:'Soul',guestbook:'Guestbook',timeline:'Timeline',wiki:'Wiki'},fa:{home:'خانه',arcade:'بازی‌ها',tools:'ابزارها',freelance:'فریلنس',soul:'روح',guestbook:'مهمان‌نامه',timeline:'تایم‌لاین',wiki:'ویکی'}};
   var I=[['home','index.html','<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>'],
     ['arcade','arcade.html','<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>'],
     ['tools','tools.html','<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.2-.6-.6-2.2z"/>'],
     ['freelance','freelance.html','<path d="M5 8l4 4-4 4"/><path d="M12 17h7"/>'],
     ['soul','soul.html','<path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z"/>'],
     ['guestbook','guestbook.html','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
-    ['timeline','timeline.html','<path d="M12 3v18"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/>']];
+    ['timeline','timeline.html','<path d="M12 3v18"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/>'],
+    ['wiki','wiki.html','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>']];
   var p=location.pathname.toLowerCase();
-  var cur=/arcade/.test(p)?'arcade':/tools/.test(p)?'tools':/freelance/.test(p)?'freelance':/soul/.test(p)?'soul':/guestbook/.test(p)?'guestbook':/timeline/.test(p)?'timeline':'home';
+  var cur=/arcade/.test(p)?'arcade':/tools/.test(p)?'tools':/freelance/.test(p)?'freelance':/soul/.test(p)?'soul':/guestbook/.test(p)?'guestbook':/timeline/.test(p)?'timeline':/wiki/.test(p)?'wiki':'home';
   var box=document.createElement('div');box.className='dock';
   var nav=document.createElement('nav');nav.setAttribute('aria-label','Site');box.appendChild(nav);
   document.body.appendChild(box);
@@ -1715,6 +1782,15 @@ s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
   els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%4,3)*60)+'ms';io.observe(el);});
 })();
+</script>
+
+<script>
+(function(){var FA={st1:'پروژه‌ی پین‌شده',st2:'ابزار مرورگری',st3:'سرویس فعال',st4:'بخش سایت',upT:'آخرین آپدیت‌ها',u1:'بخش‌های ویکی، کارت روح، مهمان‌نامه و تایم‌لاین اضافه شدن.',u2:'تم جدید مشکی و قرمز Soul با قلب‌های پیکسلی همه‌جا.',u3:'ابزارهای شمارش کلمه، ساخت لینک چت و پالت رنگ اضافه شدن.',u4:'تایمر تمرکز به ابزارها اومد؛ سایت رفت روی cuhm.fun و شد cuhme.',u5:'v2block نسخه‌ی ۲.۴.۹ اندروید و ۸.۰.۶ ویندوز و لینوکس منتشر شدن.',svcT:'سرویس‌ها',wkT:'ویکی cuhme',wkD:'همه‌چیز درباره‌ی سایت، پروژه‌ها، ابزارها و سرویس‌ها — قابل جستجو، فارسی و انگلیسی.'};
+var EN={};document.querySelectorAll('[data-x]').forEach(function(e){EN[e.dataset.x]=e.textContent});
+function apply(){var fa=false;try{fa=localStorage.getItem('lang')==='fa'}catch(e){}document.querySelectorAll('[data-x]').forEach(function(e){e.textContent=fa?(FA[e.dataset.x]||EN[e.dataset.x]):EN[e.dataset.x]})}
+apply();document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#lang-toggle'))setTimeout(apply,60)});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.x-reveal').forEach(function(e){io.observe(e)});})();
 </script>
 </body>
 </html>

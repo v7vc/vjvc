@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta name="color-scheme" content="dark">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Wiki · cuhme</title>
+  <meta name="description" content="The cuhme wiki: guides to cuhm.fun, its tools, v2block, cuhme-meet and services.">
+  <link rel="canonical" href="https://cuhm.fun/wiki">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wiki · cuhme">
+  <meta property="og:description" content="The cuhme wiki: guides to cuhm.fun, its tools, v2block, cuhme-meet and services.">
+  <meta property="og:url" content="https://cuhm.fun/wiki">
+  <link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#000;--text:#f7e8e0;--muted:#d8b4ac;--line:rgba(247,232,224,.16);--line2:rgba(255,0,0,.35);--red:#ff0000;--dk:#000}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Hanken Grotesk",Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:#000;padding-bottom:96px}
+html[lang="fa"] body{font-family:Vazirmatn,"Hanken Grotesk",Inter,ui-sans-serif,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
+.page{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:30px 0 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pill-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.5);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pill-btn svg{width:14px;height:14px}
+html[dir="rtl"] .topbar .pill-btn svg{transform:scaleX(-1)}
+.lang-toggle .lt-o{opacity:.45}.lang-toggle .lt-o.on{opacity:1;color:#ff3b30}
+.head{text-align:center;margin:44px 0 34px}
+.head h1{font-family:Fraunces,Georgia,serif;font-size:clamp(42px,8vw,72px);font-weight:700}
+html[lang="fa"] .head h1{font-family:Vazirmatn,sans-serif}
+.head p{color:var(--muted);margin-top:10px;font-size:16px}
+.gradient-text{background:linear-gradient(100deg,#fff1ea,#ff3b30 55%,#a31621);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,0,0,.25))}
+.panel{border:1px solid rgba(255,0,0,.35);border-radius:26px;background:radial-gradient(60% 90% at 85% 0%,rgba(255,0,0,.12),transparent 60%),linear-gradient(150deg,#0d0303,#000 55%,#120404);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(255,0,0,.08);padding:28px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+input[type=text],input[type=search],textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid rgba(255,0,0,.3);background:rgba(0,0,0,.55);color:var(--text);font:inherit;font-size:15px}
+input:focus,textarea:focus{border-color:rgba(255,0,0,.7);box-shadow:0 0 0 3px rgba(255,0,0,.25);outline:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,0,0,.6);background:linear-gradient(145deg,#ff0000,#7a1414);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(255,0,0,.35)}
+.btn.ghost{background:rgba(0,0,0,.5);color:var(--text);box-shadow:none}
+.btn:hover{transform:translateY(-1px)}
+.copyright{margin:34px 0 0;color:var(--muted);font-size:12.5px;text-align:center;opacity:.75}
+.dock{position:fixed;inset-inline:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:55;display:flex;justify-content:center;pointer-events:none;transition:transform .25s ease}
+.dock.away{transform:translateY(170%)}
+.dock nav{pointer-events:auto;display:flex;gap:2px;padding:5px;background:rgba(20,10,10,.92);border:1px solid rgba(255,0,0,.4);border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 40px rgba(255,0,0,.12);backdrop-filter:blur(14px)}
+.dock a{display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.dock a:hover{background:rgba(122,20,20,.35);color:var(--text);transform:translateY(-1px)}
+.dock a[aria-current="page"]{background:linear-gradient(135deg,#d92323,#7a1414);color:#fff;box-shadow:0 6px 18px rgba(217,35,35,.45)}
+.dock svg{width:16px;height:16px;flex:none}
+@media(max-width:760px){.dock a{padding:10px 9px}.dock a:not([aria-current="page"]) span{display:none}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#000;padding:8px 14px;border:1px solid red;border-radius:10px}
+::selection{background:#ff0000;color:#fff}
+
+/* wiki */
+.head{margin-bottom:26px}
+.head-heart{display:flex;justify-content:center;margin-bottom:14px}
+.search-wrap{position:relative;width:min(680px,100%);margin:0 auto 30px}
+.search-wrap .s-heart{position:absolute;top:50%;inset-inline-start:16px;transform:translateY(-50%);display:grid;place-items:center;pointer-events:none}
+.search-wrap input{padding:15px 18px;padding-inline-start:46px;border-radius:999px;font-size:16px}
+.search-wrap input::placeholder{color:rgba(247,232,224,.4)}
+.wiki-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.side{position:sticky;top:24px;padding:16px;border-radius:22px}
+.side h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 6px 12px}
+html[lang="fa"] .side h2{letter-spacing:0}
+.cat-list{display:flex;flex-direction:column;gap:4px}
+.cat-btn{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border-radius:14px;border:1px solid transparent;background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;text-align:start;cursor:pointer;transition:background .2s,border-color .2s}
+.cat-btn:hover{background:rgba(122,20,20,.3)}
+.cat-btn.on{background:linear-gradient(145deg,#ff0000,#7a1414);color:#fff;border-color:rgba(255,0,0,.6);box-shadow:0 8px 22px rgba(255,0,0,.3)}
+.cat-btn .cat-n{margin-inline-start:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.75}
+.cat-btn .cat-heart{display:grid;place-items:center;flex:none}
+.results-meta{color:var(--muted);font-size:13.5px;margin:2px 4px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.w-card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid rgba(255,0,0,.25);border-radius:20px;background:rgba(0,0,0,.45);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.w-card:hover{transform:translateY(-3px);border-color:rgba(255,0,0,.65);background:rgba(122,20,20,.22);box-shadow:0 14px 34px rgba(255,0,0,.16)}
+.w-card .w-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ff8a80;border:1px solid rgba(255,0,0,.4);background:rgba(255,0,0,.07);padding:3px 10px;border-radius:999px}
+html[lang="fa"] .tag{font-family:Vazirmatn,sans-serif;letter-spacing:0;font-size:12px}
+.w-card h3{font-size:19px;line-height:1.35}
+.w-card p{color:var(--muted);font-size:14px;line-height:1.75;flex:1}
+.w-card .read{font-size:13.5px;font-weight:700;color:#ff3b30}
+.empty{padding:44px 24px;text-align:center;color:var(--muted)}
+.empty .e-heart{display:flex;justify-content:center;margin-bottom:14px;opacity:.85}
+.empty p{line-height:1.8}
+.article{padding:clamp(22px,4vw,38px)}
+.back-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.5);color:var(--text);font-size:13px;font-weight:600;margin-bottom:22px}
+.back-btn svg{width:14px;height:14px}
+html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
+.article h2{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.2;margin:12px 0 6px}
+html[lang="fa"] .article h2{font-family:Vazirmatn,sans-serif}
+.article .a-desc{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:8px}
+.a-body{margin-top:14px}
+.a-body p{color:#f3ddd4;line-height:1.95;margin:0 0 14px;font-size:15.5px}
+.a-body h3{font-size:18px;margin:24px 0 10px;color:#fff1ea}
+.a-body ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:9px}
+.a-body li{display:flex;gap:11px;align-items:flex-start;color:#f3ddd4;line-height:1.85;font-size:15.5px}
+.a-body li .heart-bullet{flex:none;display:grid;place-items:center;margin-top:6px}
+.a-body a{color:#ff6b61;text-decoration:underline;text-decoration-color:rgba(255,0,0,.5);text-underline-offset:3px;word-break:break-word}
+.a-body a:hover{color:#ff3b30}
+.a-body code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.3);border-radius:7px;padding:1px 7px;direction:ltr;unicode-bidi:embed}
+.a-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:22px;border-top:1px dashed rgba(255,0,0,.3)}
+.a-links .btn{padding:10px 18px;font-size:14px}
+.related{margin-top:26px}
+.related h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+html[lang="fa"] .related h3{letter-spacing:0}
+.related-list{display:flex;flex-wrap:wrap;gap:8px}
+.related-list a{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,0,0,.35);background:rgba(0,0,0,.5);font-size:13.5px;font-weight:600}
+.related-list a:hover{background:rgba(122,20,20,.3);border-color:rgba(255,0,0,.65)}
+.foot{margin-top:44px;text-align:center}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:14px}
+.foot-links a{color:var(--muted);font-size:13.5px;font-weight:600}
+.foot-links a:hover{color:#ff3b30}
+.foot .f-heart{display:flex;justify-content:center;margin-bottom:10px}
+.foot .copyright{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:820px){
+  .wiki-shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;padding:12px}
+  .side h2{display:none}
+  .cat-list{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .cat-list::-webkit-scrollbar{display:none}
+  .cat-btn{width:auto;flex:none;border:1px solid rgba(255,0,0,.3);border-radius:999px;padding:8px 14px;white-space:nowrap}
+  .cat-btn .cat-n{margin-inline-start:2px}
+}
+@media(prefers-reduced-motion:reduce){.w-card,.btn,.dock{transition:none}.w-card:hover,.btn:hover{transform:none}}
+</style>
+  <style id="soul-ui">
+/* soul UI: hero black/red treatment site-wide + faint pixel-heart wallpaper */
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-8%20-8%2032%2032%27%3E%3Cg%20fill%3D%27%23ff0000%27%20fill-opacity%3D%270.10%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%272%27%20y%3D%270%27%20width%3D%272%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%2712%27%20y%3D%270%27%20width%3D%272%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%275%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%271%27%20width%3D%275%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%272%27%20width%3D%277%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%272%27%20width%3D%277%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%273%27%20width%3D%277%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%273%27%20width%3D%277%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%274%27%20width%3D%2716%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%275%27%20width%3D%2716%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%276%27%20width%3D%2716%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%277%27%20width%3D%2716%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%278%27%20width%3D%2716%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%279%27%20width%3D%2716%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%2710%27%20width%3D%2712%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%2711%27%20width%3D%2712%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%2712%27%20width%3D%278%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%2713%27%20width%3D%278%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2714%27%20width%3D%274%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2715%27%20width%3D%274%27%20height%3D%271%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+ radial-gradient(60% 90% at 85% 0%,rgba(255,0,0,.14),transparent 60%),
+ radial-gradient(50% 70% at 0% 100%,rgba(122,20,20,.22),transparent 65%),
+ linear-gradient(150deg,#0d0303,#000 55%,#120404) !important;
+ background-size:64px 64px,auto,auto,auto !important;
+ background-repeat:repeat,no-repeat,no-repeat,no-repeat !important;
+ background-attachment:fixed,fixed,fixed,fixed !important}
+.gradient-text,h1 .gradient-text{background:linear-gradient(100deg,#fff1ea,#ff3b30 55%,#a31621) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;filter:drop-shadow(0 0 24px rgba(255,0,0,.25))}
+h2{color:#fff1ea}
+.glass,.freelance-panel,.arcade-panel,.menu,.stage,.panel,.tools-panel,.brief,.faq-panel,.modal-box,.snapshot{
+ border:1px solid rgba(255,0,0,.35) !important;
+ background:radial-gradient(60% 90% at 85% 0%,rgba(255,0,0,.12),transparent 60%),radial-gradient(50% 70% at 0% 100%,rgba(122,20,20,.2),transparent 65%),linear-gradient(150deg,#0d0303,#000 55%,#120404) !important;
+ box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(255,0,0,.08),inset 0 1px 0 rgba(255,255,255,.06) !important}
+.card,.app-card,.arcade-tile,.menu-item,.social,.freelance-card,.arcade-card,.faq-item,.stat,.dt-stat{
+ border-color:rgba(255,0,0,.22) !important;background:rgba(0,0,0,.45) !important}
+.card:hover,.app-card:hover,.arcade-tile:hover,.menu-item:hover,.social:hover,.freelance-card:hover,.arcade-card:hover,.faq-item:hover{
+ border-color:rgba(255,0,0,.65) !important;background:rgba(122,20,20,.25) !important;box-shadow:0 12px 30px rgba(255,0,0,.18) !important}
+.menu-item.active,.seg button.on,.tabs button.on{background:linear-gradient(145deg,#ff0000,#7a1414) !important;color:#fff !important;border-color:rgba(255,0,0,.6) !important;box-shadow:0 8px 22px rgba(255,0,0,.35) !important}
+.btn.primary,.link.primary,.app-link.primary,.play,.freelance-go,.arcade-go{
+ background:linear-gradient(145deg,#ff0000,#7a1414) !important;color:#fff !important;border-color:rgba(255,0,0,.6) !important;box-shadow:0 8px 22px rgba(255,0,0,.35) !important}
+.btn:hover,.link:hover,.app-link:hover,.pill-btn:hover,.ghost:hover:not(:disabled),.lang-toggle:hover{
+ border-color:rgba(255,0,0,.65) !important;background:rgba(122,20,20,.25) !important;box-shadow:0 12px 30px rgba(255,0,0,.18) !important}
+.icon,.app-icon,.arcade-icon,.arcade-tile-icon,.social-icon,.freelance-icon,.mi-ic,.bin-ic{
+ background:linear-gradient(145deg,#ff0000,#7a1414) !important;color:#fff !important;border-color:rgba(255,0,0,.6) !important;box-shadow:0 8px 22px rgba(255,0,0,.35) !important}
+input,select,textarea,.inp,.dd-btn{border-color:rgba(255,0,0,.3) !important;background:rgba(0,0,0,.55) !important}
+input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7) !important;box-shadow:0 0 0 3px rgba(255,0,0,.25),0 0 24px rgba(255,0,0,.15) !important;outline:none !important}
+.chip,.freelance-chip,.status{border-color:rgba(255,0,0,.4) !important;background:rgba(255,0,0,.07) !important}
+.dock nav{border-color:rgba(255,0,0,.4) !important;box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 40px rgba(255,0,0,.12) !important}
+::selection{background:#ff0000;color:#fff}
+:focus-visible{outline:2px solid #ff3b30;outline-offset:3px}
+.wrap h1{background:linear-gradient(100deg,#fff1ea,#ff3b30 55%,#a31621);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,0,0,.3))}
+.home-link{border:1px solid rgba(255,0,0,.5) !important;background:rgba(0,0,0,.5);box-shadow:0 8px 22px rgba(255,0,0,.2)}
+.home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
+.dock a{padding:9px 11px}@media(max-width:760px){.dock a{padding:10px 9px}.dock a:not([aria-current="page"]) span{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="page" id="main">
+  <div class="topbar">
+    <a class="pill-btn" href="index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-t="back"></span></a>
+    <button type="button" class="pill-btn lang-toggle" id="lang-toggle" aria-label="Switch language"><span class="lt-o" data-l="en">EN</span><span class="lt-o" data-l="fa">فا</span></button>
+  </div>
+
+  <div class="head">
+    <div class="head-heart" id="head-heart"></div>
+    <h1><span class="gradient-text" data-t="h1"></span></h1>
+    <p data-t="sub"></p>
+  </div>
+
+  <div class="search-wrap">
+    <span class="s-heart" id="search-heart"></span>
+    <input type="search" id="wiki-search" data-ph="searchPh" autocomplete="off" spellcheck="false">
+  </div>
+
+  <div class="wiki-shell">
+    <aside class="panel side">
+      <h2 data-t="cats"></h2>
+      <nav class="cat-list" id="cat-list"></nav>
+    </aside>
+    <section id="wiki-main">
+      <div id="list-view">
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
+        <div class="cards" id="cards"></div>
+        <div class="panel empty" id="empty" hidden>
+          <div class="e-heart" id="empty-heart"></div>
+          <p data-t="empty"></p>
+        </div>
+      </div>
+      <article class="panel article" id="article-view" hidden></article>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <nav class="foot-links" id="foot-links"></nav>
+    <div class="f-heart" id="foot-heart"></div>
+    <p class="copyright" dir="ltr">© 2026 cuhme</p>
+  </footer>
+</main>
+<script>
+
+var HEART_ROWS=[[[2,2],[12,2]],[[1,5],[10,5]],[[0,7],[9,7]],[[0,7],[9,7]],[[0,16]],[[0,16]],[[0,16]],[[0,16]],[[0,16]],[[0,16]],[[2,12]],[[2,12]],[[4,8]],[[4,8]],[[6,4]],[[6,4]]];
+function heartSVG(color,size){var r='';HEART_ROWS.forEach(function(row,y){row.forEach(function(s){r+='<rect x="'+s[0]+'" y="'+y+'" width="'+s[1]+'" height="1"/>';});});
+return '<svg viewBox="0 0 16 16" width="'+size+'" height="'+size+'" shape-rendering="crispEdges" aria-hidden="true" style="filter:drop-shadow(0 0 10px '+color+')"><g fill="'+color+'">'+r+'</g></svg>';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+var LANG='en';try{LANG=localStorage.getItem('lang')==='fa'?'fa':'en';}catch(e){}
+function applyLang(T,render){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='fa'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(function(el){var k=el.getAttribute('data-t');if(T[LANG][k]!=null)el.textContent=T[LANG][k];});
+  document.querySelectorAll('[data-ph]').forEach(function(el){var k=el.getAttribute('data-ph');if(T[LANG][k]!=null)el.placeholder=T[LANG][k];});
+  document.querySelectorAll('.lt-o').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-l')===LANG);});
+  if(T[LANG].title)document.title=T[LANG].title;
+  if(render)render();
+}
+function initLang(T,render){
+  applyLang(T,render);
+  document.getElementById('lang-toggle').addEventListener('click',function(){
+    LANG=LANG==='fa'?'en':'fa';try{localStorage.setItem('lang',LANG);}catch(e){}
+    applyLang(T,render);dispatchEvent(new Event('cuhme-lang'));
+  });
+}
+
+var T={en:{title:'Wiki · cuhme',back:'Home',h1:'cuhme Wiki',sub:'Everything about cuhm.fun — the tools, the apps, the services — in one little knowledge base.',searchPh:'Search the wiki… (try “v2block” or «ابزار»)',cats:'Categories',empty:'No article matches that search yet. Try another word — in English or Persian.',read:'Read article →',backList:'All articles',related:'Related articles',count:function(n){return n===1?'1 article':n+' articles';}},
+fa:{title:'ویکی · cuhme',back:'خانه',h1:'ویکی cuhme',sub:'همه‌چیز درباره‌ی cuhm.fun — ابزارها، اپ‌ها و سرویس‌ها — توی یه پایگاه دانش کوچیک.',searchPh:'توی ویکی جستجو کن… (مثلاً «ابزار» یا “v2block”)',cats:'دسته‌بندی‌ها',empty:'هنوز مقاله‌ای با این جستجو پیدا نشد. یه کلمه‌ی دیگه امتحان کن — فارسی یا انگلیسی.',read:'خواندن مقاله ←',backList:'همه‌ی مقاله‌ها',related:'مقاله‌های مرتبط',count:function(n){return n+' مقاله';}}};
+
+var CATS=[
+ ['all','All articles','همه‌ی مقاله‌ها'],
+ ['site','The site','سایت'],
+ ['tools','Tools','ابزارها'],
+ ['apps','Apps','اپ‌ها'],
+ ['services','Services','سرویس‌ها'],
+ ['community','Community','جامعه'],
+ ['help','Help','راهنما']
+];
+function catLabel(id){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===id)return LANG==='fa'?CATS[i][2]:CATS[i][1];return id;}
+
+/* body blocks: plain string = paragraph, "## " = heading, "- " = pixel-heart bullet. Inline HTML links are allowed. */
+var ARTICLES=[
+{id:'about',cat:'site',
+ title:{en:'About cuhme',fa:'درباره‌ی cuhme'},
+ desc:{en:'What cuhme is, who builds it, and what lives here.',fa:'cuhme چیه، کی می‌سازدش و چی توش زندگی می‌کنه.'},
+ body:{en:[
+  'cuhme is Armin’s personal corner of the internet: a small site that keeps growing — browser tools, apps, games, a voice chat, a guestbook and this wiki, all under one roof at <a href="https://cuhm.fun/">cuhm.fun</a>.',
+  'The look is black and red, built around a little 16×16 pixel heart — the same heart that dots the background of every page and marks the bullets in this wiki. A fox watches over the homepage.',
+  '- <a href="tools.html">Tools</a> — free utilities that run in your browser',
+  '- <a href="arcade.html">Arcade</a> — little games to play in the browser',
+  '- <a href="soul.html">Soul</a> — make your own Undertale-style soul card',
+  '- <a href="guestbook.html">Guestbook</a> and <a href="timeline.html">Timeline</a> — leave a note, see how it all grew',
+  'Everything is bilingual: use the EN / فا toggle at the top of any page to switch between English and Persian.'],
+ fa:[
+  'cuhme گوشه‌ی شخصی آرمین توی اینترنته: یه سایت کوچیک که هی داره بزرگ‌تر می‌شه — ابزارهای مرورگری، اپ، بازی، چت صوتی، مهمان‌نامه و همین ویکی، همه زیر یه سقف توی <a href="https://cuhm.fun/">cuhm.fun</a>.',
+  'ظاهرش مشکی و قرمزه و دور یه قلب پیکسلی کوچیک ۱۶×۱۶ ساخته شده — همون قلبی که پس‌زمینه‌ی همه‌ی صفحه‌ها رو پر کرده و بولت‌های این ویکی رو نشون می‌ده. یه روباه هم از صفحه‌ی اصلی مراقبت می‌کنه.',
+  '- <a href="tools.html">ابزارها</a> — ابزارهای رایگانی که توی مرورگرت اجرا می‌شن',
+  '- <a href="arcade.html">بازی‌ها</a> — بازی‌های کوچیک برای بازی کردن توی مرورگر',
+  '- <a href="soul.html">روح</a> — کارت روح اندرتیلی خودت رو بساز',
+  '- <a href="guestbook.html">مهمان‌نامه</a> و <a href="timeline.html">تایم‌لاین</a> — یه یادداشت بذار و ببین همه‌چیز چطور بزرگ شد',
+  'همه‌چیز دوزبانه‌ست: با دکمه‌ی EN / فا بالای هر صفحه بین انگلیسی و فارسی جابه‌جا شو.']},
+ links:[['index.html','Visit the homepage','رفتن به صفحه‌ی اصلی'],['https://github.com/v7vc','Armin on GitHub','آرمین در گیت‌هاب']]},
+
+{id:'domain',cat:'site',
+ title:{en:'The cuhm.fun domain',fa:'دامنه‌ی cuhm.fun'},
+ desc:{en:'One short domain for the site and all its services.',fa:'یه دامنه‌ی کوتاه برای سایت و همه‌ی سرویس‌هاش.'},
+ body:{en:[
+  '<code>cuhm.fun</code> is the home of everything cuhme. The site used to live under other names (vjvc), and in late December 2026 it got its own domain and a full rebrand to cuhme.',
+  'Pages use clean addresses without file extensions — this wiki, for example, lives at <code>cuhm.fun/wiki</code>, the tools at <code>cuhm.fun/tools</code> and the soul card maker at <code>cuhm.fun/soul</code>.',
+  'The domain also hosts a family of subdomains for self-hosted services, like <code>upload.cuhm.fun</code> and <code>search.cuhm.fun</code>. The <a href="#services">Services article</a> lists them all.'],
+ fa:[
+  '<code>cuhm.fun</code> خونه‌ی همه‌ی چیزهای cuhme ـه. سایت قبلاً با اسم‌های دیگه‌ای (vjvc) زندگی می‌کرد و اواخر دسامبر ۲۰۲۶ دامنه‌ی خودش رو گرفت و کامل به cuhme تغییر نام داد.',
+  'صفحه‌ها آدرس‌های تمیز و بدون پسوند فایل دارن — مثلاً همین ویکی توی <code>cuhm.fun/wiki</code> ـه، ابزارها توی <code>cuhm.fun/tools</code> و سازنده‌ی کارت روح توی <code>cuhm.fun/soul</code>.',
+  'این دامنه یه خانواده زیر‌دامنه هم برای سرویس‌های خودمیزبان داره، مثل <code>upload.cuhm.fun</code> و <code>search.cuhm.fun</code>. مقاله‌ی <a href="#services">سرویس‌ها</a> همه‌شون رو لیست کرده.']},
+ links:[['https://cuhm.fun/','cuhm.fun','cuhm.fun'],['#services','All the subdomains','همه‌ی زیر‌دامنه‌ها']]},
+
+{id:'tools',cat:'tools',
+ title:{en:'Tools guide',fa:'راهنمای ابزارها'},
+ desc:{en:'Every free browser tool on cuhm.fun, and what each one does.',fa:'همه‌ی ابزارهای رایگان مرورگری cuhm.fun و کار هر کدوم.'},
+ body:{en:[
+  'The <a href="tools.html">Tools page</a> is a toolbox that runs entirely in your browser — your files and text stay on your device. Each tool has its own link, so you can bookmark the one you use most.',
+  '## Everyday helpers',
+  '- <a href="tools.html#date">Date converter</a> — Jalali (Shamsi) ↔ Gregorian, both ways, with weekday and day-of-year',
+  '- <a href="tools.html#focus">Focus timer</a> — a Pomodoro timer (15 / 25 / 50 minutes) with breaks and a daily round count',
+  '- <a href="tools.html#words">Word counter</a> — words, characters, sentences and your most-used words',
+  '- <a href="tools.html#chatlink">Chat link maker</a> — WhatsApp and Telegram links from a phone number, with a ready message',
+  '- <a href="tools.html#color">Color palette</a> — convert HEX/RGB/HSL, explore shades and matching colors, check contrast',
+  '- <a href="tools.html#units">Unit converter</a> — length, weight, temperature and more, all units at a glance',
+  '- <a href="tools.html#prices">Prices</a> — live dollar, euro, gold and coin prices in toman/rial, with charts',
+  '## Files, codes and security',
+  '- <a href="tools.html#compress">Image compressor</a> — shrink photos with quality and resize options, download as ZIP',
+  '- <a href="tools.html#convert">Image converter</a> — PNG, JPG, WebP and SVG, with scale and background options',
+  '- <a href="tools.html#json">JSON &amp; Base64</a> — format, minify and validate JSON; encode and decode Base64',
+  '- <a href="tools.html#qr">QR codes</a> — generate codes for text, Wi-Fi and contacts, or scan one with your camera',
+  '- <a href="tools.html#password">Password generator</a> — strong random passwords, plus a strength checker'],
+ fa:[
+  'صفحه‌ی <a href="tools.html">ابزارها</a> یه جعبه‌ابزاره که کامل توی مرورگرت اجرا می‌شه — فایل‌ها و متن‌هات روی دستگاه خودت می‌مونن. هر ابزار لینک خودش رو داره، پس می‌تونی اونی رو که بیشتر استفاده می‌کنی بوکمارک کنی.',
+  '## کمک‌های روزمره',
+  '- <a href="tools.html#date">مبدل تاریخ</a> — شمسی ↔ میلادی، دوطرفه، با روز هفته و روز سال',
+  '- <a href="tools.html#focus">تایمر تمرکز</a> — تایمر پومودورو (۱۵ / ۲۵ / ۵۰ دقیقه) با استراحت و شمارش دورهای روزانه',
+  '- <a href="tools.html#words">شمارنده‌ی کلمات</a> — کلمه، کاراکتر، جمله و پرتکرارترین کلمه‌هات',
+  '- <a href="tools.html#chatlink">سازنده‌ی لینک چت</a> — لینک واتساپ و تلگرام از شماره تلفن، با پیام آماده',
+  '- <a href="tools.html#color">پالت رنگ</a> — تبدیل HEX/RGB/HSL، سایه‌ها و رنگ‌های هماهنگ، بررسی کنتراست',
+  '- <a href="tools.html#units">مبدل واحد</a> — طول، وزن، دما و بیشتر، همه‌ی واحدها در یک نگاه',
+  '- <a href="tools.html#prices">قیمت‌ها</a> — قیمت زنده‌ی دلار، یورو، طلا و سکه به تومان/ریال، با نمودار',
+  '## فایل، کد و امنیت',
+  '- <a href="tools.html#compress">فشرده‌ساز عکس</a> — عکس‌ها رو با گزینه‌های کیفیت و اندازه کوچیک کن، دانلود به صورت ZIP',
+  '- <a href="tools.html#convert">مبدل عکس</a> — PNG و JPG و WebP و SVG، با گزینه‌های مقیاس و پس‌زمینه',
+  '- <a href="tools.html#json">JSON و Base64</a> — قالب‌بندی، فشرده‌سازی و اعتبارسنجی JSON؛ کدگذاری و رمزگشایی Base64',
+  '- <a href="tools.html#qr">کد QR</a> — برای متن، وای‌فای و مخاطب کد بساز، یا با دوربین اسکن کن',
+  '- <a href="tools.html#password">سازنده‌ی رمز عبور</a> — رمزهای تصادفی قوی، به‌همراه بررسی قدرت رمز']},
+ links:[['tools.html','Open the tools','باز کردن ابزارها']]},
+
+{id:'v2block-android',cat:'apps',
+ title:{en:'v2block for Android',fa:'v2block برای اندروید'},
+ desc:{en:'Version 2.4.9 for every Android architecture — which APK do you need?',fa:'نسخه‌ی ۲.۴.۹ برای همه‌ی معماری‌های اندروید — کدوم APK رو لازم داری؟'},
+ body:{en:[
+  'v2block for Android is Armin’s fork/rebrand of the open-source PattNG app. The current release is <strong>v2.4.9</strong>, published on 28 December 2026 with a black theme and Armin’s own logo.',
+  '## Which APK should you download?',
+  '- <code>arm64-v8a</code> — almost every modern Android phone; pick this one if unsure',
+  '- <code>armeabi-v7a</code> — older 32-bit phones',
+  '- <code>x86</code> / <code>x86_64</code> — emulators and Intel-based devices',
+  '- <code>universal</code> — one bigger APK that works everywhere',
+  'Download from the <a href="https://github.com/v7vc/v2block-android/releases">GitHub releases page</a>. One note: the APKs are signed with the CI key, so they will not upgrade over an install signed with a different key — uninstall the old one first if Android refuses the update.'],
+ fa:[
+  'v2block اندروید فورک و برند آرمین از اپ متن‌باز PattNG ـه. نسخه‌ی فعلی <strong>v2.4.9</strong> ـه که ۲۸ دسامبر ۲۰۲۶ با تم مشکی و لوگوی خود آرمین منتشر شد.',
+  '## کدوم APK رو دانلود کنی؟',
+  '- <code>arm64-v8a</code> — تقریباً همه‌ی گوشی‌های اندرویدی جدید؛ اگه مطمئن نیستی همین رو بردار',
+  '- <code>armeabi-v7a</code> — گوشی‌های قدیمی ۳۲ بیتی',
+  '- <code>x86</code> / <code>x86_64</code> — شبیه‌سازها و دستگاه‌های اینتلی',
+  '- <code>universal</code> — یه APK بزرگ‌تر که همه‌جا کار می‌کنه',
+  'از <a href="https://github.com/v7vc/v2block-android/releases">صفحه‌ی ریلیزهای گیت‌هاب</a> دانلود کن. یه نکته: APKها با کلید CI امضا شدن، پس روی نصبی که با کلید دیگه‌ای امضا شده آپدیت نمی‌شن — اگه اندروید آپدیت رو قبول نکرد، اول نسخه‌ی قبلی رو حذف کن.']},
+ links:[['https://github.com/v7vc/v2block-android/releases','Download v2.4.9','دانلود v2.4.9'],['#v2block-windows','v2block for Windows/Linux','v2block برای ویندوز/لینوکس']]},
+
+{id:'v2block-windows',cat:'apps',
+ title:{en:'v2block for Windows & Linux',fa:'v2block برای ویندوز و لینوکس'},
+ desc:{en:'Version 8.0.6 for Windows and Linux, in every common architecture.',fa:'نسخه‌ی ۸.۰.۶ برای ویندوز و لینوکس، در همه‌ی معماری‌های رایج.'},
+ body:{en:[
+  'v2block for desktop is Armin’s fork/rebrand of the open-source PattN app. The current release is <strong>v8.0.6</strong>, published on 28 December 2026.',
+  '## Available builds',
+  '- Windows <code>x64</code> — most PCs; pick this one if unsure',
+  '- Windows <code>x86</code> — older 32-bit Windows',
+  '- Windows <code>ARM64</code> — ARM-based Windows laptops',
+  '- Linux <code>x64</code> and Linux <code>ARM64</code>',
+  'Each build is a simple ZIP: download it from the <a href="https://github.com/v7vc/v2block-windows/releases">GitHub releases page</a>, unzip it anywhere, and run the app — no installer needed.'],
+ fa:[
+  'v2block دسکتاپ فورک و برند آرمین از اپ متن‌باز PattN ـه. نسخه‌ی فعلی <strong>v8.0.6</strong> ـه که ۲۸ دسامبر ۲۰۲۶ منتشر شد.',
+  '## نسخه‌های موجود',
+  '- ویندوز <code>x64</code> — بیشتر کامپیوترها؛ اگه مطمئن نیستی همین رو بردار',
+  '- ویندوز <code>x86</code> — ویندوزهای قدیمی ۳۲ بیتی',
+  '- ویندوز <code>ARM64</code> — لپ‌تاپ‌های ویندوزی مبتنی بر ARM',
+  '- لینوکس <code>x64</code> و لینوکس <code>ARM64</code>',
+  'هر نسخه یه فایل ZIP ساده‌ست: از <a href="https://github.com/v7vc/v2block-windows/releases">صفحه‌ی ریلیزهای گیت‌هاب</a> دانلودش کن، هرجا خواستی از حالت فشرده درش بیار و اپ رو اجرا کن — نصبی لازم نیست.']},
+ links:[['https://github.com/v7vc/v2block-windows/releases','Download v8.0.6','دانلود v8.0.6'],['#v2block-android','v2block for Android','v2block برای اندروید']]},
+
+{id:'meet',cat:'apps',
+ title:{en:'cuhme-meet voice',fa:'صدای cuhme-meet'},
+ desc:{en:'Group voice chat with text messaging — no account needed.',fa:'چت صوتی گروهی با پیام متنی — بدون نیاز به حساب کاربری.'},
+ body:{en:[
+  'cuhme-meet is a group voice-chat app, a bit like a Telegram voice chat in your browser: join a room, talk, and send text messages alongside. It is voice-only — no cameras, no video.',
+  '- No real account: just pick a name and profile, stored in your browser',
+  '- Share an invite link and friends can join the same room',
+  '- See who is in the room, who is speaking, and who is muted',
+  'Voice quality depends on everyone’s connection, so headphones and a stable network help a lot. The code lives on GitHub as <a href="https://github.com/v7vc/vjvc-meet">v7vc/vjvc-meet</a>.'],
+ fa:[
+  'cuhme-meet یه اپ چت صوتی گروهیه، یه چیزی شبیه ویس‌چت تلگرام توی مرورگرت: وارد یه اتاق شو، صحبت کن و کنارش پیام متنی هم بفرست. فقط صداست — نه دوربینی، نه ویدیویی.',
+  '- حساب واقعی لازم نیست: فقط یه اسم و پروفایل انتخاب کن که توی مرورگرت ذخیره می‌شه',
+  '- لینک دعوت رو به اشتراک بذار تا دوستات وارد همون اتاق بشن',
+  '- ببین کی توی اتاقه، کی داره صحبت می‌کنه و کی میوته',
+  'کیفیت صدا به اتصال همه بستگی داره، پس هدفون و یه شبکه‌ی پایدار خیلی کمک می‌کنه. کدش توی گیت‌هاب با اسم <a href="https://github.com/v7vc/vjvc-meet">v7vc/vjvc-meet</a> هست.']},
+ links:[['https://vjvc-meet.vercel.app','Open cuhme-meet','باز کردن cuhme-meet'],['https://github.com/v7vc/vjvc-meet','Source on GitHub','سورس در گیت‌هاب']]},
+
+{id:'soul',cat:'community',
+ title:{en:'Soul cards',fa:'کارت‌های روح'},
+ desc:{en:'Make your Undertale-style soul card and take it with you.',fa:'کارت روح اندرتیلی خودت رو بساز و با خودت ببر.'},
+ body:{en:[
+  'The <a href="soul.html">Soul page</a> makes you a little Undertale-style card: a glowing pixel heart, your name, your trait and your LV, on a black card with a white border.',
+  '- Pick a soul color — red for Determination, orange for Bravery, and six more',
+  '- Choose the matching trait, or write your own',
+  '- Set your name and LV, then download the card as a PNG or copy a share text',
+  'The red heart is the same 16×16 pixel heart used across the whole site — including the bullets in this wiki.'],
+ fa:[
+  'صفحه‌ی <a href="soul.html">روح</a> برات یه کارت کوچیک به سبک اندرتیل می‌سازه: یه قلب پیکسلی درخشان، اسمت، ویژگی‌ت و سطحت (LV)، روی یه کارت مشکی با حاشیه‌ی سفید.',
+  '- یه رنگ روح انتخاب کن — قرمز برای اراده، نارنجی برای شجاعت، و شش‌تای دیگه',
+  '- ویژگی هماهنگش رو انتخاب کن، یا مال خودت رو بنویس',
+  '- اسم و سطحت رو تنظیم کن، بعد کارت رو به صورت PNG دانلود کن یا متن اشتراکش رو کپی کن',
+  'قلب قرمز همون قلب پیکسلی ۱۶×۱۶ ـه که توی کل سایت استفاده شده — از جمله بولت‌های همین ویکی.']},
+ links:[['soul.html','Make your soul card','کارت روحت رو بساز']]},
+
+{id:'guestbook',cat:'community',
+ title:{en:'Guestbook',fa:'مهمان‌نامه'},
+ desc:{en:'Say hi and leave a little note for Armin and future visitors.',fa:'سلام کن و یه یادداشت کوچیک برای آرمین و بازدیدکننده‌های بعدی بذار.'},
+ body:{en:[
+  'The <a href="guestbook.html">guestbook</a> is the site’s front porch: a place to say hi, leave a kind word, or tell Armin what you think of cuhme.',
+  'Visited a tool you liked, downloaded v2block, made a soul card? A short note means a lot — it is the easiest way to say the site made your day a little better.',
+  '- Be kind — it is a small, friendly place',
+  '- Say where you found cuhme from, if you like'],
+ fa:[
+  '<a href="guestbook.html">مهمان‌نامه</a> ایوان جلوی سایته: جایی برای سلام کردن، یه حرف خوب زدن، یا گفتن نظرت درباره‌ی cuhme به آرمین.',
+  'از ابزاری خوشت اومد، v2block رو دانلود کردی، کارت روح ساختی؟ یه یادداشت کوتاه خیلی ارزش داره — راحت‌ترین راهه برای گفتن اینکه سایت روزت رو یه کم بهتر کرد.',
+  '- مهربون باش — جای کوچیک و دوستانه‌ایه',
+  '- اگه دوست داشتی بگو cuhme رو از کجا پیدا کردی']},
+ links:[['guestbook.html','Sign the guestbook','توی مهمان‌نامه بنویس']]},
+
+{id:'timeline',cat:'site',
+ title:{en:'Timeline',fa:'تایم‌لاین'},
+ desc:{en:'How cuhme grew, milestone by milestone.',fa:'cuhme چطور بزرگ شد، قدم به قدم.'},
+ body:{en:[
+  'cuhme did not appear all at once — it grew piece by piece, mostly in late December 2026. The <a href="timeline.html">Timeline page</a> shows the journey; here are the highlights.',
+  '- <strong>28 Dec 2026</strong> — the site gets its big redesign; v2block ships for Android (v2.4.9) and Windows/Linux (v8.0.6); cuhme-meet is rebuilt as a voice-only app',
+  '- <strong>29 Dec 2026</strong> — the <a href="#domain">cuhm.fun</a> domain arrives and the site is rebranded from vjvc to cuhme; the fox becomes the face of the homepage',
+  '- <strong>29 Dec 2026</strong> — the Tools page grows: date converter, focus timer, word counter, chat link maker and color palette join the toolbox',
+  '- <strong>After that</strong> — the black-and-red soul identity, the guestbook, the timeline itself, and now this wiki'],
+ fa:[
+  'cuhme یهویی ظاهر نشد — تیکه‌تیکه بزرگ شد، بیشترش اواخر دسامبر ۲۰۲۶. صفحه‌ی <a href="timeline.html">تایم‌لاین</a> این مسیر رو نشون می‌ده؛ این‌ها مهم‌ترین‌هاشن.',
+  '- <strong>۲۸ دسامبر ۲۰۲۶</strong> — سایت بازطراحی بزرگش رو می‌گیره؛ v2block برای اندروید (v2.4.9) و ویندوز/لینوکس (v8.0.6) منتشر می‌شه؛ cuhme-meet به صورت اپ فقط‌صدا از نو ساخته می‌شه',
+  '- <strong>۲۹ دسامبر ۲۰۲۶</strong> — دامنه‌ی <a href="#domain">cuhm.fun</a> می‌رسه و سایت از vjvc به cuhme تغییر نام می‌ده؛ روباه چهره‌ی صفحه‌ی اصلی می‌شه',
+  '- <strong>۲۹ دسامبر ۲۰۲۶</strong> — صفحه‌ی ابزارها بزرگ‌تر می‌شه: مبدل تاریخ، تایمر تمرکز، شمارنده‌ی کلمات، سازنده‌ی لینک چت و پالت رنگ به جعبه‌ابزار اضافه می‌شن',
+  '- <strong>بعد از اون</strong> — هویت مشکی‌وقرمز روح، مهمان‌نامه، خود تایم‌لاین و حالا این ویکی']},
+ links:[['timeline.html','See the full timeline','دیدن تایم‌لاین کامل']]},
+
+{id:'services',cat:'services',
+ title:{en:'CUHM Services',fa:'سرویس‌های CUHM'},
+ desc:{en:'Self-hosted services living on cuhm.fun subdomains.',fa:'سرویس‌های خودمیزبانی که روی زیر‌دامنه‌های cuhm.fun زندگی می‌کنن.'},
+ body:{en:[
+  'Beyond the main site, <code>cuhm.fun</code> hosts a set of self-hosted services on subdomains. Some are open for everyone to play with; a few are personal/admin tools that may ask you to sign in.',
+  '- <a href="https://upload.cuhm.fun">upload.cuhm.fun</a> — file uploader',
+  '- <a href="https://meet.cuhm.fun">meet.cuhm.fun</a> — online meetings',
+  '- <a href="https://matrix.cuhm.fun">matrix.cuhm.fun</a> — Matrix chat server',
+  '- <a href="https://tools.cuhm.fun">tools.cuhm.fun</a> — IT Tools, a big box of developer utilities',
+  '- <a href="https://portainer.cuhm.fun">portainer.cuhm.fun</a> — container management (admin)',
+  '- <a href="https://chess.cuhm.fun">chess.cuhm.fun</a> — play chess',
+  '- <a href="https://snake.cuhm.fun">snake.cuhm.fun</a> — the snake game',
+  '- <a href="https://draw.cuhm.fun">draw.cuhm.fun</a> — draw on a shared whiteboard',
+  '- <a href="https://search.cuhm.fun">search.cuhm.fun</a> — private web search'],
+ fa:[
+  'علاوه بر سایت اصلی، <code>cuhm.fun</code> یه سری سرویس خودمیزبان روی زیر‌دامنه‌هاش داره. بعضی‌هاش برای همه بازن تا باهاشون بازی کنن؛ چندتاش ابزار شخصی/مدیریتی‌ان و ممکنه ازت بخوان وارد شی.',
+  '- <a href="https://upload.cuhm.fun">upload.cuhm.fun</a> — آپلودکننده‌ی فایل',
+  '- <a href="https://meet.cuhm.fun">meet.cuhm.fun</a> — جلسه‌های آنلاین',
+  '- <a href="https://matrix.cuhm.fun">matrix.cuhm.fun</a> — سرور چت Matrix',
+  '- <a href="https://tools.cuhm.fun">tools.cuhm.fun</a> — IT Tools، یه جعبه‌ی بزرگ از ابزارهای توسعه‌دهنده',
+  '- <a href="https://portainer.cuhm.fun">portainer.cuhm.fun</a> — مدیریت کانتینرها (مدیریتی)',
+  '- <a href="https://chess.cuhm.fun">chess.cuhm.fun</a> — شطرنج بازی کن',
+  '- <a href="https://snake.cuhm.fun">snake.cuhm.fun</a> — بازی مار',
+  '- <a href="https://draw.cuhm.fun">draw.cuhm.fun</a> — روی یه تخته‌ی مشترک نقاشی کن',
+  '- <a href="https://search.cuhm.fun">search.cuhm.fun</a> — جستجوی خصوصی وب']},
+ links:[['https://cuhm.fun/','Back to cuhm.fun','برگشت به cuhm.fun']]},
+
+{id:'faq',cat:'help',
+ title:{en:'Frequently asked questions',fa:'پرسش‌های پرتکرار'},
+ desc:{en:'Quick answers about accounts, privacy, downloads and languages.',fa:'جواب‌های سریع درباره‌ی حساب، حریم خصوصی، دانلود و زبان‌ها.'},
+ body:{en:[
+  '## Is cuhme free?',
+  'Yes — the tools, games, soul cards and downloads are free to use.',
+  '## Do I need an account?',
+  'No. The tools, soul card maker and cuhme-meet work without a real account; meet only stores your chosen name and profile in your own browser. A few admin services on subdomains may ask for a sign-in.',
+  '## Are my files private in the tools?',
+  'The tools run in your browser, so your images and text stay on your device. The prices tool is the exception that needs the network, to fetch live prices.',
+  '## Which v2block file should I download?',
+  'On Android, <code>arm64-v8a</code> fits almost every modern phone. On a PC, Windows <code>x64</code> fits most machines. The <a href="#v2block-android">Android</a> and <a href="#v2block-windows">Windows/Linux</a> articles explain every build.',
+  '## How do I switch language?',
+  'Use the EN / فا toggle at the top of the page. Your choice is remembered, and Persian switches the whole layout to right-to-left.',
+  '## Something is broken — where do I report it?',
+  'Open an issue on the project’s GitHub repository, or leave a note in the <a href="guestbook.html">guestbook</a>.'],
+ fa:[
+  '## cuhme رایگانه؟',
+  'آره — ابزارها، بازی‌ها، کارت‌های روح و دانلودها رایگانن.',
+  '## حساب کاربری لازم دارم؟',
+  'نه. ابزارها، سازنده‌ی کارت روح و cuhme-meet بدون حساب واقعی کار می‌کنن؛ meet فقط اسم و پروفایل انتخابی‌ت رو توی مرورگر خودت ذخیره می‌کنه. چندتا سرویس مدیریتی روی زیر‌دامنه‌ها ممکنه ورود بخوان.',
+  '## فایل‌هام توی ابزارها خصوصی‌ان؟',
+  'ابزارها توی مرورگرت اجرا می‌شن، پس عکس‌ها و متن‌هات روی دستگاه خودت می‌مونن. ابزار قیمت‌ها استثناست که برای گرفتن قیمت‌های زنده به شبکه نیاز داره.',
+  '## کدوم فایل v2block رو دانلود کنم؟',
+  'توی اندروید، <code>arm64-v8a</code> به تقریباً همه‌ی گوشی‌های جدید می‌خوره. توی کامپیوتر، ویندوز <code>x64</code> به بیشتر دستگاه‌ها می‌خوره. مقاله‌های <a href="#v2block-android">اندروید</a> و <a href="#v2block-windows">ویندوز/لینوکس</a> همه‌ی نسخه‌ها رو توضیح دادن.',
+  '## چطور زبان رو عوض کنم؟',
+  'از دکمه‌ی EN / فا بالای صفحه استفاده کن. انتخابت یادش می‌مونه و فارسی کل چیدمان رو راست‌به‌چپ می‌کنه.',
+  '## یه چیزی خرابه — کجا گزارشش کنم؟',
+  'توی ریپازیتوری گیت‌هاب پروژه یه ایشو باز کن، یا توی <a href="guestbook.html">مهمان‌نامه</a> یه یادداشت بذار.']},
+ links:[['guestbook.html','Leave a note','یادداشت بذار'],['https://github.com/v7vc','GitHub','گیت‌هاب']]}
+];
+
+var FOOT=[['index.html','Home','خانه'],['tools.html','Tools','ابزارها'],['soul.html','Soul','روح'],['guestbook.html','Guestbook','مهمان‌نامه'],['timeline.html','Timeline','تایم‌لاین'],['https://github.com/v7vc','GitHub','گیت‌هاب']];
+
+var state={cat:'all',q:''};
+var $=function(id){return document.getElementById(id);};
+
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/<[^>]*>/g,' ')
+    .replace(/[ً-ٰٟ]/g,'')
+    .replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه')
+    .replace(/‌/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function searchText(a){
+  var parts=[a.id,a.cat,catLabel(a.cat)];
+  ['en','fa'].forEach(function(l){
+    parts.push(a.title[l],a.desc[l]);
+    a.body[l].forEach(function(b){parts.push(b);});
+  });
+  CATS.forEach(function(c){if(c[0]===a.cat)parts.push(c[1],c[2]);});
+  return norm(parts.join(' '));
+}
+ARTICLES.forEach(function(a){a._s=searchText(a);});
+
+function clearHash(){try{history.pushState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}
+function filtered(){
+  var toks=norm(state.q).split(' ').filter(Boolean);
+  return ARTICLES.filter(function(a){
+    if(state.cat!=='all'&&a.cat!==state.cat)return false;
+    return toks.every(function(t){return a._s.indexOf(t)!==-1;});
+  });
+}
+function renderCats(){
+  $('cat-list').innerHTML=CATS.map(function(c){
+    var n=c[0]==='all'?ARTICLES.length:ARTICLES.filter(function(a){return a.cat===c[0];}).length;
+    return '<button type="button" class="cat-btn'+(state.cat===c[0]?' on':'')+'" data-cat="'+c[0]+'" aria-pressed="'+(state.cat===c[0])+'">'
+      +'<span class="cat-heart">'+heartSVG(state.cat===c[0]?'#ffffff':'#ff0000',13)+'</span>'
+      +'<span>'+esc(LANG==='fa'?c[2]:c[1])+'</span><span class="cat-n">'+n+'</span></button>';
+  }).join('');
+  $('cat-list').querySelectorAll('.cat-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.cat=b.getAttribute('data-cat');
+      if(location.hash)clearHash();
+      render();
+    });
+  });
+}
+function renderList(){
+  var list=filtered();
+  $('results-meta').textContent=T[LANG].count(list.length);
+  $('empty').hidden=list.length>0;
+  $('cards').innerHTML=list.map(function(a){
+    return '<a class="w-card" href="#'+a.id+'">'
+      +'<span class="w-top"><span class="tag">'+esc(catLabel(a.cat))+'</span>'+heartSVG('#ff0000',18)+'</span>'
+      +'<h3>'+esc(a.title[LANG])+'</h3><p>'+esc(a.desc[LANG])+'</p>'
+      +'<span class="read">'+esc(T[LANG].read)+'</span></a>';
+  }).join('');
+}
+function renderBody(blocks){
+  var html='',inList=false;
+  blocks.forEach(function(b){
+    if(b.indexOf('- ')===0){
+      if(!inList){html+='<ul>';inList=true;}
+      html+='<li><span class="heart-bullet">'+heartSVG('#ff0000',12)+'</span><span>'+b.slice(2)+'</span></li>';
+    }else{
+      if(inList){html+='</ul>';inList=false;}
+      if(b.indexOf('## ')===0)html+='<h3>'+b.slice(3)+'</h3>';
+      else html+='<p>'+b+'</p>';
+    }
+  });
+  if(inList)html+='</ul>';
+  return html;
+}
+function currentArticle(){
+  var id=decodeURIComponent(location.hash.replace(/^#/,''));
+  for(var i=0;i<ARTICLES.length;i++)if(ARTICLES[i].id===id)return ARTICLES[i];
+  return null;
+}
+function renderArticle(a){
+  var related=ARTICLES.filter(function(x){return x.cat===a.cat&&x.id!==a.id;});
+  var back='<a class="back-btn" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>'+esc(T[LANG].backList)+'</a>';
+  $('article-view').innerHTML=back
+    +'<div><span class="tag">'+esc(catLabel(a.cat))+'</span></div>'
+    +'<h2 tabindex="-1" id="a-title">'+esc(a.title[LANG])+'</h2>'
+    +'<p class="a-desc">'+esc(a.desc[LANG])+'</p>'
+    +'<div class="a-body">'+renderBody(a.body[LANG])+'</div>'
+    +(a.links&&a.links.length?'<div class="a-links">'+a.links.map(function(l,i){
+        return '<a class="btn'+(i?' ghost':'')+'" href="'+esc(l[0])+'">'+esc(LANG==='fa'?l[2]:l[1])+'</a>';
+      }).join('')+'</div>':'')
+    +(related.length?'<div class="related"><h3>'+esc(T[LANG].related)+'</h3><div class="related-list">'
+      +related.map(function(r){return '<a href="#'+r.id+'">'+esc(r.title[LANG])+'</a>';}).join('')+'</div></div>':'');
+}
+function renderFoot(){
+  $('foot-links').innerHTML=FOOT.map(function(l){
+    return '<a href="'+esc(l[0])+'">'+esc(LANG==='fa'?l[2]:l[1])+'</a>';
+  }).join('');
+}
+function render(){
+  $('head-heart').innerHTML=heartSVG('#ff0000',44);
+  $('search-heart').innerHTML=heartSVG('#ff0000',16);
+  $('empty-heart').innerHTML=heartSVG('#ff0000',36);
+  $('foot-heart').innerHTML=heartSVG('#ff0000',18);
+  $('wiki-search').setAttribute('aria-label',T[LANG].searchPh);
+  renderCats();renderFoot();
+  var a=currentArticle();
+  $('list-view').hidden=!!a;
+  $('article-view').hidden=!a;
+  if(a){renderArticle(a);document.title=a.title[LANG]+' · '+(LANG==='fa'?'ویکی cuhme':'cuhme Wiki');}
+  else{renderList();document.title=T[LANG].title;}
+}
+$('wiki-search').addEventListener('input',function(){
+  state.q=this.value;
+  if(currentArticle())clearHash();
+  render();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&document.activeElement!==$('wiki-search')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault();$('wiki-search').focus();
+  }
+});
+addEventListener('hashchange',function(){
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+  var t=$('a-title');if(t)t.focus({preventScroll:true});
+});
+initLang(T,render);
+
+</script>
+<script>
+(function(){
+  var L={en:{home:'Home',arcade:'Arcade',tools:'Tools',freelance:'Freelance',soul:'Soul',guestbook:'Guestbook',timeline:'Timeline',wiki:'Wiki'},fa:{home:'خانه',arcade:'بازی‌ها',tools:'ابزارها',freelance:'فریلنس',soul:'روح',guestbook:'مهمان‌نامه',timeline:'تایم‌لاین',wiki:'ویکی'}};
+  var I=[['home','index.html','<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>'],
+    ['arcade','arcade.html','<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>'],
+    ['tools','tools.html','<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.2-.6-.6-2.2z"/>'],
+    ['freelance','freelance.html','<path d="M5 8l4 4-4 4"/><path d="M12 17h7"/>'],
+    ['soul','soul.html','<path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z"/>'],
+    ['guestbook','guestbook.html','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
+    ['timeline','timeline.html','<path d="M12 3v18"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/>'],
+    ['wiki','wiki.html','<path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/>']];
+  var p=location.pathname.toLowerCase();
+  var cur=/wiki/.test(p)?'wiki':/arcade/.test(p)?'arcade':/tools/.test(p)?'tools':/freelance/.test(p)?'freelance':/soul/.test(p)?'soul':/guestbook/.test(p)?'guestbook':/timeline/.test(p)?'timeline':'home';
+  var box=document.createElement('div');box.className='dock';
+  var nav=document.createElement('nav');nav.setAttribute('aria-label','Site');box.appendChild(nav);
+  document.body.appendChild(box);
+  function draw(){
+    var lang='en';try{lang=localStorage.getItem('lang')==='fa'?'fa':'en'}catch(e){}
+    var t=L[lang];
+    nav.innerHTML=I.map(function(i){
+      return '<a href="'+i[1]+'"'+(i[0]===cur?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i[2]+'</svg><span>'+t[i[0]]+'</span></a>';
+    }).join('');
+  }
+  var last=window.scrollY;
+  addEventListener('scroll',function(){var y=window.scrollY;if(y>last+6&&y>200)box.classList.add('away');else if(y<last-6)box.classList.remove('away');last=y;},{passive:true});
+  addEventListener('cuhme-lang',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

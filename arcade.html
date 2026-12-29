@@ -2890,16 +2890,17 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
   </script>
 <script>
 (function(){
-  var L={en:{home:'Home',arcade:'Arcade',tools:'Tools',freelance:'Freelance',soul:'Soul',guestbook:'Guestbook',timeline:'Timeline'},fa:{home:'خانه',arcade:'بازی‌ها',tools:'ابزارها',freelance:'فریلنس',soul:'روح',guestbook:'مهمان‌نامه',timeline:'تایم‌لاین'}};
+  var L={en:{home:'Home',arcade:'Arcade',tools:'Tools',freelance:'Freelance',soul:'Soul',guestbook:'Guestbook',timeline:'Timeline',wiki:'Wiki'},fa:{home:'خانه',arcade:'بازی‌ها',tools:'ابزارها',freelance:'فریلنس',soul:'روح',guestbook:'مهمان‌نامه',timeline:'تایم‌لاین',wiki:'ویکی'}};
   var I=[['home','index.html','<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>'],
     ['arcade','arcade.html','<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>'],
     ['tools','tools.html','<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.2-.6-.6-2.2z"/>'],
     ['freelance','freelance.html','<path d="M5 8l4 4-4 4"/><path d="M12 17h7"/>'],
     ['soul','soul.html','<path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z"/>'],
     ['guestbook','guestbook.html','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
-    ['timeline','timeline.html','<path d="M12 3v18"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/>']];
+    ['timeline','timeline.html','<path d="M12 3v18"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/>'],
+    ['wiki','wiki.html','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>']];
   var p=location.pathname.toLowerCase();
-  var cur=/arcade/.test(p)?'arcade':/tools/.test(p)?'tools':/freelance/.test(p)?'freelance':/soul/.test(p)?'soul':/guestbook/.test(p)?'guestbook':/timeline/.test(p)?'timeline':'home';
+  var cur=/arcade/.test(p)?'arcade':/tools/.test(p)?'tools':/freelance/.test(p)?'freelance':/soul/.test(p)?'soul':/guestbook/.test(p)?'guestbook':/timeline/.test(p)?'timeline':/wiki/.test(p)?'wiki':'home';
   var box=document.createElement('div');box.className='dock';
   var nav=document.createElement('nav');nav.setAttribute('aria-label','Site');box.appendChild(nav);
   document.body.appendChild(box);
@@ -2927,5 +2928,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&location.ha
   els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%4,3)*60)+'ms';io.observe(el);});
 })();
 </script>
+<footer style="text-align:center;color:#d8b4ac;font-size:13px;padding:26px 16px 10px"><svg viewBox="0 0 16 16" width="14" height="14" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="12" y="0" width="2" height="1"/><rect x="1" y="1" width="5" height="1"/><rect x="10" y="1" width="5" height="1"/><rect x="0" y="2" width="7" height="2"/><rect x="9" y="2" width="7" height="2"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg><div style="margin-top:10px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="arcade.html">Arcade</a><a href="soul.html">Soul</a><a href="guestbook.html">Guestbook</a><a href="timeline.html">Timeline</a><a href="wiki.html">Wiki</a><a href="freelance.html">Freelance</a></div><p dir="ltr" style="margin-top:12px;opacity:.75">© 2026 cuhme · cuhm.fun</p></footer>
 </body>
 </html>
