@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>404 - cuhme</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet">
@@ -132,6 +132,43 @@ body{background:
 @keyframes orb-float{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-50px) scale(1.15)}}
 .cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}
 @media(prefers-reduced-motion:reduce){.cuhme-orb{animation:none}}
+</style>
+
+<style id="soul-ui">
+/* soul UI: hero black/red treatment site-wide + faint pixel-heart wallpaper */
+body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 736 736'><g fill='%23ff0000' fill-opacity='.07' shape-rendering='crispEdges'><rect x="234" y="189" width="45" height="22.5"/><rect x="459" y="189" width="45" height="22.5"/><rect x="211.5" y="211.5" width="112.5" height="22.5"/><rect x="414" y="211.5" width="112.5" height="22.5"/><rect x="189" y="234" width="157.5" height="45"/><rect x="391.5" y="234" width="157.5" height="45"/><rect x="189" y="279" width="360" height="135"/><rect x="234" y="414" width="270" height="45"/><rect x="279" y="459" width="180" height="45"/><rect x="324" y="504" width="90" height="45"/></g></svg>"),
+ radial-gradient(60% 90% at 85% 0%,rgba(255,0,0,.14),transparent 60%),
+ radial-gradient(50% 70% at 0% 100%,rgba(122,20,20,.22),transparent 65%),
+ linear-gradient(150deg,#0d0303,#000 55%,#120404) !important;
+ background-size:36px 36px,auto,auto,auto !important;
+ background-repeat:repeat,no-repeat,no-repeat,no-repeat !important;
+ background-attachment:fixed,fixed,fixed,fixed !important}
+.gradient-text,h1 .gradient-text{background:linear-gradient(100deg,#fff1ea,#ff3b30 55%,#a31621) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;filter:drop-shadow(0 0 24px rgba(255,0,0,.25))}
+h2{color:#fff1ea}
+.glass,.freelance-panel,.arcade-panel,.menu,.stage,.panel,.tools-panel,.brief,.faq-panel,.modal-box,.snapshot{
+ border:1px solid rgba(255,0,0,.35) !important;
+ background:radial-gradient(60% 90% at 85% 0%,rgba(255,0,0,.12),transparent 60%),radial-gradient(50% 70% at 0% 100%,rgba(122,20,20,.2),transparent 65%),linear-gradient(150deg,#0d0303,#000 55%,#120404) !important;
+ box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(255,0,0,.08),inset 0 1px 0 rgba(255,255,255,.06) !important}
+.card,.app-card,.arcade-tile,.menu-item,.social,.freelance-card,.arcade-card,.faq-item,.stat,.dt-stat{
+ border-color:rgba(255,0,0,.22) !important;background:rgba(0,0,0,.45) !important}
+.card:hover,.app-card:hover,.arcade-tile:hover,.menu-item:hover,.social:hover,.freelance-card:hover,.arcade-card:hover,.faq-item:hover{
+ border-color:rgba(255,0,0,.65) !important;background:rgba(122,20,20,.25) !important;box-shadow:0 12px 30px rgba(255,0,0,.18) !important}
+.menu-item.active,.seg button.on,.tabs button.on{background:linear-gradient(145deg,#ff0000,#7a1414) !important;color:#fff !important;border-color:rgba(255,0,0,.6) !important;box-shadow:0 8px 22px rgba(255,0,0,.35) !important}
+.btn.primary,.link.primary,.app-link.primary,.play,.freelance-go,.arcade-go{
+ background:linear-gradient(145deg,#ff0000,#7a1414) !important;color:#fff !important;border-color:rgba(255,0,0,.6) !important;box-shadow:0 8px 22px rgba(255,0,0,.35) !important}
+.btn:hover,.link:hover,.app-link:hover,.pill-btn:hover,.ghost:hover:not(:disabled),.lang-toggle:hover{
+ border-color:rgba(255,0,0,.65) !important;background:rgba(122,20,20,.25) !important;box-shadow:0 12px 30px rgba(255,0,0,.18) !important}
+.icon,.app-icon,.arcade-icon,.arcade-tile-icon,.social-icon,.freelance-icon,.mi-ic,.bin-ic{
+ background:linear-gradient(145deg,#ff0000,#7a1414) !important;color:#fff !important;border-color:rgba(255,0,0,.6) !important;box-shadow:0 8px 22px rgba(255,0,0,.35) !important}
+input,select,textarea,.inp,.dd-btn{border-color:rgba(255,0,0,.3) !important;background:rgba(0,0,0,.55) !important}
+input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7) !important;box-shadow:0 0 0 3px rgba(255,0,0,.25),0 0 24px rgba(255,0,0,.15) !important;outline:none !important}
+.chip,.freelance-chip,.status{border-color:rgba(255,0,0,.4) !important;background:rgba(255,0,0,.07) !important}
+.dock nav{border-color:rgba(255,0,0,.4) !important;box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 40px rgba(255,0,0,.12) !important}
+::selection{background:#ff0000;color:#fff}
+:focus-visible{outline:2px solid #ff3b30;outline-offset:3px}
+.wrap h1{background:linear-gradient(100deg,#fff1ea,#ff3b30 55%,#a31621);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,0,0,.3))}
+.home-link{border:1px solid rgba(255,0,0,.5) !important;background:rgba(0,0,0,.5);box-shadow:0 8px 22px rgba(255,0,0,.2)}
+.home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
 </style>
 </head>
 <body>
