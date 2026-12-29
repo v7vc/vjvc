@@ -5,8 +5,8 @@
   --line: rgba(245, 238, 255, 0.16);
   --pink: #d92323;
   --pink-soft: #eec9bd;
-  --blue: #6f7d4f;
-  --good: #93a06b;
+  --blue: #d92323;
+  --good: #8a9a68;
   --bad: #d94f4f;
   --radius: 28px;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -28,7 +28,7 @@ body {
   background:
     radial-gradient(circle at 16% 12%, rgba(176,32,32, 0.15), transparent 30%),
     radial-gradient(circle at 88% 16%, rgba(238, 201, 189, 0.08), transparent 28%),
-    radial-gradient(circle at 50% 92%, rgba(111,125,79, 0.08), transparent 34%),
+    radial-gradient(circle at 50% 92%, rgba(217,35,35,0.08), transparent 34%),
     var(--bg);
   background-attachment: fixed;
   animation: page-fade-in 0.4s ease-out;
@@ -275,7 +275,7 @@ html[lang="fa"] .menu-group {
 
 .menu-item.on {
   border-color: rgba(238, 201, 189, 0.34);
-  background: linear-gradient(135deg, rgba(176,32,32, 0.2), rgba(111,125,79, 0.1));
+  background: linear-gradient(135deg, rgba(176,32,32, 0.2), rgba(217,35,35,0.1));
 }
 
 .mi-ic {
@@ -331,8 +331,8 @@ html[lang="fa"] .menu-group {
   align-items: flex-start;
   padding: 11px 12px;
   border-radius: 14px;
-  background: rgba(147,160,107, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(147,160,107, 0.2);
+  background: rgba(232,93,93,0.08);
+  box-shadow: inset 0 0 0 1px rgba(232,93,93,0.2);
   color: var(--muted);
   font-size: 12.5px;
   line-height: 1.55;
@@ -647,7 +647,7 @@ select.inp option {
 }
 
 .seg button.on {
-  background: linear-gradient(135deg, rgba(176,32,32, 0.34), rgba(111,125,79, 0.2));
+  background: linear-gradient(135deg, rgba(176,32,32, 0.34), rgba(217,35,35,0.2));
   color: var(--text);
   box-shadow: inset 0 0 0 1px rgba(238, 201, 189, 0.3);
 }
@@ -678,7 +678,7 @@ select.inp option {
 }
 
 .tabs button.on {
-  background: linear-gradient(135deg, rgba(176,32,32, 0.3), rgba(111,125,79, 0.16));
+  background: linear-gradient(135deg, rgba(176,32,32, 0.3), rgba(217,35,35,0.16));
   color: var(--text);
   box-shadow: inset 0 0 0 1px rgba(238, 201, 189, 0.28);
 }
@@ -880,8 +880,8 @@ select.inp option {
   justify-content: space-between;
   padding: 12px 14px;
   border-radius: 16px;
-  background: rgba(147,160,107, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(147,160,107, 0.2);
+  background: rgba(232,93,93,0.08);
+  box-shadow: inset 0 0 0 1px rgba(232,93,93,0.2);
   font-size: 13.5px;
 }
 
@@ -902,8 +902,8 @@ html[dir="rtl"] .status.t {
 }
 
 .status.ok {
-  background: rgba(147,160,107, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(147,160,107, 0.25);
+  background: rgba(232,93,93,0.1);
+  box-shadow: inset 0 0 0 1px rgba(232,93,93,0.25);
   color: var(--good);
 }
 
@@ -1318,7 +1318,7 @@ html[dir="rtl"] .status.t {
 
 .chip.on {
   border-color: rgba(238, 201, 189, 0.4);
-  background: linear-gradient(135deg, rgba(176,32,32, 0.28), rgba(111,125,79, 0.14));
+  background: linear-gradient(135deg, rgba(176,32,32, 0.28), rgba(217,35,35,0.14));
   color: var(--text);
 }
 
@@ -1725,7 +1725,7 @@ select,
   left: 0;
   z-index: 0;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(176,32,32, 0.34), rgba(111,125,79, 0.2));
+  background: linear-gradient(135deg, rgba(176,32,32, 0.34), rgba(217,35,35,0.2));
   box-shadow: inset 0 0 0 1px rgba(238, 201, 189, 0.3);
   opacity: 0;
   pointer-events: none;
@@ -2223,7 +2223,7 @@ textarea {
   z-index: 0;
   border: 1px solid rgba(238, 201, 189, 0.34);
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(176,32,32, 0.2), rgba(111,125,79, 0.1));
+  background: linear-gradient(135deg, rgba(176,32,32, 0.2), rgba(217,35,35,0.1));
   opacity: 0;
   pointer-events: none;
 }
@@ -2412,5 +2412,5 @@ textarea {
 .co-swatch span{background:rgba(0,0,0,.55);color:#f7e8e0;font-size:11px;font-family:var(--mono,monospace);border-radius:6px;padding:2px 6px}
 .co-fmt{text-align:start;cursor:pointer;color:inherit;font:inherit}
 .co-badge{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
-.co-badge.ok{background:rgba(111,125,79,.2);color:#6f7d4f}
+.co-badge.ok{background:rgba(217,35,35,.2);color:#8a9a68}
 .co-badge.no{background:rgba(217,35,35,.2);color:#e86a72}
