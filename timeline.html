@@ -56,13 +56,11 @@ input:focus,textarea:focus{border-color:rgba(255,0,0,.7);box-shadow:0 0 0 3px rg
 .timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,#ff0000 8%,#7a1414 92%,transparent);box-shadow:0 0 18px rgba(255,0,0,.55)}
 .tl-item{position:relative;width:50%;padding:0 44px 44px;opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
 .tl-item.in{opacity:1;transform:none}
-.tl-item:nth-child(odd){left:0;text-align:end}
-.tl-item:nth-child(even){left:50%;text-align:start}
-[dir="rtl"] .tl-item:nth-child(odd){text-align:start}
-[dir="rtl"] .tl-item:nth-child(even){text-align:end}
+.tl-item:nth-child(odd){margin-inline-start:0;text-align:end}
+.tl-item:nth-child(even){margin-inline-start:50%;text-align:start}
 .tl-heart{position:absolute;top:2px;z-index:2}
-.tl-item:nth-child(odd) .tl-heart{right:-15px}
-.tl-item:nth-child(even) .tl-heart{left:-15px}
+.tl-item:nth-child(odd) .tl-heart{inset-inline-end:-15px}
+.tl-item:nth-child(even) .tl-heart{inset-inline-start:-15px}
 .tl-card{background:rgba(0,0,0,.55);border:1px solid rgba(255,0,0,.3);border-radius:20px;padding:20px 22px;text-align:start}
 .tl-card:hover{border-color:rgba(255,0,0,.65);box-shadow:0 12px 30px rgba(255,0,0,.18)}
 .tl-date{font-family:"IBM Plex Mono",monospace;color:#ff3b30;font-size:12.5px;letter-spacing:.12em}
@@ -70,9 +68,9 @@ input:focus,textarea:focus{border-color:rgba(255,0,0,.7);box-shadow:0 0 0 3px rg
 html[lang="fa"] .tl-card h2{font-family:Vazirmatn,sans-serif}
 .tl-card p{color:var(--muted);line-height:1.75}
 @media(max-width:700px){
- .timeline::before{left:15px}
- .tl-item{width:100%;left:0 !important;padding:0 0 36px 48px;text-align:start !important}
- .tl-item .tl-heart{left:0 !important;right:auto !important}
+ .timeline::before{inset-inline-start:15px;transform:none}
+ .tl-item{width:100%;margin-inline-start:0 !important;padding:0 0 36px;padding-inline-start:48px;text-align:start !important}
+ .tl-item .tl-heart{inset-inline-start:0 !important;inset-inline-end:auto !important}
 }
 @media(prefers-reduced-motion:reduce){.tl-item{opacity:1;transform:none;transition:none}}
 </style>
