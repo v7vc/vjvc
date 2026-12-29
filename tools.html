@@ -535,6 +535,31 @@ body{background:
             <div class="row"><button type="button" class="btn primary" id="dt-today" data-i="dtToday"></button><button type="button" class="btn" id="dt-copy" data-i="copy"></button></div>
           </div>
         </div>
+        <div class="view" id="v-focus" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="focus"></span><div><h2 data-i="n_focus"></h2><p data-i="d_focus"></p></div></div>
+          <div class="panel">
+            <div class="field"><label for="fc-task" data-i="fcWhat"></label><input class="inp" id="fc-task" autocomplete="off" data-ph="fcWhat"></div>
+            <div class="fc-wrap" id="fc-wrap">
+              <svg class="fc-ring" viewBox="0 0 240 240" aria-hidden="true">
+                <circle class="fc-track" cx="120" cy="120" r="104"/>
+                <circle class="fc-prog" id="fc-ring" cx="120" cy="120" r="104"/>
+              </svg>
+              <div class="fc-center">
+                <div class="fc-phase" id="fc-phase"></div>
+                <div class="fc-time mono" id="fc-time">25:00</div>
+                <div class="fc-now" id="fc-now" hidden></div>
+              </div>
+            </div>
+            <div class="seg" id="fc-preset"><button type="button" data-v="15">15</button><button type="button" data-v="25" class="on">25</button><button type="button" data-v="50">50</button></div>
+            <div class="row fc-controls">
+              <button type="button" class="btn primary" id="fc-toggle"></button>
+              <button type="button" class="btn" id="fc-skip" data-i="fcSkip"></button>
+              <button type="button" class="btn" id="fc-reset" data-i="fcReset"></button>
+            </div>
+            <div class="dt-stats"><div class="dt-stat"><small data-i="fcRounds"></small><b id="fc-rounds">0</b></div></div>
+            <p class="hint" data-i="fcNote"></p>
+          </div>
+        </div>
       </section>
     </div>
     <p class="copyright" dir="ltr">© 2026 vjvc</p>

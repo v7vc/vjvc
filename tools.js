@@ -70,6 +70,22 @@ const S = {
   dtNo: ['No', 'نه'],
   dtInvalid: ['That date does not exist. Check the day and month.', 'این تاریخ وجود نداره. روز و ماه رو چک کن.'],
   dtRange: ['Jalali years 1200–1500 are supported.', 'سال‌های شمسی ۱۲۰۰ تا ۱۵۰۰ پشتیبانی میشن.'],
+  n_focus: ['Focus timer', 'تایمر تمرکز'],
+  d_focus: ['Pomodoro timer: 25 minutes of focus, 5 minutes of break, with a gentle chime.', 'تایمر پومودورو: ۲۵ دقیقه تمرکز، ۵ دقیقه استراحت، با زنگ ملایم.'],
+  k_focus: ['pomodoro focus timer clock concentrate study work break پومودورو تمرکز تایمر ساعت مطالعه کار استراحت', ''],
+  fcWhat: ['What are you focusing on?', 'الان فقط روی چی تمرکز می‌کنی؟'],
+  fcFocus: ['Focus', 'تمرکز'],
+  fcBreak: ['Break', 'استراحت'],
+  fcStart: ['Start', 'شروع'],
+  fcPause: ['Pause', 'مکث'],
+  fcResume: ['Resume', 'ادامه'],
+  fcReset: ['Reset', 'از اول'],
+  fcSkip: ['Skip', 'رد کردن'],
+  fcRounds: ['Focus rounds today', 'دورهای تمرکز امروز'],
+  fcMin: ['min', 'دقیقه'],
+  fcFocusDone: ['Focus round done. Time for a break.', 'دور تمرکز تموم شد. وقت استراحته.'],
+  fcBreakDone: ['Break over. Back to focus.', 'استراحت تموم شد. برگردیم به تمرکز.'],
+  fcNote: ['The timer keeps accurate time even if you switch tabs. Allow notifications to get pinged when a phase ends.', 'تایمر حتی اگه تب رو عوض کنی دقیق میمونه. برای اینکه آخر هر مرحله خبرت کنه، اجازه‌ی اعلان بده.'],
   copy: ['Copy', 'کپی'],
   copied: ['Copied', 'کپی شد'],
   copyFail: ['Could not copy', 'کپی نشد'],
@@ -315,7 +331,8 @@ const ICON = {
   retro: '<rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 20h8M12 17v3"/><path d="m7 9 2.500 2L7 13M12 13h4"/>',
   password: '<rect x="4.500" y="10.500" width="15" height="10" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/><circle cx="12" cy="15.500" r="1.200" fill="currentColor"/>',
   units: '<path d="M4 17 17 4l3 3L7 20z"/><path d="m8 13 2 2M11 10l2 2M14 7l2 2"/>',
-  date: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/>'
+  date: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/>',
+  focus: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 2.5h5M12 2.5v3"/>'
 };
 const svgOf = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[id] + '</svg>';
 
@@ -327,7 +344,8 @@ const TOOLS = [
   { id: 'prices', g: 'daily' },
   { id: 'password', g: 'daily' },
   { id: 'units', g: 'daily' },
-  { id: 'date', g: 'daily' }
+  { id: 'date', g: 'daily' },
+  { id: 'focus', g: 'daily' }
 ];
 const GROUPS = ['daily', 'img', 'dev'];
 
@@ -2073,5 +2091,168 @@ hooks.lang.push(() => { fillMonths(); paint(); });
 hooks.enter.push(id => { if (id === 'date' && !cur) today(); });
 fillMonths();
 today();
+})();
+(function () {
+'use strict';
+const { t, $, bindSeg, hooks, toast, getLang } = window.TT;
+
+const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+const BREAK_MIN = 5;
+const RING_C = 2 * Math.PI * 104; /* r=104 in the SVG */
+
+let focusMin = 25;
+let phase = 'focus'; /* 'focus' | 'break' */
+let running = false;
+let endAt = 0; /* epoch ms when the current phase ends, while running */
+let remainMs = focusMin * 60000; /* remaining when paused / idle */
+let tickTimer = 0;
+let baseTitle = document.title;
+let audioCtx = null;
+
+const phaseMs = () => (phase === 'focus' ? focusMin : BREAK_MIN) * 60000;
+const leftMs = () => running ? Math.max(0, endAt - Date.now()) : remainMs;
+
+function todayKey() {
+  const n = new Date();
+  return n.getFullYear() + '-' + (n.getMonth() + 1) + '-' + n.getDate();
+}
+function roundsToday() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('vjvc-focus-rounds') || '{}');
+    return raw.day === todayKey() ? (raw.n | 0) : 0;
+  } catch (e) { return 0; }
+}
+function bumpRounds() {
+  try { localStorage.setItem('vjvc-focus-rounds', JSON.stringify({ day: todayKey(), n: roundsToday() + 1 })); } catch (e) {}
+}
+
+function fmt(ms) {
+  const sec = Math.ceil(ms / 1000);
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return faNum(String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'));
+}
+
+function paint() {
+  const left = leftMs(), total = phaseMs();
+  $('fc-time').textContent = fmt(left);
+  $('fc-phase').textContent = t(phase === 'focus' ? 'fcFocus' : 'fcBreak');
+  $('fc-ring').style.strokeDashoffset = String(RING_C * (1 - (total ? left / total : 0)));
+  $('fc-wrap').classList.toggle('break', phase === 'break');
+  $('fc-wrap').classList.toggle('running', running);
+  const task = $('fc-task').value.trim();
+  $('fc-now').textContent = task;
+  $('fc-now').hidden = !task;
+  $('fc-rounds').textContent = faNum(roundsToday());
+  document.querySelectorAll('#fc-preset button').forEach(b => { b.textContent = faNum(b.dataset.v) + ' ' + t('fcMin'); });
+  const started = running || remainMs < total;
+  $('fc-toggle').textContent = running ? t('fcPause') : (started ? t('fcResume') : t('fcStart'));
+  if (running) document.title = fmt(left) + ' · ' + t(phase === 'focus' ? 'fcFocus' : 'fcBreak') + ' · ' + t('n_focus');
+}
+
+function chime() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = audioCtx || new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const notes = phase === 'focus' ? [659.25, 880] : [880, 659.25]; /* E5->A5 / A5->E5 */
+    notes.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      const at = audioCtx.currentTime + i * 0.28;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(0.18, at + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 1.1);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(at); o.stop(at + 1.2);
+    });
+  } catch (e) {}
+}
+
+function notify(msg) {
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification(t('n_focus'), { body: msg });
+    }
+  } catch (e) {}
+}
+
+function stopTick() { clearInterval(tickTimer); tickTimer = 0; }
+function startTick() {
+  stopTick();
+  tickTimer = setInterval(() => {
+    if (!running) return;
+    if (leftMs() <= 0) phaseEnd();
+    else paint();
+  }, 250);
+}
+
+function phaseEnd() {
+  const donePhase = phase;
+  if (donePhase === 'focus') bumpRounds();
+  phase = donePhase === 'focus' ? 'break' : 'focus';
+  remainMs = phaseMs();
+  endAt = Date.now() + remainMs; /* auto-start the next phase */
+  chime();
+  const msg = t(donePhase === 'focus' ? 'fcFocusDone' : 'fcBreakDone');
+  toast(msg);
+  notify(msg);
+  paint();
+}
+
+function start() {
+  if (!running) baseTitle = document.title;
+  try {
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  } catch (e) {}
+  /* unlock audio inside the click gesture so the chime can play later */
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { audioCtx = audioCtx || new AC(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+  } catch (e) {}
+  running = true;
+  endAt = Date.now() + remainMs;
+  startTick();
+  paint();
+}
+function pause() {
+  remainMs = leftMs();
+  running = false;
+  stopTick();
+  document.title = baseTitle;
+  paint();
+}
+function reset() {
+  running = false;
+  stopTick();
+  phase = 'focus';
+  remainMs = phaseMs();
+  document.title = baseTitle;
+  paint();
+}
+function skip() {
+  phase = phase === 'focus' ? 'break' : 'focus';
+  remainMs = phaseMs();
+  if (running) endAt = Date.now() + remainMs;
+  paint();
+}
+
+const preset = bindSeg('fc-preset', v => {
+  focusMin = parseInt(v, 10) || 25;
+  if (!running && phase === 'focus') remainMs = phaseMs();
+  paint();
+});
+preset.set('25');
+
+$('fc-toggle').addEventListener('click', () => { running ? pause() : start(); });
+$('fc-reset').addEventListener('click', reset);
+$('fc-skip').addEventListener('click', skip);
+$('fc-task').addEventListener('input', paint);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && running) { if (leftMs() <= 0) phaseEnd(); else paint(); }
+});
+hooks.lang.push(paint);
+hooks.enter.push(id => { if (id === 'focus') { if (!running) baseTitle = document.title; paint(); } });
+paint();
 })();
 window.TT.init();

@@ -2382,3 +2382,17 @@ textarea {
 .dt-stat{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);border-radius:14px;padding:10px 12px}
 .dt-stat small{display:block;opacity:.75;font-size:12px;margin-bottom:3px}
 .dt-stat b{font-size:16px}
+
+/* focus timer */
+.fc-wrap{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:6px auto}
+.fc-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.fc-track{fill:none;stroke:rgba(249,115,22,.16);stroke-width:12}
+.fc-prog{fill:none;stroke:#f97316;stroke-width:12;stroke-linecap:round;stroke-dasharray:653.45;stroke-dashoffset:0;transition:stroke-dashoffset .3s linear,stroke .3s ease}
+.fc-wrap.break .fc-prog{stroke:#f59e0b}
+.fc-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:0 34px}
+.fc-phase{font-size:14px;font-weight:800;letter-spacing:.04em;color:#fb923c}
+.fc-wrap.break .fc-phase{color:#fbbf24}
+.fc-time{font-size:56px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.fc-now{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:13.5px;font-weight:600}
+.fc-controls{justify-content:center}
+.fc-controls .btn{min-width:104px}
