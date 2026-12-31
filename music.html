@@ -102,7 +102,7 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 .home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
 .dock a{padding:9px 11px}@media(max-width:760px){.dock a{padding:10px 9px}.dock a:not([aria-current="page"]) span{display:none}}
 </style>
-</head>
+<style id="click-spark">.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main class="page" id="main">
@@ -222,5 +222,16 @@ render();
   draw();
 })();
 </script>
-</body>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  addEventListener('pointerdown',function(e){
+    for(var i=0;i<10;i++){var s=document.createElement('span');s.className='cuhme-spark';
+      s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+      var a=Math.random()*6.283,d=34+Math.random()*46;
+      s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-18)+'px) scale(0)',opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);
+    }
+  },{passive:true});
+})();
+</script></body>
 </html>

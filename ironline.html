@@ -2229,7 +2229,7 @@
       }
     }
   </style>
-</head>
+<style id="click-spark">.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}</style></head>
 <body>
   <main class="screen" id="screen">
     <div class="top">
@@ -5876,5 +5876,16 @@
       window.addEventListener('load', () => { navigator.serviceWorker.register('ironline-sw.js').catch(() => {}); });
     }
   </script>
-</body>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  addEventListener('pointerdown',function(e){
+    for(var i=0;i<10;i++){var s=document.createElement('span');s.className='cuhme-spark';
+      s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+      var a=Math.random()*6.283,d=34+Math.random()*46;
+      s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-18)+'px) scale(0)',opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);
+    }
+  },{passive:true});
+})();
+</script></body>
 </html>

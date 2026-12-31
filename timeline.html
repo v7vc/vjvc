@@ -111,7 +111,7 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 .home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
 .dock a{padding:9px 11px}@media(max-width:760px){.dock a{padding:10px 9px}.dock a:not([aria-current="page"]) span{display:none}}
 </style>
-</head>
+<style id="click-spark">.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main class="page" id="main">
@@ -205,5 +205,16 @@ initLang(T,render);
 })();
 </script>
 <footer style="text-align:center;color:#d8b4ac;font-size:13px;padding:26px 16px 10px"><svg viewBox="0 0 16 16" width="14" height="14" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="12" y="0" width="2" height="1"/><rect x="1" y="1" width="5" height="1"/><rect x="10" y="1" width="5" height="1"/><rect x="0" y="2" width="7" height="2"/><rect x="9" y="2" width="7" height="2"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg><div style="margin-top:10px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="arcade.html">Arcade</a><a href="soul.html">Soul</a><a href="guestbook.html">Guestbook</a><a href="timeline.html">Timeline</a><a href="wiki.html">Wiki</a><a href="freelance.html">Freelance</a></div><p dir="ltr" style="margin-top:12px;opacity:.75">© 2026 cuhme · cuhm.fun</p></footer>
-</body>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  addEventListener('pointerdown',function(e){
+    for(var i=0;i<10;i++){var s=document.createElement('span');s.className='cuhme-spark';
+      s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+      var a=Math.random()*6.283,d=34+Math.random()*46;
+      s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-18)+'px) scale(0)',opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);
+    }
+  },{passive:true});
+})();
+</script></body>
 </html>
