@@ -132,8 +132,8 @@ const S = {
   coFail: ['AA fail', 'رد AA'],
 
   n_currency: ['Currency & gold converter', 'مبدل ارز و طلا'],
-  d_currency: ['Convert dollars, euros, tether, gold and coins to toman and back, with live free-market rates.', 'دلار، یورو، تتر، طلا و سکه رو با نرخ لحظه‌ای بازار آزاد به تومن و برعکس تبدیل کن.'],
-  k_currency: ['currency converter dollar euro tether gold coin toman rial exchange مبدل ارز دلار یورو تتر طلا سکه تومان ریال تبدیل'],
+  d_currency: ['Convert dollars, euros, hryvnia, tether, gold, coins and many other currencies to toman and back, with live rates.', 'دلار، یورو، گریونا، تتر، طلا، سکه و کلی ارز دیگه رو با نرخ لحظه‌ای به تومن و برعکس تبدیل کن.'],
+  k_currency: ['currency converter dollar euro hryvnia uah pound dirham lira ruble yuan yen tether gold coin toman rial exchange مبدل ارز دلار یورو گریونا اوکراین پوند درهم لیر روبل یوان ین تتر طلا سکه تومان ریال تبدیل'],
   cuAmount: ['Amount', 'مقدار'],
   cuResult: ['Result', 'نتیجه'],
   cuRate: ['Rate used', 'نرخ استفاده‌شده'],
@@ -141,6 +141,31 @@ const S = {
   cuManualFrom: ['1 unit of From = … toman', '۱ واحد از = … تومان'],
   cuManualTo: ['1 unit of To = … toman', '۱ واحد به = … تومان'],
   cuRetry: ['Try again', 'دوباره امتحان کن'],
+  cuMain: ['Main', 'اصلی'],
+  cuOther: ['Other currencies', 'ارزهای دیگه'],
+  cuExtraFail: ['Some currencies could not load. Enter their rate manually below; the main ones still work.', 'بعضی ارزها دریافت نشدن. نرخشون رو پایین دستی وارد کن؛ ارزهای اصلی کار می‌کنن.'],
+  cuNote: ['Other currencies are converted through the free-market dollar rate and international exchange rates.', 'ارزهای دیگه با نرخ دلار بازار آزاد و نرخ‌های بین‌المللی تبدیل می‌شن.'],
+  cuUAH: ['Ukrainian hryvnia', 'گریونا اوکراین'],
+  cuGBP: ['British pound', 'پوند انگلیس'],
+  cuAED: ['UAE dirham', 'درهم امارات'],
+  cuTRY: ['Turkish lira', 'لیر ترکیه'],
+  cuRUB: ['Russian ruble', 'روبل روسیه'],
+  cuCNY: ['Chinese yuan', 'یوان چین'],
+  cuJPY: ['Japanese yen', 'ین ژاپن'],
+  cuCHF: ['Swiss franc', 'فرانک سوئیس'],
+  cuCAD: ['Canadian dollar', 'دلار کانادا'],
+  cuAUD: ['Australian dollar', 'دلار استرالیا'],
+  cuINR: ['Indian rupee', 'روپیه هند'],
+  cuIQD: ['Iraqi dinar', 'دینار عراق'],
+  cuAFN: ['Afghan afghani', 'افغانی افغانستان'],
+  cuGEL: ['Georgian lari', 'لاری گرجستان'],
+  cuAMD: ['Armenian dram', 'درام ارمنستان'],
+  cuAZN: ['Azerbaijani manat', 'منات آذربایجان'],
+  cuKZT: ['Kazakh tenge', 'تنگه قزاقستان'],
+  cuPKR: ['Pakistani rupee', 'روپیه پاکستان'],
+  cuSAR: ['Saudi riyal', 'ریال عربستان'],
+  cuQAR: ['Qatari riyal', 'ریال قطر'],
+  cuKWD: ['Kuwaiti dinar', 'دینار کویت'],
   n_typing: ['Typing speed test', 'تست سرعت تایپ'],
   d_typing: ['Type the Persian or English text and see your speed and accuracy live.', 'متن فارسی یا انگلیسی رو تایپ کن و سرعت و دقتت رو زنده ببین.'],
   k_typing: ['typing speed test wpm accuracy keyboard persian english تایپ سرعت دقت کیبورد فارسی انگلیسی'],
@@ -2562,15 +2587,37 @@ paint();
 const { t, $, esc, hooks, getLang } = window.TT;
 const BASES = ['https://iran-market.github.io/data/', 'https://cdn.jsdelivr.net/gh/iran-market/iran-market.github.io@main/data/'];
 const UNITS = [
-  { id: 'USD', sym: 'USD_IRR_FREE', label: 'prUsd' },
-  { id: 'EUR', sym: 'EUR_IRR_FREE', label: 'prEur' },
-  { id: 'USDT', sym: 'USDT_IRR', label: 'prUsdt' },
-  { id: 'GOLD', sym: 'GOLD_18K_IRR', label: 'prGold' },
-  { id: 'COIN', sym: 'COIN_EMAMI_IRR', label: 'prCoin' },
-  { id: 'IRT', fixed: 10, label: 'prToman' },
-  { id: 'IRR', fixed: 1, label: 'prRial' }
+  { id: 'USD', sym: 'USD_IRR_FREE', label: 'prUsd', g: 'cuMain' },
+  { id: 'EUR', sym: 'EUR_IRR_FREE', label: 'prEur', g: 'cuMain' },
+  { id: 'USDT', sym: 'USDT_IRR', label: 'prUsdt', g: 'cuMain' },
+  { id: 'GOLD', sym: 'GOLD_18K_IRR', label: 'prGold', g: 'cuMain' },
+  { id: 'COIN', sym: 'COIN_EMAMI_IRR', label: 'prCoin', g: 'cuMain' },
+  { id: 'IRT', fixed: 10, label: 'prToman', g: 'cuMain' },
+  { id: 'IRR', fixed: 1, label: 'prRial', g: 'cuMain' },
+  { id: 'UAH', fx: true, label: 'cuUAH', g: 'cuOther' },
+  { id: 'GBP', fx: true, label: 'cuGBP', g: 'cuOther' },
+  { id: 'AED', fx: true, label: 'cuAED', g: 'cuOther' },
+  { id: 'TRY', fx: true, label: 'cuTRY', g: 'cuOther' },
+  { id: 'RUB', fx: true, label: 'cuRUB', g: 'cuOther' },
+  { id: 'CNY', fx: true, label: 'cuCNY', g: 'cuOther' },
+  { id: 'JPY', fx: true, label: 'cuJPY', g: 'cuOther' },
+  { id: 'CHF', fx: true, label: 'cuCHF', g: 'cuOther' },
+  { id: 'CAD', fx: true, label: 'cuCAD', g: 'cuOther' },
+  { id: 'AUD', fx: true, label: 'cuAUD', g: 'cuOther' },
+  { id: 'INR', fx: true, label: 'cuINR', g: 'cuOther' },
+  { id: 'IQD', fx: true, label: 'cuIQD', g: 'cuOther' },
+  { id: 'AFN', fx: true, label: 'cuAFN', g: 'cuOther' },
+  { id: 'GEL', fx: true, label: 'cuGEL', g: 'cuOther' },
+  { id: 'AMD', fx: true, label: 'cuAMD', g: 'cuOther' },
+  { id: 'AZN', fx: true, label: 'cuAZN', g: 'cuOther' },
+  { id: 'KZT', fx: true, label: 'cuKZT', g: 'cuOther' },
+  { id: 'PKR', fx: true, label: 'cuPKR', g: 'cuOther' },
+  { id: 'SAR', fx: true, label: 'cuSAR', g: 'cuOther' },
+  { id: 'QAR', fx: true, label: 'cuQAR', g: 'cuOther' },
+  { id: 'KWD', fx: true, label: 'cuKWD', g: 'cuOther' }
 ];
 let rates = null; /* id -> value in rial */
+let extraOk = false;
 let updatedTs = NaN;
 let loading = false;
 const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
@@ -2587,7 +2634,10 @@ function fmtNum(n) {
 function fillSelects() {
   ['cu-from', 'cu-to'].forEach(id => {
     const sel = $(id), v = sel.value;
-    sel.innerHTML = UNITS.map(u => '<option value="' + u.id + '">' + esc(t(u.label)) + ' (' + u.id + ')</option>').join('');
+    sel.innerHTML = ['cuMain', 'cuOther'].map(g =>
+      '<optgroup label="' + esc(t(g)) + '">' +
+      UNITS.filter(u => u.g === g).map(u => '<option value="' + u.id + '">' + esc(t(u.label)) + ' (' + u.id + ')</option>').join('') +
+      '</optgroup>').join('');
     if (v) sel.value = v;
   });
   if (!$('cu-from').value) $('cu-from').value = 'USD';
@@ -2621,6 +2671,9 @@ async function load() {
   const st = $('cu-stat');
   st.className = 'status idle t'; st.textContent = t('prLoading');
   let data = null, err;
+  const fxP = fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .catch(() => null);
   for (const b of BASES) {
     try {
       const r = await fetch(b + 'popular.json?t=' + Date.now(), { cache: 'no-cache' });
@@ -2628,6 +2681,7 @@ async function load() {
       data = await r.json(); break;
     } catch (e) { err = e; }
   }
+  const fx = await fxP;
   loading = false;
   if (!data) {
     st.className = 'status no t'; st.textContent = t('prFail');
@@ -2646,8 +2700,25 @@ async function load() {
       if (isFinite(ts)) updatedTs = Math.max(isFinite(updatedTs) ? updatedTs : 0, ts);
     }
   });
-  $('cu-manual').hidden = true;
-  st.className = 'status t'; st.textContent = '';
+  /* other currencies: rial rate = free-market USD rate / international rate vs USD */
+  extraOk = false;
+  if (fx && fx.rates && rates.USD > 0) {
+    UNITS.forEach(u => {
+      if (u.fx && isFinite(Number(fx.rates[u.id])) && Number(fx.rates[u.id]) > 0) {
+        rates[u.id] = rates.USD / Number(fx.rates[u.id]);
+        extraOk = true;
+      }
+    });
+    const fts = Number(fx.time_last_update_unix) * 1000;
+    if (extraOk && isFinite(fts) && fts > 0) updatedTs = Math.max(isFinite(updatedTs) ? updatedTs : 0, fts);
+  }
+  if (extraOk) {
+    $('cu-manual').hidden = true;
+    st.className = 'status t'; st.textContent = '';
+  } else {
+    $('cu-manual').hidden = false;
+    st.className = 'status no t'; st.textContent = t('cuExtraFail');
+  }
   paint();
 }
 ['cu-amt', 'cu-mfrom', 'cu-mto'].forEach(id => $(id).addEventListener('input', paint));
@@ -2659,7 +2730,7 @@ $('cu-swap').addEventListener('click', () => {
   paint();
 });
 $('cu-retry').addEventListener('click', load);
-hooks.enter.push(id => { if (id === 'currency' && !rates) load(); });
+hooks.enter.push(id => { if (id === 'currency' && (!rates || !extraOk)) load(); });
 hooks.lang.push(() => { fillSelects(); paint(); });
 fillSelects();
 paint();
