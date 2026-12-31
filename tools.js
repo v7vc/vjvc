@@ -3018,7 +3018,7 @@ function spinWheel() {
       const rest = names.slice(); rest.splice(winnerIdx, 1);
       $('rn-wheel-names').value = rest.join('\n');
       wheelDirty = true;
-      setTimeout(drawWheel, 900);
+      drawWheel();
     }
   };
   requestAnimationFrame(frame);

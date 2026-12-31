@@ -1762,5 +1762,16 @@ apply();document.addEventListener('click',function(e){if(e.target.closest&&e.tar
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
 document.querySelectorAll('.x-reveal').forEach(function(e){io.observe(e)});})();
 </script>
-</body>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  addEventListener('pointerdown',function(e){
+    for(var i=0;i<10;i++){var s=document.createElement('span');s.className='cuhme-spark';
+      s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+      var a=Math.random()*6.283,d=34+Math.random()*46;
+      s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-18)+'px) scale(0)',opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);
+    }
+  },{passive:true});
+})();
+</script></body>
 </html>
