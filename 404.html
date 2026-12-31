@@ -211,7 +211,7 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 </script>
 <script>
 (function(){
-  var L={en:{home:'Home',arcade:'Arcade',tools:'Tools',freelance:'Freelance',soul:'Soul',guestbook:'Guestbook',timeline:'Timeline',wiki:'Wiki'},fa:{home:'خانه',arcade:'بازی‌ها',tools:'ابزارها',freelance:'فریلنس',soul:'روح',guestbook:'مهمان‌نامه',timeline:'تایم‌لاین',wiki:'ویکی'}};
+  var L={en:{home:'Home',arcade:'Arcade',tools:'Tools',freelance:'Freelance',soul:'Soul',guestbook:'Guestbook',timeline:'Timeline',wiki:'Wiki',music:'Music'},fa:{home:'خانه',arcade:'بازی‌ها',tools:'ابزارها',freelance:'فریلنس',soul:'روح',guestbook:'مهمان‌نامه',timeline:'تایم‌لاین',wiki:'ویکی',music:'آهنگ'}};
   var I=[['home','index.html','<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>'],
     ['arcade','arcade.html','<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>'],
     ['tools','tools.html','<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.2-.6-.6-2.2z"/>'],
@@ -219,9 +219,10 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
     ['soul','soul.html','<path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z"/>'],
     ['guestbook','guestbook.html','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
     ['timeline','timeline.html','<path d="M12 3v18"/><circle cx="12" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/>'],
-    ['wiki','wiki.html','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>']];
+    ['wiki','wiki.html','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'],
+    ['music','music.html','<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>']];
   var p=location.pathname.toLowerCase();
-  var cur=/arcade/.test(p)?'arcade':/tools/.test(p)?'tools':/freelance/.test(p)?'freelance':/soul/.test(p)?'soul':/guestbook/.test(p)?'guestbook':/timeline/.test(p)?'timeline':/wiki/.test(p)?'wiki':'home';
+  var cur=/arcade/.test(p)?'arcade':/tools/.test(p)?'tools':/freelance/.test(p)?'freelance':/soul/.test(p)?'soul':/guestbook/.test(p)?'guestbook':/timeline/.test(p)?'timeline':/wiki/.test(p)?'wiki':/music/.test(p)?'music':'home';
   var box=document.createElement('div');box.className='dock';
   var nav=document.createElement('nav');nav.setAttribute('aria-label','Site');box.appendChild(nav);
   document.body.appendChild(box);
