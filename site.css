@@ -1,0 +1,281 @@
+/* cuhme — site.css
+   One quiet design layer for every page. Black, cream, and red used
+   sparingly. It sits on top of each page's own styles and only sets
+   what it can set cleanly: type, spacing, borders, the dock.
+   No global resets, no important-flags anywhere. */
+
+:root {
+  --ink: #fff1ea;
+  --ink-2: #e6cfc6;
+  --muted: #b99a91;
+  --red: #d92323;
+  --red-bright: #ff3b30;
+  --red-deep: #7a1414;
+  --line: rgba(255, 241, 234, .13);
+  --line-red: rgba(217, 35, 35, .38);
+  --panel: #0c0505;
+  --card: #100707;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --shadow: 0 18px 44px rgba(0, 0, 0, .5);
+  --ease: cubic-bezier(.22, .8, .28, 1);
+}
+
+body {
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+/* ---------- layout ---------- */
+
+.page {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-top: 34px;
+  padding-bottom: 120px; /* room for the bottom dock */
+}
+
+.topbar { margin-bottom: 8px; }
+
+.head { margin: 40px 0 30px; }
+.head p, .head .sub { color: var(--muted); max-width: 62ch; }
+.head[style], .head { text-wrap: balance; }
+
+/* ---------- type ---------- */
+
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.01em; }
+.head h1 { font-size: clamp(38px, 6vw, 64px); margin: 0 0 10px; }
+h2 { font-size: clamp(22px, 3vw, 30px); }
+p { color: var(--ink-2); }
+small, .hint, .note, .copyright { color: var(--muted); }
+a { color: var(--ink); }
+a:hover { color: #fff; }
+
+/* The gradient title stays, without the heavy glow. */
+.gradient-text { filter: none; }
+
+/* ---------- panels & cards ---------- */
+
+.panel, .glass, .brief, .faq-panel, .snapshot, .modal-box,
+.apps-section, .freelance-panel, .arcade-panel, .tools-panel,
+.menu, .stage {
+  border-radius: var(--radius-lg);
+}
+
+.card, .app-card, .social, .arcade-tile, .arcade-card,
+.freelance-card, .faq-item, .x-card, .hub-card, .game-card,
+.menu-item, .track, .feat, .w-card, .tl-card, .x-stat, .x-up {
+  border-radius: var(--radius);
+  transition: border-color .18s var(--ease), transform .18s var(--ease);
+}
+
+.card:hover, .app-card:hover, .social:hover, .arcade-tile:hover,
+.arcade-card:hover, .freelance-card:hover, .x-card:hover,
+.hub-card:hover, .game-card:hover, .w-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- controls ---------- */
+
+.btn, .pill-btn, .lang-toggle, .ghost, .link, .app-link,
+.home-link, .back-btn {
+  border-radius: 999px;
+  transition: border-color .15s var(--ease), background-color .15s var(--ease),
+              color .15s var(--ease);
+}
+
+input, select, textarea, .inp, .dd-btn {
+  border-radius: 12px;
+  color: var(--ink);
+}
+input::placeholder, textarea::placeholder { color: #8a6f68; }
+
+:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+
+/* ---------- homepage hero & profile ---------- */
+
+.hero {
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 44px);
+  gap: clamp(24px, 4vw, 48px);
+}
+.hero h1 { font-size: clamp(56px, 9vw, 104px); margin: 6px 0 14px; }
+.bio { font-size: clamp(17px, 2.2vw, 21px); color: var(--ink-2); max-width: 34ch; }
+.topline { margin-bottom: 10px; }
+.status { margin-top: 18px; }
+.socials { margin-top: 26px; gap: 10px; }
+.social { padding: 14px 16px; }
+.social strong { color: var(--ink); }
+.social span:last-child { color: var(--muted); }
+
+/* Profile: a plain rounded photograph, nothing clipped or spinning. */
+.oc-panel {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-red);
+  box-shadow: var(--shadow);
+}
+.oc-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Homepage sections breathe a little more. */
+.apps-section, .freelance-panel, .arcade-panel, .tools-panel,
+.x-sec { margin-top: 22px; }
+.x-head { margin-bottom: 14px; }
+.x-stat b { color: var(--red-bright); font-weight: 700; }
+.x-up time { color: var(--red-bright); }
+
+/* ---------- tools & arcade internals ---------- */
+
+.shell { gap: 18px; }
+.menu-list { gap: 4px; }
+.menu-item { padding: 10px 12px; }
+.tool-head h2, .tool-head h3 { margin: 0; }
+.seg, .tabs { border-radius: 999px; }
+.seg button, .tabs button { border-radius: 999px; }
+.statbar { gap: 10px; }
+.stat { border-radius: 14px; }
+.stage { overflow: hidden; }
+.hub-grid, .apps-grid, .x-grid, .grid { gap: 14px; }
+
+/* ---------- soul / guestbook / timeline / wiki / music ---------- */
+
+.soul-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.swatches, .traits { gap: 8px; }
+.wall { gap: 14px; }
+.msg-head { color: var(--muted); }
+.tl-date { color: var(--red-bright); font-weight: 600; }
+.wiki-shell { gap: 22px; }
+.cat-btn { border-radius: 999px; }
+.a-body { line-height: 1.8; }
+.player-frame { border-radius: var(--radius-lg); overflow: hidden; }
+.track { padding: 10px 14px; }
+.track .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sec-head { margin: 34px 0 16px; }
+
+/* ---------- footer ---------- */
+
+.copyright, .foot {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* ---------- dock ----------
+   Bottom pill on small screens; a quiet vertical rail on the left
+   on desktop, labels appearing on hover/focus. */
+
+.dock nav {
+  border: 1px solid var(--line-red);
+  background: rgba(10, 4, 4, .92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .55);
+}
+.dock a { color: var(--ink-2); }
+.dock a:hover { color: #fff; transform: none; }
+.dock svg { width: 18px; height: 18px; }
+
+@media (min-width: 1100px) {
+  .page {
+    width: min(1120px, calc(100% - 168px));
+    margin-left: 112px;
+    margin-right: auto;
+    padding-bottom: 64px;
+  }
+  .screen { margin-left: 112px; margin-right: auto; }
+  body .dock {
+    inset-inline: auto;
+    left: 20px;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    transition: transform .25s var(--ease), opacity .25s var(--ease);
+  }
+  body .dock.away {
+    transform: translate(-140%, -50%);
+    opacity: 0;
+  }
+  body .dock nav {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 6px;
+    border-radius: 999px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    overflow-x: visible;
+    scrollbar-width: none;
+  }
+  body .dock nav::-webkit-scrollbar { display: none; }
+  body .dock a {
+    position: relative;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  body .dock a span {
+    display: block;
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translate(-4px, -50%);
+    padding: 6px 12px;
+    border: 1px solid var(--line-red);
+    border-radius: 999px;
+    background: rgba(10, 4, 4, .95);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s var(--ease), transform .15s var(--ease);
+  }
+  body .dock a:hover span,
+  body .dock a:focus-visible span {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .page { width: calc(100% - 28px); padding-top: 20px; }
+  .head { margin: 28px 0 22px; }
+  .hero { padding: 22px; }
+  .oc-panel, .oc-image { min-height: 320px; }
+}
+
+/* ---------- motion & print ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .app-card, .social, .arcade-tile, .x-card, .hub-card,
+  .game-card, .w-card, .dock, .dock a span { transition: none; }
+  .card:hover, .app-card:hover, .social:hover, .arcade-tile:hover,
+  .x-card:hover, .hub-card:hover, .game-card:hover, .w-card:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .dock { display: none; }
+  .page { width: 100%; margin: 0; padding: 0; }
+}
