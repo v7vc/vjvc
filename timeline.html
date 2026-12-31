@@ -111,7 +111,7 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 .home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
 .dock a{padding:9px 11px}@media(max-width:760px){.dock a{padding:10px 9px}.dock a:not([aria-current="page"]) span{display:none}}
 </style>
-<style id="click-spark">.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}</style><style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style></head>
+<style id="click-spark">.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}</style><style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style><style id="no-copy">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main class="page" id="main">
@@ -220,6 +220,17 @@ initLang(T,render);
       s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-18)+'px) scale(0)',opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);
     }
   },{passive:true});
+})();
+</script><script>
+(function(){
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('copy',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();});
+  document.addEventListener('cut',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(k==='f12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k))||((e.ctrlKey||e.metaKey)&&k==='u')){e.preventDefault();}
+  });
 })();
 </script></body>
 </html>

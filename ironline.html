@@ -2229,7 +2229,7 @@
       }
     }
   </style>
-<style id="click-spark">.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}</style><style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style></head>
+<style id="click-spark">.cuhme-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:80;background:#e85d5d;box-shadow:0 0 10px 2px rgba(217,35,35,.8)}</style><style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style><style id="no-copy">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}</style></head>
 <body>
   <main class="screen" id="screen">
     <div class="top">
@@ -5920,6 +5920,17 @@
   addEventListener('scroll',function(){var y=window.scrollY;if(y>last+6&&y>200)box.classList.add('away');else if(y<last-6)box.classList.remove('away');last=y;},{passive:true});
   addEventListener('cuhme-lang',draw);
   draw();
+})();
+</script><script>
+(function(){
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('copy',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();});
+  document.addEventListener('cut',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(k==='f12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k))||((e.ctrlKey||e.metaKey)&&k==='u')){e.preventDefault();}
+  });
 })();
 </script></body>
 </html>

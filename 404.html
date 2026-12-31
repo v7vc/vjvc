@@ -178,7 +178,7 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 .home-link{border:1px solid rgba(255,0,0,.5) !important;background:rgba(0,0,0,.5);box-shadow:0 8px 22px rgba(255,0,0,.2)}
 .home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
 </style>
-<style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style></head>
+<style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style><style id="no-copy">body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}</style></head>
 <body>
   <div class="wrap">
     <h1>404</h1>
@@ -245,5 +245,16 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 })();
 </script>
 <footer style="text-align:center;color:#d8b4ac;font-size:13px;padding:26px 16px 10px"><svg viewBox="0 0 16 16" width="14" height="14" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="12" y="0" width="2" height="1"/><rect x="1" y="1" width="5" height="1"/><rect x="10" y="1" width="5" height="1"/><rect x="0" y="2" width="7" height="2"/><rect x="9" y="2" width="7" height="2"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg><div style="margin-top:10px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="arcade.html">Arcade</a><a href="soul.html">Soul</a><a href="guestbook.html">Guestbook</a><a href="timeline.html">Timeline</a><a href="wiki.html">Wiki</a><a href="freelance.html">Freelance</a></div><p dir="ltr" style="margin-top:12px;opacity:.75">© 2026 cuhme · cuhm.fun</p></footer>
-</body>
+<script>
+(function(){
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('copy',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();});
+  document.addEventListener('cut',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(k==='f12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k))||((e.ctrlKey||e.metaKey)&&k==='u')){e.preventDefault();}
+  });
+})();
+</script></body>
 </html>
