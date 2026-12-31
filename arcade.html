@@ -1039,7 +1039,20 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
 .home-link:hover{background:rgba(122,20,20,.35) !important;box-shadow:0 12px 30px rgba(255,0,0,.25)}
 .dock a{padding:9px 11px}@media(max-width:760px){.dock a{padding:10px 9px}.dock a:not([aria-current="page"]) span{display:none}}
 </style>
-<style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style></head>
+<style id="dock-12">.dock nav{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.dock nav::-webkit-scrollbar{display:none}.dock a{flex:none}</style><style id="arcade-new">
+.mine-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding:10px;direction:ltr}
+.mine-cell{aspect-ratio:1;border:1px solid rgba(255,0,0,.3);border-radius:8px;background:rgba(122,20,20,.35);color:#fff1ea;font-family:inherit;font-weight:800;font-size:clamp(12px,3.4vw,17px);cursor:pointer;display:grid;place-items:center;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.mine-cell:hover:not(.open){border-color:rgba(255,0,0,.7)}
+.mine-cell.open{background:rgba(0,0,0,.55);cursor:default}
+.mine-cell.boom{background:#ff0000}
+.mine-cell .heart-svg{width:62%;height:62%}
+.whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
+.whack-hole{aspect-ratio:1;border:1px solid rgba(255,0,0,.35);border-radius:20px;background:radial-gradient(70% 70% at 50% 65%,rgba(122,20,20,.55),rgba(0,0,0,.6));cursor:pointer;display:grid;place-items:center;padding:0;touch-action:manipulation;overflow:hidden}
+.whack-hole .heart-svg{width:58%;height:58%;transform:translateY(120%) scale(.6);opacity:0;transition:transform 140ms ease,opacity 140ms ease;pointer-events:none}
+.whack-hole.up .heart-svg{transform:translateY(0) scale(1);opacity:1}
+.whack-hole.hit{border-color:#ff0000;box-shadow:0 0 24px rgba(255,0,0,.5) inset}
+@media(prefers-reduced-motion:reduce){.whack-hole .heart-svg{transition:none}}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
   <main class="page" id="main"><noscript><p class="nojs">This page needs JavaScript to run.</p></noscript>
@@ -1226,6 +1239,75 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
       </div>
       <p class="hint" id="react-hint"></p>
     </section>
+    <section class="view card game" id="view-flappy" hidden>
+      <div class="statbar">
+        <span class="stat"><span id="flappy-score-label"></span><b id="flappy-score">0</b></span>
+        <span class="stat"><span id="flappy-best-label"></span><b id="flappy-best">0</b></span>
+        <button type="button" class="ghost" id="flappy-restart"></button>
+      </div>
+      <div class="stage-wrap"><div class="stage swipe" id="flappy-stage">
+        <canvas id="flappy-canvas" role="img"></canvas>
+        <div class="overlay" id="flappy-overlay"><div>
+          <p class="big" id="flappy-ov-t"></p><p class="sub" id="flappy-ov-s"></p>
+          <button type="button" class="btn" id="flappy-ov-btn"></button>
+        </div></div>
+      </div></div>
+      <p class="hint" id="flappy-hint"></p>
+    </section>
+
+    <section class="view card game" id="view-breakout" hidden>
+      <div class="statbar">
+        <span class="stat"><span id="break-score-label"></span><b id="break-score">0</b></span>
+        <span class="stat"><span id="break-lives-label"></span><b id="break-lives">3</b></span>
+        <span class="stat"><span id="break-level-label"></span><b id="break-level">1</b></span>
+        <span class="stat"><span id="break-best-label"></span><b id="break-best">0</b></span>
+        <button type="button" class="ghost" id="break-restart"></button>
+      </div>
+      <div class="stage-wrap"><div class="stage swipe" id="break-stage">
+        <canvas id="break-canvas" role="img"></canvas>
+        <div class="overlay" id="break-overlay"><div>
+          <p class="big" id="break-ov-t"></p><p class="sub" id="break-ov-s"></p>
+          <button type="button" class="btn" id="break-ov-btn"></button>
+        </div></div>
+      </div></div>
+      <p class="hint" id="break-hint"></p>
+    </section>
+
+    <section class="view card game" id="view-mines" hidden>
+      <div class="statbar">
+        <span class="stat"><span id="mines-left-label"></span><b id="mines-left">10</b></span>
+        <span class="stat"><span id="mines-time-label"></span><b id="mines-time">0</b></span>
+        <span class="stat"><span id="mines-best-label"></span><b id="mines-best">–</b></span>
+        <button type="button" class="ghost" id="mines-flag" aria-pressed="false"></button>
+        <button type="button" class="ghost" id="mines-restart"></button>
+      </div>
+      <div class="stage-wrap"><div class="stage" id="mines-stage">
+        <div class="mine-grid" id="mines-grid"></div>
+        <div class="overlay" id="mines-overlay" hidden><div>
+          <p class="big" id="mines-ov-t"></p><p class="sub" id="mines-ov-s"></p>
+          <button type="button" class="btn" id="mines-ov-btn"></button>
+        </div></div>
+      </div></div>
+      <p class="hint" id="mines-hint"></p>
+    </section>
+
+    <section class="view card game" id="view-whack" hidden>
+      <div class="statbar">
+        <span class="stat"><span id="whack-score-label"></span><b id="whack-score">0</b></span>
+        <span class="stat"><span id="whack-time-label"></span><b id="whack-time">30</b></span>
+        <span class="stat"><span id="whack-combo-label"></span><b id="whack-combo">0</b></span>
+        <span class="stat"><span id="whack-best-label"></span><b id="whack-best">0</b></span>
+        <button type="button" class="ghost" id="whack-restart"></button>
+      </div>
+      <div class="stage-wrap"><div class="stage" id="whack-stage">
+        <div class="whack-grid" id="whack-grid"></div>
+        <div class="overlay" id="whack-overlay"><div>
+          <p class="big" id="whack-ov-t"></p><p class="sub" id="whack-ov-s"></p>
+          <button type="button" class="btn" id="whack-ov-btn"></button>
+        </div></div>
+      </div></div>
+      <p class="hint" id="whack-hint"></p>
+    </section>
     <p class="copyright" dir="ltr">© 2026 cuhme</p>
   </main>
 
@@ -1250,8 +1332,8 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
     };
 
     const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-    const VIEWS = ['snake', 'memory', 'seq', 'digits', 'nback', 'g2048', 'reaction'];
-    const SLUGS = ['snake', 'memory', 'sequence', 'numbers', 'nback', '2048', 'reaction'];
+    const VIEWS = ['snake', 'memory', 'seq', 'digits', 'nback', 'g2048', 'reaction', 'flappy', 'breakout', 'mines', 'whack'];
+    const SLUGS = ['snake', 'memory', 'sequence', 'numbers', 'nback', '2048', 'reaction', 'flappy', 'breakout', 'mines', 'whack'];
     const ICONS = [
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5H8.5a3.5 3.5 0 0 0 0 7h7a3.5 3.5 0 0 1 0 7H6"/><circle cx="18.5" cy="5" r="2.3" fill="currentColor" stroke="none"/></svg>',
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></svg>',
@@ -1259,7 +1341,11 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 7 20"/><path d="M17 4l-2 16"/><path d="M4 9h16"/><path d="M3.5 15h16"/></svg>',
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/></svg>',
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.2 10a2.8 2.8 0 1 1 4.9 1.9L9 16.5h6"/></svg>',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10.5 21 19 10h-6z"/></svg>'
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10.5 21 19 10h-6z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z"/><path d="M3 21h6M15 21h6"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M9 4v4M15 4v4"/><circle cx="12" cy="14" r="2.4" fill="currentColor"/><path d="M5 21h14"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6"/><path d="M12 3v4M5 6l3 3M19 6l-3 3M4 13H2M22 13h-2"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17s-5-3.3-6.6-6.4A3.7 3.7 0 0 1 12 7.6a3.7 3.7 0 0 1 6.6 3C17 13.7 12 17 12 17z"/><path d="M4 21h16"/></svg>'
     ];
 
     const I18N = {
@@ -1281,7 +1367,11 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
           { name: 'Number Span', tag: 'remember the digits, forward or backward' },
           { name: 'N-Back', tag: 'the classic working-memory workout' },
           { name: '2048', tag: 'swipe, merge, suffer' },
-          { name: 'Reaction', tag: 'how fast are your hands?' }
+          { name: 'Reaction', tag: 'how fast are your hands?' },
+          { name: 'Flappy Heart', tag: 'tap, flap, dodge the pipes' },
+          { name: 'Breakout', tag: 'smash every brick' },
+          { name: 'Minesweeper', tag: 'find the hearts, dodge the mines' },
+          { name: 'Whack-a-Heart', tag: 'bonk the hearts, build a combo' }
         ],
         hubExtra: { badge: 'NEW', name: 'Ironline', tag: 'a mining & trading tycoon on an old CRT terminal' },
         spanBest: (f, b) => 'Best: ' + [f ? f + ' forward' : '', b ? b + ' backward' : ''].filter(Boolean).join(' · '),
@@ -1360,6 +1450,37 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
           go: 'CLICK!', goS: 'now now now',
           foul: 'Too soon!', foulS: 'wait for the pink screen · click to try again',
           rate: ms => (ms < 200 ? 'lightning fast' : ms < 250 ? 'sharp reflexes' : ms < 320 ? 'solid' : 'still warming up') + ' · click to go again'
+        },
+        flappy: {
+          title: 'Flappy Heart', sub: 'tap, flap, dodge the pipes',
+          score: 'Score', best: 'Best', restart: 'Restart',
+          idleT: 'Ready?', idleS: 'tap or press space to flap', play: 'Play',
+          overT: 'Game over', overS: s => 'you scored ' + s, again: 'Play again',
+          hint: 'tap, click or space to flap · do not touch the pipes',
+          label: 'Flappy Heart game board'
+        },
+        breakout: {
+          title: 'Breakout', sub: 'smash every brick',
+          score: 'Score', lives: 'Lives', level: 'Level', best: 'Best', restart: 'Restart',
+          idleT: 'Ready?', idleS: 'move the paddle and break all the bricks', play: 'Play',
+          overT: 'Game over', overS: s => 'final score: ' + s, again: 'Play again',
+          hint: 'mouse, touch or arrow keys move the paddle',
+          label: 'Breakout game board'
+        },
+        mines: {
+          title: 'Minesweeper', sub: 'find the hearts, dodge the mines',
+          left: 'Mines', time: 'Time', best: 'Best', flag: 'Flag mode', restart: 'Restart',
+          winT: 'You win!', winS: s => 'cleared in ' + s + 's', again: 'Play again',
+          loseT: 'Boom!', loseS: 'that one was a mine',
+          hint: 'tap to reveal · long-press or right-click to flag',
+          cell: 'cell'
+        },
+        whack: {
+          title: 'Whack-a-Heart', sub: 'bonk the hearts, build a combo',
+          score: 'Score', time: 'Time', combo: 'Combo', best: 'Best', restart: 'Restart',
+          idleT: 'Ready?', idleS: '30 seconds · hit every heart that pops up', play: 'Play',
+          overT: "Time's up!", overS: s => 'you scored ' + s, again: 'Play again',
+          hint: 'tap the hearts fast · streaks give bonus points'
         }
       },
       fa: {
@@ -1380,7 +1501,11 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
           { name: 'حافظه‌ی عددی', tag: 'عددها رو یادت بسپار، مستقیم یا برعکس' },
           { name: 'ان‌بک', tag: 'تمرین کلاسیک حافظه‌ی کاری' },
           { name: '۲۰۴۸', tag: 'بکش، ادغام کن، عذاب بکش' },
-          { name: 'واکنش', tag: 'دستات چقدر سریعه؟' }
+          { name: 'واکنش', tag: 'دستات چقدر سریعه؟' },
+          { name: 'قلب پرنده', tag: 'بزن، بپر، از لوله‌ها رد شو' },
+          { name: 'آجرشکن', tag: 'همه‌ی آجرها رو بشکن' },
+          { name: 'مین‌روب', tag: 'قلب‌ها رو پیدا کن، روی مین نرو' },
+          { name: 'قلب‌ها رو بزن', tag: 'قلب‌ها رو بزن و کمبو بساز' }
         ],
         hubExtra: { badge: 'جدید', name: 'آیرونلاین', tag: 'تایکون معدن و معامله روی یه ترمینال قدیمی CRT (انگلیسی)' },
         spanBest: (f, b) => 'رکورد: ' + [f ? 'مستقیم ' + f : '', b ? 'برعکس ' + b : ''].filter(Boolean).join(' · '),
@@ -1459,6 +1584,37 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
           go: 'بزن!', goS: 'همین الان',
           foul: 'زود زدی!', foulS: 'صبر کن صفحه صورتی شه · برای تلاش دوباره بزن',
           rate: ms => (ms < 200 ? 'برق‌آسا' : ms < 250 ? 'واکنش عالی' : ms < 320 ? 'بد نیست' : 'هنوز گرم نشدی') + ' · برای دور بعد بزن'
+        },
+        flappy: {
+          title: 'قلب پرنده', sub: 'بزن، بپر، از لوله‌ها رد شو',
+          score: 'امتیاز', best: 'رکورد', restart: 'از اول',
+          idleT: 'آماده‌ای؟', idleS: 'بزن یا اسپیس رو بزن تا بپری', play: 'شروع',
+          overT: 'تموم شد!', overS: s => 'امتیازت ' + s + ' شد', again: 'دوباره',
+          hint: 'بزن، کلیک کن یا اسپیس · به لوله‌ها نخور',
+          label: 'صفحه‌ی بازی قلب پرنده'
+        },
+        breakout: {
+          title: 'آجرشکن', sub: 'همه‌ی آجرها رو بشکن',
+          score: 'امتیاز', lives: 'جون', level: 'مرحله', best: 'رکورد', restart: 'از اول',
+          idleT: 'آماده‌ای؟', idleS: 'راکت رو حرکت بده و همه‌ی آجرها رو بشکن', play: 'شروع',
+          overT: 'تموم شد!', overS: s => 'امتیاز نهایی: ' + s, again: 'دوباره',
+          hint: 'ماوس، لمس یا جهت‌نما راکت رو حرکت می‌ده',
+          label: 'صفحه‌ی بازی آجرشکن'
+        },
+        mines: {
+          title: 'مین‌روب', sub: 'قلب‌ها رو پیدا کن، روی مین نرو',
+          left: 'مین', time: 'زمان', best: 'رکورد', flag: 'حالت پرچم', restart: 'از اول',
+          winT: 'بردی!', winS: s => 'در ' + s + ' ثانیه تمومش کردی', again: 'دوباره',
+          loseT: 'بوم!', loseS: 'اون یکی مین بود',
+          hint: 'بزن تا باز شه · نگه دار یا راست‌کلیک کن تا پرچم بزاری',
+          cell: 'خونه'
+        },
+        whack: {
+          title: 'قلب‌ها رو بزن', sub: 'قلب‌ها رو بزن و کمبو بساز',
+          score: 'امتیاز', time: 'زمان', combo: 'کمبو', best: 'رکورد', restart: 'از اول',
+          idleT: 'آماده‌ای؟', idleS: '۳۰ ثانیه · هر قلبی که اومد بزنش', play: 'شروع',
+          overT: 'وقت تموم شد!', overS: s => 'امتیازت ' + s + ' شد', again: 'دوباره',
+          hint: 'قلب‌ها رو سریع بزن · پشت سر هم زدن امتیاز اضافه می‌ده'
         }
       }
     };
@@ -2777,6 +2933,460 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
       return { paint, stop, best: () => best };
     })();
 
+    const HEART_ROWS = [[[2,2],[12,2]],[[1,5],[10,5]],[[0,7],[9,7]],[[0,7],[9,7]],[[0,16]],[[0,16]],[[0,16]],[[0,16]],[[0,16]],[[0,16]],[[2,12]],[[2,12]],[[4,8]],[[4,8]],[[6,4]],[[6,4]]];
+    function drawHeart(ctx, x, y, size, color) {
+      const u = size / 16;
+      ctx.fillStyle = color || '#ff0000';
+      HEART_ROWS.forEach((row, ry) => row.forEach(seg => ctx.fillRect(x + seg[0] * u, y + ry * u, seg[1] * u, u + 0.5)));
+    }
+    const heartSVG = '<svg class="heart-svg" viewBox="0 0 16 16" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true">' +
+      HEART_ROWS.map((row, ry) => row.map(seg => '<rect x="' + seg[0] + '" y="' + ry + '" width="' + seg[1] + '" height="1"/>').join('')).join('') + '</svg>';
+
+    const flappyGame = (function () {
+      const W = 420, H = 420;
+      const cv = $('flappy-canvas'), ctx = cv.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const overlay = $('flappy-overlay'), ovT = $('flappy-ov-t'), ovS = $('flappy-ov-s'), ovBtn = $('flappy-ov-btn');
+      let state = 'idle', y = H / 2, vy = 0, pipes = [], score = 0, raf = null, last = 0, spawn = 0;
+      let best = +store.get('arcade-flappy-best') || 0;
+      const X = 90, R = 15, GAP = 128, PW = 62;
+      function reset() { y = H / 2; vy = 0; pipes = []; score = 0; spawn = 0; }
+      function updHud() { $('flappy-score').textContent = fmt(score); $('flappy-best').textContent = fmt(best); }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        const gr = ctx.createLinearGradient(0, 0, 0, H);
+        gr.addColorStop(0, '#160607'); gr.addColorStop(1, '#000000');
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+        pipes.forEach(pn => {
+          ctx.fillStyle = '#1d0507'; ctx.strokeStyle = 'rgba(255,0,0,.65)'; ctx.lineWidth = 2;
+          [[pn.x, 0, PW, pn.gapY], [pn.x, pn.gapY + GAP, PW, H - pn.gapY - GAP]].forEach(r => {
+            ctx.fillRect(r[0], r[1], r[2], r[3]); ctx.strokeRect(r[0], r[1], r[2], r[3]);
+          });
+          ctx.fillStyle = '#7a1414';
+          ctx.fillRect(pn.x - 3, pn.gapY - 16, PW + 6, 16);
+          ctx.fillRect(pn.x - 3, pn.gapY + GAP, PW + 6, 16);
+        });
+        ctx.save();
+        ctx.translate(X, y);
+        ctx.rotate(Math.max(-0.45, Math.min(0.9, vy / 900)));
+        ctx.shadowColor = 'rgba(255,0,0,.8)'; ctx.shadowBlur = 16;
+        drawHeart(ctx, -R, -R, R * 2);
+        ctx.restore();
+      }
+      function paint() {
+        const g = T.flappy;
+        $('flappy-score-label').textContent = g.score;
+        $('flappy-best-label').textContent = g.best;
+        $('flappy-restart').textContent = g.restart;
+        $('flappy-hint').textContent = g.hint;
+        cv.setAttribute('aria-label', g.label);
+        if (state === 'run') overlay.hidden = true;
+        else {
+          overlay.hidden = false;
+          ovT.textContent = state === 'idle' ? g.idleT : g.overT;
+          ovS.textContent = state === 'idle' ? g.idleS : g.overS(fmt(score));
+          ovBtn.textContent = state === 'idle' ? g.play : g.again;
+        }
+        updHud();
+      }
+      function finish() {
+        state = 'over';
+        cancelAnimationFrame(raf); raf = null;
+        if (score > best) { best = score; store.set('arcade-flappy-best', best); }
+        paint(); draw();
+      }
+      function frame(t) {
+        if (state !== 'run') return;
+        const dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
+        vy += 1500 * dt; y += vy * dt;
+        spawn -= dt;
+        if (spawn <= 0) { pipes.push({ x: W + 10, gapY: 50 + Math.random() * (H - GAP - 100), passed: false }); spawn = 1.45; }
+        const sp = 165 + Math.min(70, score * 4);
+        pipes.forEach(pn => { pn.x -= sp * dt; });
+        pipes = pipes.filter(pn => pn.x > -PW - 10);
+        for (const pn of pipes) {
+          if (!pn.passed && pn.x + PW < X - R) { pn.passed = true; score++; updHud(); }
+          if (X + R - 4 > pn.x && X - R + 4 < pn.x + PW && (y - R + 4 < pn.gapY || y + R - 4 > pn.gapY + GAP)) { finish(); return; }
+        }
+        if (y - R < 0 || y + R > H) { y = Math.max(R, Math.min(H - R, y)); finish(); return; }
+        draw();
+        raf = requestAnimationFrame(frame);
+      }
+      function flap() {
+        if (state === 'idle' || state === 'over') { start(); return; }
+        vy = -430;
+      }
+      function start() {
+        cancelAnimationFrame(raf);
+        reset(); state = 'run'; paint(); draw();
+        vy = -430; last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+      function stop() { if (state === 'run') finish(); }
+      ovBtn.addEventListener('click', () => { ovBtn.blur(); start(); });
+      $('flappy-restart').addEventListener('click', e => { e.currentTarget.blur(); start(); });
+      $('flappy-stage').addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        e.preventDefault(); flap();
+      });
+      document.addEventListener('keydown', e => {
+        if (view !== 'flappy' || e.repeat) return;
+        if (e.code !== 'Space' && e.code !== 'ArrowUp' && e.code !== 'KeyW') return;
+        if (e.target instanceof Element && e.target.closest('button, a')) return;
+        e.preventDefault(); flap();
+      });
+      reset(); draw();
+      return { paint, stop, best: () => best };
+    })();
+
+    const breakoutGame = (function () {
+      const W = 420, H = 420;
+      const cv = $('break-canvas'), ctx = cv.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const overlay = $('break-overlay'), ovT = $('break-ov-t'), ovS = $('break-ov-s'), ovBtn = $('break-ov-btn');
+      const COLS = 7, ROWS = 5, BW = 52, BH = 20, PADW = 78;
+      const COLORS = ['#ff0000', '#d92323', '#e85d5d', '#7a1414', '#a31621'];
+      let state = 'idle', score = 0, lives = 3, level = 1, bricks = [], raf = null, last = 0, keys = {};
+      let paddleX = W / 2, ball = { x: W / 2, y: H - 60, vx: 170, vy: -230 };
+      let best = +store.get('arcade-breakout-best') || 0;
+      function makeBricks() {
+        bricks = [];
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++)
+          bricks.push({ x: 18 + c * (BW + 4), y: 44 + r * (BH + 5), alive: true, color: COLORS[r] });
+      }
+      function resetBall() {
+        ball = { x: paddleX, y: H - 44, vx: (Math.random() < 0.5 ? -1 : 1) * (150 + level * 18), vy: -(220 + level * 22) };
+      }
+      function reset() { score = 0; lives = 3; level = 1; paddleX = W / 2; makeBricks(); resetBall(); }
+      function updHud() {
+        $('break-score').textContent = fmt(score);
+        $('break-lives').textContent = fmt(lives);
+        $('break-level').textContent = fmt(level);
+        $('break-best').textContent = fmt(best);
+      }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#050101'; ctx.fillRect(0, 0, W, H);
+        bricks.forEach(b => {
+          if (!b.alive) return;
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(b.x, b.y, BW, BH, 5); else ctx.rect(b.x, b.y, BW, BH);
+          ctx.fill();
+        });
+        ctx.fillStyle = '#fff1ea';
+        ctx.shadowColor = 'rgba(255,0,0,.7)'; ctx.shadowBlur = 12;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(paddleX - PADW / 2, H - 26, PADW, 12, 6); else ctx.rect(paddleX - PADW / 2, H - 26, PADW, 12);
+        ctx.fill(); ctx.shadowBlur = 0;
+        drawHeart(ctx, ball.x - 9, ball.y - 9, 18);
+      }
+      function paint() {
+        const g = T.breakout;
+        $('break-score-label').textContent = g.score;
+        $('break-lives-label').textContent = g.lives;
+        $('break-level-label').textContent = g.level;
+        $('break-best-label').textContent = g.best;
+        $('break-restart').textContent = g.restart;
+        $('break-hint').textContent = g.hint;
+        cv.setAttribute('aria-label', g.label);
+        if (state === 'run') overlay.hidden = true;
+        else {
+          overlay.hidden = false;
+          ovT.textContent = state === 'idle' ? g.idleT : g.overT;
+          ovS.textContent = state === 'idle' ? g.idleS : g.overS(fmt(score));
+          ovBtn.textContent = state === 'idle' ? g.play : g.again;
+        }
+        updHud();
+      }
+      function finish() {
+        state = 'over';
+        cancelAnimationFrame(raf); raf = null;
+        if (score > best) { best = score; store.set('arcade-breakout-best', best); }
+        paint(); draw();
+      }
+      function frame(t) {
+        if (state !== 'run') return;
+        const dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
+        if (keys.ArrowLeft || keys.KeyA) paddleX -= 380 * dt;
+        if (keys.ArrowRight || keys.KeyD) paddleX += 380 * dt;
+        paddleX = Math.max(PADW / 2, Math.min(W - PADW / 2, paddleX));
+        ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+        if (ball.x < 10 || ball.x > W - 10) { ball.vx *= -1; ball.x = Math.max(10, Math.min(W - 10, ball.x)); }
+        if (ball.y < 10) { ball.vy = Math.abs(ball.vy); ball.y = 10; }
+        if (ball.vy > 0 && ball.y + 9 >= H - 26 && ball.y < H - 8 && Math.abs(ball.x - paddleX) <= PADW / 2 + 8) {
+          const rel = (ball.x - paddleX) / (PADW / 2);
+          const sp = Math.min(460, Math.hypot(ball.vx, ball.vy) * 1.02);
+          ball.vx = rel * sp * 0.85;
+          ball.vy = -Math.sqrt(Math.max(120 * 120, sp * sp - ball.vx * ball.vx));
+          ball.y = H - 36;
+        }
+        for (const b of bricks) {
+          if (!b.alive) continue;
+          if (ball.x + 8 > b.x && ball.x - 8 < b.x + BW && ball.y + 8 > b.y && ball.y - 8 < b.y + BH) {
+            b.alive = false; score += 10; updHud();
+            const overlapX = Math.min(ball.x + 8 - b.x, b.x + BW - (ball.x - 8));
+            const overlapY = Math.min(ball.y + 8 - b.y, b.y + BH - (ball.y - 8));
+            if (overlapX < overlapY) ball.vx *= -1; else ball.vy *= -1;
+            break;
+          }
+        }
+        if (bricks.every(b => !b.alive)) {
+          level++; makeBricks(); resetBall(); updHud();
+        }
+        if (ball.y > H + 16) {
+          lives--; updHud();
+          if (lives <= 0) { finish(); return; }
+          resetBall();
+        }
+        draw();
+        raf = requestAnimationFrame(frame);
+      }
+      function start() {
+        cancelAnimationFrame(raf);
+        reset(); state = 'run'; paint(); draw();
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+      function stop() { if (state === 'run') finish(); }
+      function moveTo(clientX) {
+        const r = cv.getBoundingClientRect();
+        paddleX = Math.max(PADW / 2, Math.min(W - PADW / 2, (clientX - r.left) / r.width * W));
+        if (state !== 'run') draw();
+      }
+      ovBtn.addEventListener('click', () => { ovBtn.blur(); start(); });
+      $('break-restart').addEventListener('click', e => { e.currentTarget.blur(); start(); });
+      const stage = $('break-stage');
+      stage.addEventListener('pointermove', e => moveTo(e.clientX));
+      stage.addEventListener('pointerdown', e => { if (!e.target.closest('button')) moveTo(e.clientX); });
+      document.addEventListener('keydown', e => {
+        if (view !== 'breakout') return;
+        if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].includes(e.code)) { keys[e.code] = true; e.preventDefault(); }
+        if (e.code === 'Space' && state !== 'run' && !(e.target instanceof Element && e.target.closest('button, a'))) { e.preventDefault(); start(); }
+      });
+      document.addEventListener('keyup', e => { keys[e.code] = false; });
+      reset(); draw();
+      return { paint, stop, best: () => best };
+    })();
+
+    const minesGame = (function () {
+      const N = 9, MINES = 10;
+      const grid = $('mines-grid'), overlay = $('mines-overlay');
+      const ovT = $('mines-ov-t'), ovS = $('mines-ov-s'), ovBtn = $('mines-ov-btn');
+      const NUMCOLORS = ['', '#ff6b6b', '#e85d5d', '#ff0000', '#c1272d', '#a31621', '#d94fd4', '#fff1ea', '#eec9bd'];
+      let cells = [], state = 'idle', seconds = 0, timer = null, flagMode = false, placed = false, flags = 0;
+      let best = +store.get('arcade-mines-best') || 0;
+      function neighbors(i) {
+        const x = i % N, y = Math.floor(i / N), out = [];
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nx = x + dx, ny = y + dy;
+          if (nx >= 0 && nx < N && ny >= 0 && ny < N) out.push(ny * N + nx);
+        }
+        return out;
+      }
+      function build() {
+        cells = Array.from({ length: N * N }, () => ({ mine: false, open: false, flag: false, n: 0 }));
+        placed = false; flags = 0; seconds = 0; state = 'idle';
+        clearInterval(timer); timer = null;
+        render(); paint();
+      }
+      function place(safe) {
+        const banned = new Set([safe, ...neighbors(safe)]);
+        let left = MINES;
+        while (left > 0) {
+          const i = Math.floor(Math.random() * N * N);
+          if (banned.has(i) || cells[i].mine) continue;
+          cells[i].mine = true; left--;
+        }
+        cells.forEach((c, i) => { c.n = neighbors(i).filter(j => cells[j].mine).length; });
+        placed = true;
+      }
+      function render() {
+        grid.innerHTML = '';
+        cells.forEach((c, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mine-cell' + (c.open ? ' open' : '') + (c.boom ? ' boom' : '');
+          b.setAttribute('aria-label', T.mines.cell + ' ' + fmt(i + 1));
+          if (c.open && c.mine) b.innerHTML = heartSVG;
+          else if (c.open && c.n) { b.textContent = fmt(c.n); b.style.color = NUMCOLORS[c.n]; }
+          else if (!c.open && c.flag) b.textContent = '⚑';
+          let pressTimer = null, longPressed = false;
+          b.addEventListener('pointerdown', e => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            longPressed = false;
+            pressTimer = setTimeout(() => { longPressed = true; toggleFlag(i); }, 450);
+          });
+          ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => clearTimeout(pressTimer)));
+          b.addEventListener('click', () => { if (!longPressed) tap(i); });
+          b.addEventListener('contextmenu', e => { e.preventDefault(); toggleFlag(i); });
+          grid.appendChild(b);
+        });
+        updHud();
+      }
+      function updHud() {
+        $('mines-left').textContent = fmt(Math.max(0, MINES - flags));
+        $('mines-time').textContent = fmt(seconds);
+        $('mines-best').textContent = best ? fmt(best) : '–';
+      }
+      function paint() {
+        const g = T.mines;
+        $('mines-left-label').textContent = g.left;
+        $('mines-time-label').textContent = g.time;
+        $('mines-best-label').textContent = g.best;
+        $('mines-flag').textContent = g.flag;
+        $('mines-flag').setAttribute('aria-pressed', String(flagMode));
+        $('mines-restart').textContent = g.restart;
+        $('mines-hint').textContent = g.hint;
+        if (state === 'win' || state === 'lose') {
+          overlay.hidden = false;
+          ovT.textContent = state === 'win' ? g.winT : g.loseT;
+          ovS.textContent = state === 'win' ? g.winS(fmt(seconds)) : g.loseS;
+          ovBtn.textContent = g.again;
+        } else overlay.hidden = true;
+        updHud();
+      }
+      function startTimer() {
+        if (timer) return;
+        timer = setInterval(() => { seconds++; updHud(); }, 1000);
+      }
+      function reveal(i) {
+        const c = cells[i];
+        if (c.open || c.flag) return;
+        c.open = true;
+        if (!c.mine && c.n === 0) neighbors(i).forEach(reveal);
+      }
+      function end(win, boomIdx) {
+        state = win ? 'win' : 'lose';
+        clearInterval(timer); timer = null;
+        cells.forEach((c, i) => { if (c.mine) { c.open = true; if (i === boomIdx) c.boom = true; } });
+        if (win && (!best || seconds < best)) { best = seconds; store.set('arcade-mines-best', best); }
+        render(); paint();
+      }
+      function tap(i) {
+        if (state === 'win' || state === 'lose') return;
+        if (flagMode) { toggleFlag(i); return; }
+        const c = cells[i];
+        if (c.open || c.flag) return;
+        if (!placed) { place(i); state = 'run'; startTimer(); }
+        if (c.mine) { end(false, i); return; }
+        reveal(i);
+        if (cells.filter(x => x.open).length === N * N - MINES) { end(true); return; }
+        render();
+      }
+      function toggleFlag(i) {
+        if (state === 'win' || state === 'lose') return;
+        const c = cells[i];
+        if (c.open) return;
+        c.flag = !c.flag;
+        flags += c.flag ? 1 : -1;
+        render();
+      }
+      function stop() { clearInterval(timer); timer = null; if (state === 'run') state = 'idle'; }
+      ovBtn.addEventListener('click', () => { ovBtn.blur(); build(); });
+      $('mines-restart').addEventListener('click', e => { e.currentTarget.blur(); build(); });
+      $('mines-flag').addEventListener('click', e => { flagMode = !flagMode; e.currentTarget.blur(); paint(); });
+      build();
+      return { paint: () => { render(); paint(); }, stop, best: () => best };
+    })();
+
+    const whackGame = (function () {
+      const grid = $('whack-grid'), overlay = $('whack-overlay');
+      const ovT = $('whack-ov-t'), ovS = $('whack-ov-s'), ovBtn = $('whack-ov-btn');
+      const holes = [];
+      let state = 'idle', score = 0, combo = 0, timeLeft = 30, timers = [], tick = null;
+      let best = +store.get('arcade-whack-best') || 0;
+      for (let i = 0; i < 9; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'whack-hole';
+        b.innerHTML = heartSVG;
+        b.addEventListener('pointerdown', e => { e.preventDefault(); hit(i); });
+        grid.appendChild(b);
+        holes.push({ el: b, up: false, timer: null });
+      }
+      function updHud() {
+        $('whack-score').textContent = fmt(score);
+        $('whack-time').textContent = fmt(Math.max(0, timeLeft));
+        $('whack-combo').textContent = fmt(combo);
+        $('whack-best').textContent = fmt(best);
+      }
+      function paint() {
+        const g = T.whack;
+        $('whack-score-label').textContent = g.score;
+        $('whack-time-label').textContent = g.time;
+        $('whack-combo-label').textContent = g.combo;
+        $('whack-best-label').textContent = g.best;
+        $('whack-restart').textContent = g.restart;
+        $('whack-hint').textContent = g.hint;
+        if (state === 'run') overlay.hidden = true;
+        else {
+          overlay.hidden = false;
+          ovT.textContent = state === 'idle' ? g.idleT : g.overT;
+          ovS.textContent = state === 'idle' ? g.idleS : g.overS(fmt(score));
+          ovBtn.textContent = state === 'idle' ? g.play : g.again;
+        }
+        updHud();
+      }
+      function clearAll() {
+        timers.forEach(clearTimeout); timers = [];
+        clearInterval(tick); tick = null;
+        holes.forEach(h => { clearTimeout(h.timer); h.up = false; h.el.classList.remove('up', 'hit'); });
+      }
+      function pop() {
+        if (state !== 'run') return;
+        const down = holes.filter(h => !h.up);
+        if (down.length) {
+          const h = down[Math.floor(Math.random() * down.length)];
+          h.up = true;
+          h.el.classList.add('up');
+          const stay = Math.max(480, 950 - (30 - timeLeft) * 16);
+          h.timer = setTimeout(() => {
+            if (!h.up) return;
+            h.up = false; h.el.classList.remove('up');
+            combo = 0; updHud();
+          }, stay);
+        }
+        timers.push(setTimeout(pop, Math.max(320, 720 - (30 - timeLeft) * 13)));
+      }
+      function hit(i) {
+        if (state !== 'run') return;
+        const h = holes[i];
+        if (!h.up) { combo = 0; updHud(); return; }
+        h.up = false;
+        clearTimeout(h.timer);
+        h.el.classList.remove('up');
+        h.el.classList.add('hit');
+        setTimeout(() => h.el.classList.remove('hit'), 160);
+        combo++;
+        score += 10 + Math.min(40, (combo - 1) * 5);
+        updHud();
+      }
+      function finish() {
+        state = 'over';
+        clearAll();
+        if (score > best) { best = score; store.set('arcade-whack-best', best); }
+        paint();
+      }
+      function start() {
+        clearAll();
+        score = 0; combo = 0; timeLeft = 30; state = 'run';
+        paint();
+        pop();
+        tick = setInterval(() => {
+          timeLeft--; updHud();
+          if (timeLeft <= 0) finish();
+        }, 1000);
+      }
+      function stop() { if (state === 'run') finish(); }
+      ovBtn.addEventListener('click', () => { ovBtn.blur(); start(); });
+      $('whack-restart').addEventListener('click', e => { e.currentTarget.blur(); start(); });
+      return { paint, stop, best: () => best };
+    })();
+
     const backLink = $('back-link'), backLabel = $('back-label');
     const gTitle = $('g-title'), gSub = $('g-sub');
 
@@ -2785,10 +3395,10 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
         const b = (key === 'seq' ? seqGame : digitsGame).bests();
         return b.f || b.b ? T.spanBest(b.f ? fmt(b.f) : '', b.b ? fmt(b.b) : '') : '';
       }
-      const value = { snake: snakeGame, memory: memoryGame, nback: nbackGame, g2048: game2048, reaction: reactionGame }[key].best();
+      const value = { snake: snakeGame, memory: memoryGame, nback: nbackGame, g2048: game2048, reaction: reactionGame, flappy: flappyGame, breakout: breakoutGame, mines: minesGame, whack: whackGame }[key].best();
       if (!value) return '';
       const head = key === 'nback' ? T.levelWord + ' ' : '';
-      const tail = key === 'memory' ? ' ' + T.movesWord : key === 'reaction' ? ' ms' : '';
+      const tail = key === 'memory' ? ' ' + T.movesWord : key === 'reaction' ? ' ms' : key === 'mines' ? (lang === 'fa' ? ' ثانیه' : 's') : '';
       return T.bestLabel + ': ' + head + fmt(value) + tail;
     }
 
@@ -2822,6 +3432,10 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
         if (prev === 'seq') seqGame.stop();
         if (prev === 'digits') digitsGame.stop();
         if (prev === 'nback') nbackGame.stop();
+        if (prev === 'flappy') flappyGame.stop();
+        if (prev === 'breakout') breakoutGame.stop();
+        if (prev === 'mines') minesGame.stop();
+        if (prev === 'whack') whackGame.stop();
         if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
         window.scrollTo(0, 0);
       }
@@ -2859,6 +3473,10 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
       nbackGame.paint();
       game2048.paint();
       reactionGame.paint();
+      flappyGame.paint();
+      breakoutGame.paint();
+      minesGame.paint();
+      whackGame.paint();
       route();
     }
 
@@ -2882,6 +3500,10 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
       seqGame.stop();
       digitsGame.stop();
       nbackGame.stop();
+      flappyGame.stop();
+      breakoutGame.stop();
+      minesGame.stop();
+      whackGame.stop();
     });
 
     memoryGame.newGame();
