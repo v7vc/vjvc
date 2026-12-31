@@ -561,6 +561,32 @@
       }
     },
 
+
+    schedChiptune(step, t) {
+      const pos = step % 64;
+      const bar = Math.floor(pos / 16);
+      const roots = [38, 38, 34, 36]; // D D Bb C
+      const root = roots[bar];
+      // driving triangle bass, eighth notes
+      const bassPat = [0,0,12,0, 0,0,12,0, 0,0,12,0, 10,0,12,0];
+      this.tone('triangle', freq(root + bassPat[pos % 16]), t, 0.16, 0.11, {a:0.004, lp:900});
+      // square-wave lead (original boss-style loop)
+      const lead = [62,-1,65,-1,69,-1,65,-1,62,-1,65,-1,70,-1,69,-1,
+                    62,-1,65,-1,69,-1,72,-1,70,-1,69,-1,65,-1,62,-1,
+                    58,-1,62,-1,65,-1,62,-1,58,-1,62,-1,69,-1,65,-1,
+                    60,-1,64,-1,67,-1,64,-1,69,-1,67,-1,64,-1,62,-1];
+      const n = lead[pos];
+      if (n > 0) {
+        this.tone('square', freq(n), t, 0.17, 0.035, {a:0.003, lp:3200});
+        this.tone('square', freq(n + 12), t, 0.1, 0.008, {a:0.003, lp:4200});
+      }
+      // arp sparkle on offbeats
+      if (pos % 4 === 2) this.tone('square', freq(root + 36 + [0,3,7,12][bar]), t, 0.08, 0.012, {a:0.002, lp:5000});
+      if (pos % 4 === 0) this.kick(t);
+      if (pos % 8 === 4) this.snare(t);
+      if (pos % 2 === 1) this.hat(t, 0.012);
+    },
+
     // ========================================
     // TRACK SELECTION
     // ========================================
@@ -584,11 +610,10 @@
     },
 
     sched(step, t) {
-      if (step % 128 === 0 || !this.tr) {
-        this.pick();
-      }
+      if (!this.tr) { this.pick(); }
+      this.tr = Object.assign({}, this.tr, {bpm: 152});
 
-      this.schedLofi(step, t);
+      this.schedChiptune(step, t);
     },
 
     // ========================================
