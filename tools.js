@@ -170,8 +170,8 @@ const S = {
   agZodiac: ['Zodiac sign', 'نشان طالع‌بینی'],
   agFuture: ['That birthdate is in the future.', 'این تاریخ تولد توی آینده‌ست.'],
   n_random: ['Random picker', 'انتخاب تصادفی'],
-  d_random: ['Pick a random name from your list, roll dice, or flip a coin.', 'از لیستت یه اسم تصادفی انتخاب کن، تاس بنداز یا سکه بنداز.'],
-  k_random: ['random picker name dice coin flip lottery choose تصادفی انتخاب قرعه تاس سکه اسم'],
+  d_random: ['Pick a random name, spin the wheel of fortune, roll dice, or flip a coin.', 'یه اسم تصادفی انتخاب کن، گردونه‌ی شانس رو بچرخون، تاس بنداز یا سکه بنداز.'],
+  k_random: ['random picker name dice coin flip lottery choose wheel of fortune spin تصادفی انتخاب قرعه تاس سکه اسم گردونه شانس چرخ'],
   rnNames: ['Names (one per line)', 'اسم‌ها (هر خط یه اسم)'],
   rnPick: ['Pick one', 'یکی رو انتخاب کن'],
   rnWinner: ['Winner', 'برنده'],
@@ -184,6 +184,11 @@ const S = {
   rnHeads: ['Heads', 'شیر'],
   rnTails: ['Tails', 'خط'],
   rnNamesTab: ['Names', 'اسم‌ها'],
+  rnWheel: ['Wheel', 'گردونه‌ی شانس'],
+  rnWheelNames: ['Wheel options (one per line)', 'گزینه‌های گردونه (هر خط یه گزینه)'],
+  rnSpin: ['Spin the wheel', 'بچرخونش'],
+  rnRemoveWinner: ['Remove winner after spin', 'برنده رو بعدش حذف کن'],
+  rnWheelEmpty: ['Write at least two options first.', 'اول حداقل دو تا گزینه بنویس.'],
   coHint: ['Click any swatch to copy its HEX code.', 'روی هر رنگ کلیک کن تا کد HEX کپی بشه.'],
   copy: ['Copy', 'کپی'],
   copied: ['Copied', 'کپی شد'],
@@ -2844,7 +2849,7 @@ fillMonths();
 setJalali(1380, 1, 1);
 })();
 
-/* random picker, dice, coin */
+/* random picker, dice, coin, wheel */
 (function () {
 'use strict';
 const { t, $, esc, bindSeg, bindTabs, hooks, getLang } = window.TT;
@@ -2918,6 +2923,113 @@ $('rn-flip').addEventListener('click', () => {
     confetti();
   }, 650);
 });
+
+/* wheel of fortune */
+const WHEEL_DEFAULTS = {
+  fa: ['جایزه‌ی بزرگ', 'یه قلب قرمز', 'دوباره بچرخون', 'شانس آوردی', 'یه لبخند', 'پوچ', 'یه چای مهمون من', 'برنده‌ی امروز'],
+  en: ['Grand prize', 'A red heart', 'Spin again', 'Lucky you', 'A smile', 'Nothing', 'Tea on me', "Today's winner"]
+};
+const WHEEL_COLORS = ['#d92323', '#160607', '#7a1414', '#2a0a0c', '#ff0000', '#1d0507'];
+const wheelCanvas = $('rn-wheel');
+const wheelCtx = wheelCanvas.getContext('2d');
+let wheelRot = -Math.PI / 2;
+let wheelSpinning = false;
+let wheelDirty = false;
+const wheelNames = () => $('rn-wheel-names').value.split('\n').map(x => x.trim()).filter(Boolean);
+function drawPixelHeart(ctx, cx, cy, size) {
+  const rows = [[2,2,12,2],[1,5,10,5],[0,7,9,7],[0,7,9,7]];
+  const u = size / 16;
+  ctx.fillStyle = '#ff0000';
+  rows.forEach((r, y) => { ctx.fillRect(cx - size / 2 + r[0] * u, cy - size / 2 + y * u, r[1] * u, u); ctx.fillRect(cx - size / 2 + r[2] * u, cy - size / 2 + y * u, r[3] * u, u); });
+  [[0,16,4],[0,16,5],[0,16,6],[0,16,7],[0,16,8],[0,16,9],[2,12,10],[2,12,11],[4,8,12],[4,8,13],[6,4,14],[6,4,15]]
+    .forEach(r => ctx.fillRect(cx - size / 2 + r[0] * u, cy - size / 2 + r[2] * u, r[1] * u, u));
+}
+function drawWheel() {
+  const names = wheelNames();
+  const ctx = wheelCtx, S = 640, c = S / 2, R = c - 14;
+  ctx.clearRect(0, 0, S, S);
+  if (!names.length) {
+    ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2);
+    ctx.fillStyle = '#160607'; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,0,0,.55)'; ctx.stroke();
+    drawPixelHeart(ctx, c, c, 96);
+    return;
+  }
+  const seg = Math.PI * 2 / names.length;
+  names.forEach((name, i) => {
+    const a0 = wheelRot + i * seg, a1 = a0 + seg;
+    ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, R, a0, a1); ctx.closePath();
+    ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,241,234,.28)'; ctx.stroke();
+    ctx.save();
+    ctx.translate(c, c); ctx.rotate(a0 + seg / 2);
+    ctx.direction = 'ltr'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff1ea';
+    const fs = names.length > 14 ? 20 : names.length > 9 ? 24 : 29;
+    ctx.font = '700 ' + fs + 'px Vazirmatn, "Hanken Grotesk", sans-serif';
+    const label = name.length > 16 ? name.slice(0, 15) + '…' : name;
+    ctx.fillText(label, R - 26, 0);
+    ctx.restore();
+  });
+  ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2);
+  ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,0,0,.65)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(c, c, 64, 0, Math.PI * 2);
+  ctx.fillStyle = '#000'; ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = '#ff0000'; ctx.stroke();
+  drawPixelHeart(ctx, c, c, 76);
+}
+function setWheelDefaults() {
+  if (wheelDirty) return;
+  $('rn-wheel-names').value = WHEEL_DEFAULTS[getLang() === 'fa' ? 'fa' : 'en'].join('\n');
+}
+function spinWheel() {
+  if (wheelSpinning) return;
+  const names = wheelNames();
+  const st = $('rn-wheel-stat'), res = $('rn-wheel-result'), btn = $('rn-spin');
+  if (names.length < 2) { st.className = 'status no t'; st.textContent = t('rnWheelEmpty'); return; }
+  st.className = 'status t'; st.textContent = '';
+  res.classList.remove('win'); res.textContent = '';
+  const seg = Math.PI * 2 / names.length;
+  const winnerIdx = Math.floor(Math.random() * names.length);
+  const winner = names[winnerIdx];
+  const top = -Math.PI / 2;
+  const jitter = (Math.random() - 0.5) * seg * 0.6;
+  const targetMod = top - (winnerIdx + 0.5) * seg + jitter;
+  const curMod = ((wheelRot % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  let delta = ((targetMod - curMod) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const turns = reduced ? 1 : 6 + Math.floor(Math.random() * 3);
+  const from = wheelRot, to = wheelRot + delta + turns * Math.PI * 2;
+  const dur = reduced ? 700 : 5200;
+  const t0 = performance.now();
+  wheelSpinning = true; btn.disabled = true;
+  const frame = now => {
+    const k = Math.min(1, (now - t0) / dur);
+    const ease = 1 - Math.pow(1 - k, 5);
+    wheelRot = from + (to - from) * ease;
+    drawWheel();
+    if (k < 1) { requestAnimationFrame(frame); return; }
+    wheelRot = to;
+    wheelSpinning = false; btn.disabled = false;
+    res.innerHTML = '<small>' + esc(t('rnWinner')) + '</small><b>' + esc(winner) + '</b>';
+    res.classList.add('win');
+    confetti();
+    if ($('rn-wheel-remove').checked) {
+      const rest = names.slice(); rest.splice(winnerIdx, 1);
+      $('rn-wheel-names').value = rest.join('\n');
+      wheelDirty = true;
+      setTimeout(drawWheel, 900);
+    }
+  };
+  requestAnimationFrame(frame);
+}
+$('rn-spin').addEventListener('click', spinWheel);
+wheelCanvas.addEventListener('click', spinWheel);
+$('rn-wheel-names').addEventListener('input', () => { wheelDirty = true; if (!wheelSpinning) drawWheel(); });
+hooks.lang.push(() => { setWheelDefaults(); drawWheel(); });
+setWheelDefaults();
+drawWheel();
+
 hooks.lang.push(() => { $('rn-dtotal').textContent = $('rn-dtotal').textContent === '—' ? '—' : faNum(parseInt($('rn-dtotal').textContent.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), 10) || 0); });
 drawDice([6]);
 })();

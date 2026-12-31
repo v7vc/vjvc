@@ -2437,3 +2437,7 @@ textarea {
 .rn-hearts span{position:absolute;top:-24px;animation:rn-fall 2.2s ease-in forwards}
 @keyframes rn-fall{to{transform:translateY(560px) rotate(160deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.rn-coin.flip{animation:none}.rn-hearts{display:none}}
+.rn-wheel-wrap{position:relative;width:min(340px,86vw);margin:18px auto;aspect-ratio:1}
+.rn-wheel-wrap canvas{width:100%;height:auto;display:block;cursor:pointer;filter:drop-shadow(0 16px 34px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(255,0,0,.22))}
+.rn-wheel-pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-inline:15px solid transparent;border-top:26px solid #ff0000;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+#rn-spin:disabled{opacity:.55;cursor:wait}

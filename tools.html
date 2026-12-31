@@ -713,6 +713,7 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
               <button type="button" data-tab="names" class="on" data-i="rnNamesTab"></button>
               <button type="button" data-tab="dice" data-i="rnDice"></button>
               <button type="button" data-tab="coin" data-i="rnCoin"></button>
+              <button type="button" data-tab="wheel" data-i="rnWheel"></button>
             </div>
             <div data-pane="names">
               <div class="field"><label for="rn-names" data-i="rnNames"></label><textarea class="inp" id="rn-names" rows="6" autocomplete="off"></textarea></div>
@@ -730,6 +731,16 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
               <div class="rn-coin" id="rn-coin"><span id="rn-coin-face">?</span></div>
               <p class="dt-full" id="rn-coin-label"></p>
               <div class="row"><button type="button" class="btn primary" id="rn-flip" data-i="rnFlip"></button></div>
+            </div>
+            <div data-pane="wheel" hidden>
+              <div class="field"><label for="rn-wheel-names" data-i="rnWheelNames"></label><textarea class="inp" id="rn-wheel-names" rows="5" autocomplete="off"></textarea></div>
+              <div class="rn-wheel-wrap">
+                <div class="rn-wheel-pointer" aria-hidden="true"></div>
+                <canvas id="rn-wheel" width="640" height="640" role="img" aria-label="Wheel of fortune"></canvas>
+              </div>
+              <div class="rn-result" id="rn-wheel-result" aria-live="polite"></div>
+              <div class="row"><button type="button" class="btn primary" id="rn-spin" data-i="rnSpin"></button><label class="check"><input type="checkbox" id="rn-wheel-remove"><span data-i="rnRemoveWinner"></span></label></div>
+              <div class="status idle t" id="rn-wheel-stat"></div>
             </div>
             <div class="rn-hearts" id="rn-hearts" aria-hidden="true"></div>
           </div>
