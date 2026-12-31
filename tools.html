@@ -639,6 +639,101 @@ input:focus,select:focus,textarea:focus,.inp:focus{border-color:rgba(255,0,0,.7)
             <p class="hint" data-i="coHint"></p>
           </div>
         </div>
+
+        <div class="view" id="v-currency" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="currency"></span><div><h2 data-i="n_currency"></h2><p data-i="d_currency"></p></div></div>
+          <div class="panel">
+            <div class="units">
+              <div class="field"><label for="cu-amt" data-i="cuAmount"></label><input class="inp mono" id="cu-amt" inputmode="decimal" value="1" autocomplete="off"><select class="inp" id="cu-from"></select></div>
+              <button type="button" class="swap" id="cu-swap" data-t="swap" aria-label="swap"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h10M10.5 3l2.5 2.5-2.5 2.5M13 10.5H3M5.5 8 3 10.5 5.5 13"/></svg></button>
+              <div class="field"><label for="cu-res" data-i="cuResult"></label><div class="inp mono big-out" id="cu-res" style="font-size:20px;min-height:42px">…</div><select class="inp" id="cu-to"></select></div>
+            </div>
+            <div class="dt-stats"><div class="dt-stat"><small data-i="cuRate"></small><b id="cu-rate">…</b></div><div class="dt-stat"><small data-i="prUpdated"></small><b id="cu-upd">…</b></div></div>
+            <div id="cu-manual" hidden>
+              <p class="hint" data-i="cuManual"></p>
+              <div class="cl-row">
+                <div class="field"><label for="cu-mfrom" data-i="cuManualFrom"></label><input class="inp mono" id="cu-mfrom" inputmode="decimal" autocomplete="off"></div>
+                <div class="field"><label for="cu-mto" data-i="cuManualTo"></label><input class="inp mono" id="cu-mto" inputmode="decimal" autocomplete="off"></div>
+              </div>
+              <div class="row"><button type="button" class="btn" id="cu-retry" data-i="cuRetry"></button></div>
+            </div>
+            <div class="status idle t" id="cu-stat"></div>
+            <p class="hint" data-i="prNote"></p>
+          </div>
+        </div>
+        <div class="view" id="v-typing" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="typing"></span><div><h2 data-i="n_typing"></h2><p data-i="d_typing"></p></div></div>
+          <div class="panel">
+            <div class="row ty-bar">
+              <div class="seg" id="ty-lang"><button type="button" data-v="fa" class="on" data-i="tyFa"></button><button type="button" data-v="en" data-i="tyEn"></button></div>
+              <div class="seg" id="ty-dur"><button type="button" data-v="30" class="on">30</button><button type="button" data-v="60">60</button></div>
+              <button type="button" class="btn" id="ty-restart" data-i="tyRestart"></button>
+            </div>
+            <div class="ty-text" id="ty-text" dir="rtl"></div>
+            <div class="field"><textarea class="inp" id="ty-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" data-ph="tyStart"></textarea></div>
+            <div class="dt-stats">
+              <div class="dt-stat"><small data-i="tyWpm"></small><b id="ty-wpm">0</b></div>
+              <div class="dt-stat"><small data-i="tyAcc"></small><b id="ty-acc">100%</b></div>
+              <div class="dt-stat"><small data-i="tyTime"></small><b id="ty-time">30</b></div>
+              <div class="dt-stat"><small data-i="tyBest"></small><b id="ty-best">—</b></div>
+            </div>
+            <div class="status idle t" id="ty-stat"></div>
+          </div>
+        </div>
+        <div class="view" id="v-age" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="age"></span><div><h2 data-i="n_age"></h2><p data-i="d_age"></p></div></div>
+          <div class="split even">
+            <div class="panel">
+              <span class="lbl" data-i="dtJalali"></span>
+              <div class="dt-row">
+                <div class="field"><label for="ag-jy" data-i="dtYear"></label><input class="inp mono" id="ag-jy" inputmode="numeric" autocomplete="off"></div>
+                <div class="field"><label for="ag-jm" data-i="dtMonth"></label><select class="inp" id="ag-jm"></select></div>
+                <div class="field"><label for="ag-jd" data-i="dtDay"></label><input class="inp mono" id="ag-jd" inputmode="numeric" autocomplete="off"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <span class="lbl" data-i="dtGreg"></span>
+              <div class="dt-row">
+                <div class="field"><label for="ag-gy" data-i="dtYear"></label><input class="inp mono" id="ag-gy" inputmode="numeric" autocomplete="off"></div>
+                <div class="field"><label for="ag-gm" data-i="dtMonth"></label><select class="inp" id="ag-gm"></select></div>
+                <div class="field"><label for="ag-gd" data-i="dtDay"></label><input class="inp mono" id="ag-gd" inputmode="numeric" autocomplete="off"></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <p class="dt-full" id="ag-full"></p>
+            <div class="dt-stats" id="ag-stats"></div>
+            <div class="status idle t" id="ag-stat" hidden></div>
+          </div>
+        </div>
+        <div class="view" id="v-random" hidden>
+          <div class="tool-head"><span class="mi-ic" data-ic="random"></span><div><h2 data-i="n_random"></h2><p data-i="d_random"></p></div></div>
+          <div class="panel rn-panel">
+            <div class="seg" data-tabs>
+              <button type="button" data-tab="names" class="on" data-i="rnNamesTab"></button>
+              <button type="button" data-tab="dice" data-i="rnDice"></button>
+              <button type="button" data-tab="coin" data-i="rnCoin"></button>
+            </div>
+            <div data-pane="names">
+              <div class="field"><label for="rn-names" data-i="rnNames"></label><textarea class="inp" id="rn-names" rows="6" autocomplete="off"></textarea></div>
+              <div class="rn-result" id="rn-result"></div>
+              <div class="row"><button type="button" class="btn primary" id="rn-pick" data-i="rnPick"></button></div>
+              <div class="status idle t" id="rn-stat"></div>
+            </div>
+            <div data-pane="dice" hidden>
+              <div class="seg" id="rn-dcount"><button type="button" data-v="1" class="on">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div>
+              <div class="rn-dice" id="rn-dice"></div>
+              <p class="dt-full"><span data-i="rnTotal"></span>: <span id="rn-dtotal">—</span></p>
+              <div class="row"><button type="button" class="btn primary" id="rn-roll" data-i="rnRoll"></button></div>
+            </div>
+            <div data-pane="coin" hidden>
+              <div class="rn-coin" id="rn-coin"><span id="rn-coin-face">?</span></div>
+              <p class="dt-full" id="rn-coin-label"></p>
+              <div class="row"><button type="button" class="btn primary" id="rn-flip" data-i="rnFlip"></button></div>
+            </div>
+            <div class="rn-hearts" id="rn-hearts" aria-hidden="true"></div>
+          </div>
+        </div>
       </section>
     </div>
     <p class="copyright" dir="ltr">© 2026 cuhme</p>

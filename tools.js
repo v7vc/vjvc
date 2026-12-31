@@ -130,6 +130,60 @@ const S = {
   coOnBlack: ['on black', 'روی مشکی'],
   coPass: ['AA pass', 'قبول AA'],
   coFail: ['AA fail', 'رد AA'],
+
+  n_currency: ['Currency & gold converter', 'مبدل ارز و طلا'],
+  d_currency: ['Convert dollars, euros, tether, gold and coins to toman and back, with live free-market rates.', 'دلار، یورو، تتر، طلا و سکه رو با نرخ لحظه‌ای بازار آزاد به تومن و برعکس تبدیل کن.'],
+  k_currency: ['currency converter dollar euro tether gold coin toman rial exchange مبدل ارز دلار یورو تتر طلا سکه تومان ریال تبدیل'],
+  cuAmount: ['Amount', 'مقدار'],
+  cuResult: ['Result', 'نتیجه'],
+  cuRate: ['Rate used', 'نرخ استفاده‌شده'],
+  cuManual: ['Live rates could not load. Enter rates manually (value of 1 unit in toman):', 'نرخ لحظه‌ای دریافت نشد. نرخ‌ها رو دستی وارد کن (ارزش ۱ واحد به تومان):'],
+  cuManualFrom: ['1 unit of From = … toman', '۱ واحد از = … تومان'],
+  cuManualTo: ['1 unit of To = … toman', '۱ واحد به = … تومان'],
+  cuRetry: ['Try again', 'دوباره امتحان کن'],
+  n_typing: ['Typing speed test', 'تست سرعت تایپ'],
+  d_typing: ['Type the Persian or English text and see your speed and accuracy live.', 'متن فارسی یا انگلیسی رو تایپ کن و سرعت و دقتت رو زنده ببین.'],
+  k_typing: ['typing speed test wpm accuracy keyboard persian english تایپ سرعت دقت کیبورد فارسی انگلیسی'],
+  tyStart: ['Start typing to begin…', 'شروع کن به تایپ کردن…'],
+  tyWpm: ['Speed (WPM)', 'سرعت (کلمه/دقیقه)'],
+  tyAcc: ['Accuracy', 'دقت'],
+  tyTime: ['Time left', 'زمان باقی‌مانده'],
+  tyBest: ['Best', 'بهترین رکورد'],
+  tyRestart: ['New text', 'متن جدید'],
+  tyDone: ['Done! Your result:', 'تموم شد! نتیجه‌ت:'],
+  tyFa: ['Persian', 'فارسی'],
+  tyEn: ['English', 'انگلیسی'],
+  tySec: ['sec', 'ثانیه'],
+  n_age: ['Age calculator', 'محاسبه سن'],
+  d_age: ['Enter your birthdate in Jalali or Gregorian and get your exact age and next birthday.', 'تاریخ تولدت رو شمسی یا میلادی وارد کن و سن دقیق و تولد بعدیت رو بگیر.'],
+  k_age: ['age calculator birthday birthdate zodiac سن محاسبه تولد تاریخ تولد طالع'],
+  agAge: ['Your age', 'سن تو'],
+  agYears: ['years', 'سال'],
+  agMonths: ['months', 'ماه'],
+  agDays: ['days', 'روز'],
+  agTotalDays: ['Total days lived', 'مجموع روزها'],
+  agTotalWeeks: ['Total weeks', 'مجموع هفته‌ها'],
+  agNext: ['Next birthday', 'تولد بعدی'],
+  agInDays: ['in {n} days', '{n} روز دیگه'],
+  agToday: ['Today! Happy birthday 🎉', 'امروزه! تولدت مبارک 🎉'],
+  agTurning: ['turning {n}', '{n} ساله میشی'],
+  agZodiac: ['Zodiac sign', 'نشان طالع‌بینی'],
+  agFuture: ['That birthdate is in the future.', 'این تاریخ تولد توی آینده‌ست.'],
+  n_random: ['Random picker', 'انتخاب تصادفی'],
+  d_random: ['Pick a random name from your list, roll dice, or flip a coin.', 'از لیستت یه اسم تصادفی انتخاب کن، تاس بنداز یا سکه بنداز.'],
+  k_random: ['random picker name dice coin flip lottery choose تصادفی انتخاب قرعه تاس سکه اسم'],
+  rnNames: ['Names (one per line)', 'اسم‌ها (هر خط یه اسم)'],
+  rnPick: ['Pick one', 'یکی رو انتخاب کن'],
+  rnWinner: ['Winner', 'برنده'],
+  rnEmpty: ['Write at least two names first.', 'اول حداقل دو تا اسم بنویس.'],
+  rnDice: ['Dice', 'تاس'],
+  rnRoll: ['Roll', 'بنداز'],
+  rnTotal: ['Total', 'مجموع'],
+  rnCoin: ['Coin', 'سکه'],
+  rnFlip: ['Flip', 'بنداز'],
+  rnHeads: ['Heads', 'شیر'],
+  rnTails: ['Tails', 'خط'],
+  rnNamesTab: ['Names', 'اسم‌ها'],
   coHint: ['Click any swatch to copy its HEX code.', 'روی هر رنگ کلیک کن تا کد HEX کپی بشه.'],
   copy: ['Copy', 'کپی'],
   copied: ['Copied', 'کپی شد'],
@@ -379,6 +433,10 @@ const ICON = {
   date: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/>',
   focus: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 2.5h5M12 2.5v3"/>',
   words: '<path d="M5 4h11l3 3v13H5z"/><path d="M16 4v3h3"/><path d="M8.5 12h7M8.5 15.5h5"/>',
+  currency: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-1-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.1 0 2.9 6 1.6 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.5"/>',
+  typing: '<rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M7 11h.01M11 11h.01M15 11h.01M17.5 11h.01M7 14.5h10"/>',
+  age: '<path d="M4 20h16M6 20v-6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/><path d="M12 12V9M12 6.5a1.8 1.8 0 1 0 0-.01M8.5 12V9.5M15.5 12V9.5"/>',
+  random: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/>',
   chatlink: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="m8.5 10.5 2 2 4-4"/>'
 };
 const svgOf = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[id] + '</svg>';
@@ -395,7 +453,11 @@ const TOOLS = [
   { id: 'focus', g: 'daily' },
   { id: 'words', g: 'daily' },
   { id: 'chatlink', g: 'daily' },
-  { id: 'color', g: 'img' }
+  { id: 'color', g: 'img' },
+  { id: 'currency', g: 'daily' },
+  { id: 'typing', g: 'daily' },
+  { id: 'age', g: 'daily' },
+  { id: 'random', g: 'daily' }
 ];
 const GROUPS = ['daily', 'img', 'dev'];
 
@@ -2139,6 +2201,7 @@ $('dt-copy').addEventListener('click', () => {
 });
 hooks.lang.push(() => { fillMonths(); paint(); });
 hooks.enter.push(id => { if (id === 'date' && !cur) today(); });
+window.TT.dateConv = { toJalali, toGregorian, jMonthLen, gMonthLen, JM, GM, GMFA };
 fillMonths();
 today();
 })();
@@ -2485,6 +2548,378 @@ $('co-hex').addEventListener('input', e => { const c = parseHex(e.target.value);
 $('co-hex').addEventListener('blur', paint);
 hooks.lang.push(paint);
 paint();
+})();
+
+
+/* currency & gold converter (same iran-market source as prices) */
+(function () {
+'use strict';
+const { t, $, esc, hooks, getLang } = window.TT;
+const BASES = ['https://iran-market.github.io/data/', 'https://cdn.jsdelivr.net/gh/iran-market/iran-market.github.io@main/data/'];
+const UNITS = [
+  { id: 'USD', sym: 'USD_IRR_FREE', label: 'prUsd' },
+  { id: 'EUR', sym: 'EUR_IRR_FREE', label: 'prEur' },
+  { id: 'USDT', sym: 'USDT_IRR', label: 'prUsdt' },
+  { id: 'GOLD', sym: 'GOLD_18K_IRR', label: 'prGold' },
+  { id: 'COIN', sym: 'COIN_EMAMI_IRR', label: 'prCoin' },
+  { id: 'IRT', fixed: 10, label: 'prToman' },
+  { id: 'IRR', fixed: 1, label: 'prRial' }
+];
+let rates = null; /* id -> value in rial */
+let updatedTs = NaN;
+let loading = false;
+const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+const parseAmt = v => {
+  const s = String(v).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g, '').replace('٫', '.');
+  const n = parseFloat(s);
+  return isFinite(n) ? n : NaN;
+};
+function fmtNum(n) {
+  if (!isFinite(n)) return '…';
+  const d = Math.abs(n) >= 1000 ? 0 : Math.abs(n) >= 1 ? 2 : 6;
+  return n.toLocaleString(getLang() === 'fa' ? 'fa-IR' : 'en-US', { maximumFractionDigits: d });
+}
+function fillSelects() {
+  ['cu-from', 'cu-to'].forEach(id => {
+    const sel = $(id), v = sel.value;
+    sel.innerHTML = UNITS.map(u => '<option value="' + u.id + '">' + esc(t(u.label)) + ' (' + u.id + ')</option>').join('');
+    if (v) sel.value = v;
+  });
+  if (!$('cu-from').value) $('cu-from').value = 'USD';
+  if (!$('cu-to').value || $('cu-to').value === $('cu-from').value && !$('cu-to').dataset.set) $('cu-to').value = 'IRT';
+}
+function rateOf(id) {
+  const u = UNITS.find(x => x.id === id);
+  if (u.fixed) return u.fixed;
+  if (rates && rates[id] > 0) return rates[id];
+  const manual = parseAmt($(id === $('cu-from').value ? 'cu-mfrom' : 'cu-mto').value);
+  return manual > 0 ? manual * 10 : NaN; /* manual entered in toman */
+}
+function paint() {
+  const amt = parseAmt($('cu-amt').value);
+  const from = $('cu-from').value, to = $('cu-to').value;
+  const rf = rateOf(from), rt = rateOf(to);
+  if (isFinite(amt) && rf > 0 && rt > 0) {
+    $('cu-res').textContent = fmtNum(amt * rf / rt);
+    $('cu-rate').textContent = faNum(1) + ' ' + from + ' = ' + fmtNum(rf / rt) + ' ' + to;
+  } else {
+    $('cu-res').textContent = '…';
+    $('cu-rate').textContent = '…';
+  }
+  $('cu-upd').textContent = isFinite(updatedTs)
+    ? new Date(updatedTs).toLocaleString(getLang() === 'fa' ? 'fa-IR-u-ca-persian' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : '…';
+}
+async function load() {
+  if (loading) return;
+  loading = true;
+  const st = $('cu-stat');
+  st.className = 'status idle t'; st.textContent = t('prLoading');
+  let data = null, err;
+  for (const b of BASES) {
+    try {
+      const r = await fetch(b + 'popular.json?t=' + Date.now(), { cache: 'no-cache' });
+      if (!r.ok) throw new Error(String(r.status));
+      data = await r.json(); break;
+    } catch (e) { err = e; }
+  }
+  loading = false;
+  if (!data) {
+    st.className = 'status no t'; st.textContent = t('prFail');
+    $('cu-manual').hidden = false;
+    paint();
+    return;
+  }
+  const list = Array.isArray(data.data) ? data.data : [];
+  rates = {};
+  UNITS.forEach(u => {
+    if (!u.sym) return;
+    const r = list.find(x => x.symbol === u.sym);
+    if (r && isFinite(Number(r.price)) && Number(r.price) > 0) {
+      rates[u.id] = Number(r.price) * (r.currency === 'IRT' ? 10 : 1);
+      const ts = Date.parse(r.timestamp);
+      if (isFinite(ts)) updatedTs = Math.max(isFinite(updatedTs) ? updatedTs : 0, ts);
+    }
+  });
+  $('cu-manual').hidden = true;
+  st.className = 'status t'; st.textContent = '';
+  paint();
+}
+['cu-amt', 'cu-mfrom', 'cu-mto'].forEach(id => $(id).addEventListener('input', paint));
+['cu-from', 'cu-to'].forEach(id => $(id).addEventListener('change', () => { $(id).dataset.set = '1'; paint(); }));
+$('cu-swap').addEventListener('click', () => {
+  const a = $('cu-from').value;
+  $('cu-from').value = $('cu-to').value;
+  $('cu-to').value = a;
+  paint();
+});
+$('cu-retry').addEventListener('click', load);
+hooks.enter.push(id => { if (id === 'currency' && !rates) load(); });
+hooks.lang.push(() => { fillSelects(); paint(); });
+fillSelects();
+paint();
+})();
+
+/* typing speed test */
+(function () {
+'use strict';
+const { t, $, esc, bindSeg, hooks, getLang } = window.TT;
+const TEXTS = {
+  fa: [
+    'امروز هوای شهر خنک و آسمان صاف است و مردم در خیابان قدم می‌زنند',
+    'کتاب خواندن یکی از بهترین راه‌ها برای یاد گرفتن چیزهای تازه است',
+    'او هر صبح زود بیدار می‌شود و یک فنجان چای گرم می‌نوشد',
+    'دوستان خوب در روزهای سخت کنار آدم می‌مانند و کمک می‌کنند',
+    'سفر کردن به شهرهای تازه همیشه پر از خاطره و تجربه‌ی نو است',
+    'موسیقی آرام می‌تواند ذهن خسته را آرام کند و حال آدم را بهتر کند'
+  ],
+  en: [
+    'the quick brown fox jumps over the lazy dog near the river bank',
+    'practice makes perfect when you type a little every single day',
+    'she opened the old book and started reading the first chapter',
+    'a calm mind and steady hands will finish the work on time',
+    'we walked through the quiet forest and listened to the birds',
+    'good tools make hard tasks feel simple and even fun to do'
+  ]
+};
+let mode = 'fa', dur = 30, text = '', startedAt = 0, timer = 0, done = false;
+const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+const norm = s => s.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/‌/g, ' ');
+function bestKey() { return 'cuhme-typing-best-' + mode + '-' + dur; }
+function best() { try { return parseFloat(localStorage.getItem(bestKey())) || 0; } catch (e) { return 0; } }
+function newText() {
+  const pool = TEXTS[mode].slice();
+  let out = '';
+  while ([...out].length < 220) {
+    out += (out ? ' ' : '') + pool[Math.floor(Math.random() * pool.length)];
+  }
+  text = out;
+  startedAt = 0; done = false;
+  clearInterval(timer);
+  $('ty-input').value = '';
+  $('ty-input').disabled = false;
+  $('ty-stat').textContent = '';
+  $('ty-stat').className = 'status idle t';
+  paint();
+}
+function stats() {
+  const typed = norm($('ty-input').value);
+  const target = norm(text);
+  let correct = 0;
+  for (let i = 0; i < typed.length; i++) if (typed[i] === target[i]) correct++;
+  const elapsed = startedAt ? Math.min(dur, (Date.now() - startedAt) / 1000) : 0;
+  const wpm = elapsed > 2 ? (correct / 5) / (elapsed / 60) : 0;
+  const acc = typed.length ? correct / typed.length * 100 : 100;
+  return { typed, correct, elapsed, wpm, acc };
+}
+function paint() {
+  const st = stats();
+  const target = [...text], typed = [...st.typed];
+  $('ty-text').dir = mode === 'fa' ? 'rtl' : 'ltr';
+  $('ty-text').innerHTML = target.map((ch, i) => {
+    let cls = '';
+    if (i < typed.length) cls = norm(typed[i]) === norm(ch) ? 'ok' : 'bad';
+    else if (i === typed.length) cls = 'cur';
+    return '<span class="' + cls + '">' + esc(ch) + '</span>';
+  }).join('');
+  $('ty-wpm').textContent = faNum(Math.round(st.wpm));
+  $('ty-acc').textContent = faNum(Math.round(st.acc)) + (getLang() === 'fa' ? '٪' : '%');
+  $('ty-time').textContent = faNum(Math.max(0, Math.ceil(dur - st.elapsed))) + ' ' + t('tySec');
+  const b = best();
+  $('ty-best').textContent = b ? faNum(Math.round(b)) : '—';
+}
+function finish() {
+  done = true;
+  clearInterval(timer);
+  $('ty-input').disabled = true;
+  const st = stats();
+  const wpm = (st.correct / 5) / (dur / 60);
+  if (wpm > best()) { try { localStorage.setItem(bestKey(), String(wpm)); } catch (e) {} }
+  $('ty-wpm').textContent = faNum(Math.round(wpm));
+  $('ty-time').textContent = faNum(0) + ' ' + t('tySec');
+  const el = $('ty-stat');
+  el.className = 'status ok t';
+  el.textContent = t('tyDone') + ' ' + faNum(Math.round(wpm)) + ' WPM · ' + faNum(Math.round(st.acc)) + (getLang() === 'fa' ? '٪' : '%');
+  paintBestOnly();
+}
+function paintBestOnly() { const b = best(); $('ty-best').textContent = b ? faNum(Math.round(b)) : '—'; }
+$('ty-input').addEventListener('input', () => {
+  if (done) return;
+  if (!startedAt && $('ty-input').value.length) {
+    startedAt = Date.now();
+    timer = setInterval(() => {
+      if ((Date.now() - startedAt) / 1000 >= dur) finish();
+      else paint();
+    }, 200);
+  }
+  if ([...norm($('ty-input').value)].length >= [...text].length) { finish(); return; }
+  paint();
+});
+bindSeg('ty-lang', v => { mode = v; newText(); });
+bindSeg('ty-dur', v => { dur = parseInt(v, 10) || 30; newText(); });
+$('ty-restart').addEventListener('click', newText);
+hooks.lang.push(paint);
+newText();
+})();
+
+/* age calculator */
+(function () {
+'use strict';
+const { t, $, esc, hooks, getLang, dateConv } = window.TT;
+const { toJalali, toGregorian, jMonthLen, gMonthLen, JM, GM, GMFA } = dateConv;
+const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+const parseNum = v => {
+  const s = String(v).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+  return /^\d+$/.test(s) ? parseInt(s, 10) : NaN;
+};
+const ZODIAC = [
+  [1, 19, 'Capricorn', 'جدی'], [2, 18, 'Aquarius', 'دلو'], [3, 20, 'Pisces', 'حوت'],
+  [4, 19, 'Aries', 'حمل'], [5, 20, 'Taurus', 'ثور'], [6, 20, 'Gemini', 'جوزا'],
+  [7, 22, 'Cancer', 'سرطان'], [8, 22, 'Leo', 'اسد'], [9, 22, 'Virgo', 'سنبله'],
+  [10, 22, 'Libra', 'میزان'], [11, 21, 'Scorpio', 'عقرب'], [12, 21, 'Sagittarius', 'قوس'],
+  [12, 31, 'Capricorn', 'جدی']
+];
+let cur = null;
+function fillMonths() {
+  const li = getLang() === 'fa' ? 1 : 0;
+  const jm = $('ag-jm'), gm = $('ag-gm');
+  const jv = jm.value || '1', gv = gm.value || '1';
+  jm.innerHTML = JM.map((m, i) => '<option value="' + (i + 1) + '">' + esc(m[li]) + '</option>').join('');
+  gm.innerHTML = GM.map((m, i) => '<option value="' + (i + 1) + '">' + esc(getLang() === 'fa' ? GMFA[i] : m) + '</option>').join('');
+  jm.value = jv; gm.value = gv;
+}
+function paint() {
+  if (!cur) return;
+  $('ag-jy').value = faNum(cur.jy); $('ag-jm').value = cur.jm; $('ag-jd').value = faNum(cur.jd);
+  $('ag-gy').value = faNum(cur.gy); $('ag-gm').value = cur.gm; $('ag-gd').value = faNum(cur.gd);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const birth = new Date(cur.gy, cur.gm - 1, cur.gd);
+  const err = $('ag-stat');
+  if (birth > today) {
+    err.hidden = false; err.className = 'status no t'; err.textContent = t('agFuture');
+    $('ag-full').textContent = ''; $('ag-stats').innerHTML = '';
+    return;
+  }
+  err.hidden = true;
+  let y = today.getFullYear() - birth.getFullYear();
+  let m = today.getMonth() - birth.getMonth();
+  let d = today.getDate() - birth.getDate();
+  if (d < 0) { m--; d += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+  if (m < 0) { y--; m += 12; }
+  const totalDays = Math.round((today - birth) / 86400000);
+  let next = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
+  if (next < today) next = new Date(today.getFullYear() + 1, birth.getMonth(), birth.getDate());
+  const inDays = Math.round((next - today) / 86400000);
+  const turning = next.getFullYear() - birth.getFullYear();
+  const z = ZODIAC.find(z => cur.gm < z[0] || (cur.gm === z[0] && cur.gd <= z[1]));
+  const li = getLang() === 'fa' ? 1 : 0;
+  $('ag-full').textContent = t('agAge') + ': ' + faNum(y) + ' ' + t('agYears') + ' ' + faNum(m) + ' ' + t('agMonths') + ' ' + faNum(d) + ' ' + t('agDays');
+  const stat = (label, val) => '<div class="dt-stat"><small>' + esc(label) + '</small><b>' + esc(val) + '</b></div>';
+  const nextStr = inDays === 0 ? t('agToday') : t('agInDays').replace('{n}', faNum(inDays)) + ' · ' + t('agTurning').replace('{n}', faNum(turning));
+  $('ag-stats').innerHTML =
+    stat(t('agTotalDays'), faNum(totalDays.toLocaleString('en-US').replace(/,/g, getLang() === 'fa' ? '٬' : ','))) +
+    stat(t('agTotalWeeks'), faNum(Math.floor(totalDays / 7))) +
+    stat(t('agNext'), nextStr) +
+    stat(t('agZodiac'), z[2 + li]);
+}
+function setGreg(gy, gm, gd) { const j = toJalali(gy, gm, gd); cur = { jy: j.jy, jm: j.jm, jd: j.jd, gy, gm, gd }; paint(); }
+function setJalali(jy, jm, jd) { const g = toGregorian(jy, jm, jd); cur = { jy, jm, jd, gy: g.gy, gm: g.gm, gd: g.gd }; paint(); }
+function fromJ() {
+  const jy = parseNum($('ag-jy').value), jm = parseInt($('ag-jm').value, 10), jd = parseNum($('ag-jd').value);
+  if (!jy || !jd || jy < 1200 || jy > 1500 || jd > jMonthLen(jy, jm)) return;
+  setJalali(jy, jm, jd);
+}
+function fromG() {
+  const gy = parseNum($('ag-gy').value), gm = parseInt($('ag-gm').value, 10), gd = parseNum($('ag-gd').value);
+  if (!gy || !gd || gy < 1821 || gy > 2121 || gd > gMonthLen(gy, gm)) return;
+  setGreg(gy, gm, gd);
+}
+['ag-jy', 'ag-jd'].forEach(id => $(id).addEventListener('input', fromJ));
+$('ag-jm').addEventListener('change', fromJ);
+['ag-gy', 'ag-gd'].forEach(id => $(id).addEventListener('input', fromG));
+$('ag-gm').addEventListener('change', fromG);
+hooks.lang.push(() => { fillMonths(); paint(); });
+fillMonths();
+setJalali(1380, 1, 1);
+})();
+
+/* random picker, dice, coin */
+(function () {
+'use strict';
+const { t, $, esc, bindSeg, bindTabs, hooks, getLang } = window.TT;
+const faNum = n => getLang() === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(n);
+bindTabs($('v-random'));
+const HEART = '<svg viewBox="0 0 16 16" width="16" height="16" fill="#ff0000" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="12" y="0" width="2" height="1"/><rect x="1" y="1" width="5" height="1"/><rect x="10" y="1" width="5" height="1"/><rect x="0" y="2" width="7" height="2"/><rect x="9" y="2" width="7" height="2"/><rect x="0" y="4" width="16" height="6"/><rect x="2" y="10" width="12" height="2"/><rect x="4" y="12" width="8" height="2"/><rect x="6" y="14" width="4" height="2"/></svg>';
+function confetti() {
+  const box = $('rn-hearts');
+  box.innerHTML = '';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement('span');
+    s.innerHTML = HEART;
+    s.style.left = (Math.random() * 96) + '%';
+    s.style.animationDelay = (Math.random() * 0.35) + 's';
+    s.style.transform = 'scale(' + (0.7 + Math.random()) + ')';
+    box.appendChild(s);
+  }
+  setTimeout(() => { box.innerHTML = ''; }, 2600);
+}
+let spinning = false;
+$('rn-pick').addEventListener('click', () => {
+  if (spinning) return;
+  const names = $('rn-names').value.split('\n').map(x => x.trim()).filter(Boolean);
+  const st = $('rn-stat'), res = $('rn-result');
+  if (names.length < 2) { st.className = 'status no t'; st.textContent = t('rnEmpty'); return; }
+  st.className = 'status t'; st.textContent = '';
+  spinning = true;
+  res.classList.remove('win');
+  let i = 0, delay = 60;
+  const winner = names[Math.floor(Math.random() * names.length)];
+  const step = () => {
+    res.textContent = names[Math.floor(Math.random() * names.length)];
+    i++; delay *= 1.13;
+    if (delay < 420) setTimeout(step, delay);
+    else {
+      res.innerHTML = '<small>' + esc(t('rnWinner')) + '</small><b>' + esc(winner) + '</b>';
+      res.classList.add('win');
+      spinning = false;
+      confetti();
+    }
+  };
+  step();
+});
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+let diceCount = 1;
+bindSeg('rn-dcount', v => { diceCount = parseInt(v, 10) || 1; });
+function drawDice(vals) {
+  $('rn-dice').innerHTML = vals.map(v =>
+    '<div class="rn-die">' + Array.from({ length: 9 }, (_, i) => '<i class="' + (PIPS[v].includes(i) ? 'on' : '') + '"></i>').join('') + '</div>'
+  ).join('');
+  $('rn-dtotal').textContent = faNum(vals.reduce((a, b) => a + b, 0));
+}
+$('rn-roll').addEventListener('click', () => {
+  let n = 0;
+  const iv = setInterval(() => {
+    drawDice(Array.from({ length: diceCount }, () => 1 + Math.floor(Math.random() * 6)));
+    if (++n >= 8) { clearInterval(iv); confetti(); }
+  }, 70);
+});
+$('rn-flip').addEventListener('click', () => {
+  const coin = $('rn-coin');
+  coin.classList.remove('flip');
+  void coin.offsetWidth;
+  coin.classList.add('flip');
+  $('rn-coin-label').textContent = '';
+  setTimeout(() => {
+    const heads = Math.random() < 0.5;
+    $('rn-coin-face').textContent = heads ? t('rnHeads') : t('rnTails');
+    $('rn-coin-label').textContent = heads ? t('rnHeads') : t('rnTails');
+    confetti();
+  }, 650);
+});
+hooks.lang.push(() => { $('rn-dtotal').textContent = $('rn-dtotal').textContent === '—' ? '—' : faNum(parseInt($('rn-dtotal').textContent.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), 10) || 0); });
+drawDice([6]);
 })();
 
 window.TT.init();

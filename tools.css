@@ -2414,3 +2414,26 @@ textarea {
 .co-badge{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
 .co-badge.ok{background:rgba(217,35,35,.2);color:#8a9a68}
 .co-badge.no{background:rgba(217,35,35,.2);color:#e86a72}
+
+/* currency, typing, age, random */
+.ty-bar{flex-wrap:wrap;gap:10px;align-items:center}
+.ty-text{font-size:20px;line-height:2;background:rgba(0,0,0,.45);border:1px solid rgba(255,0,0,.3);border-radius:16px;padding:16px 18px;margin:14px 0;max-height:180px;overflow:hidden}
+.ty-text span{opacity:.55;border-radius:4px}
+.ty-text span.ok{opacity:1;color:#8a9a68}
+.ty-text span.bad{opacity:1;color:#fff;background:rgba(255,0,0,.55)}
+.ty-text span.cur{opacity:1;box-shadow:inset 0 -3px 0 #ff0000}
+.rn-panel{position:relative;overflow:hidden}
+.rn-result{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:26px;font-weight:800;margin:14px 0;background:rgba(0,0,0,.45);border:1px solid rgba(255,0,0,.3);border-radius:16px;padding:12px;text-align:center}
+.rn-result small{font-size:12px;color:#e85d5d;letter-spacing:.08em}
+.rn-result.win{border-color:#ff0000;box-shadow:0 0 26px rgba(255,0,0,.35)}
+.rn-dice{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.rn-die{width:76px;height:76px;background:#fff1ea;border-radius:16px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.rn-die i{border-radius:50%}
+.rn-die i.on{background:#d92323;width:14px;height:14px;place-self:center}
+.rn-coin{width:130px;height:130px;margin:20px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9a0,#b98a3e 70%);border:4px solid #8a6420;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#4a3205;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.rn-coin.flip{animation:rn-flip .65s ease}
+@keyframes rn-flip{0%{transform:rotateY(0) translateY(0)}50%{transform:rotateY(540deg) translateY(-46px)}100%{transform:rotateY(1080deg) translateY(0)}}
+.rn-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rn-hearts span{position:absolute;top:-24px;animation:rn-fall 2.2s ease-in forwards}
+@keyframes rn-fall{to{transform:translateY(560px) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rn-coin.flip{animation:none}.rn-hearts{display:none}}
